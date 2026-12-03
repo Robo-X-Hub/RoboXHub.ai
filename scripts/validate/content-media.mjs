@@ -31,7 +31,7 @@ let count = 0;
 let errors = 0;
 let warnings = 0;
 
-for (const section of ['wiki', 'projects', 'products']) {
+for (const section of ['wiki', 'projects', 'products', 'en']) {
   for (const path of filesIn(join(root, 'content', section))) {
     if (path.endsWith('.gitkeep')) continue;
     count++;

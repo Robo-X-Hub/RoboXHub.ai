@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "rspress dev --config apps/web/rspress.config.ts",
     "build": "rspress build --config apps/web/rspress.config.ts",
+    "translate:content": "node scripts/translate/run.mjs",
     "content:check": "node scripts/validate/content-media.mjs"
   },
   "devDependencies": {

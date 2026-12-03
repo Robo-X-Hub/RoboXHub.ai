@@ -68,3 +68,5 @@ pnpm dev
 ## 内容与发布
 
 Wiki、产品与项目的落盘方式见 [目录与路由](docs/architecture/content-layout.md)。`schemas/` 中的 JSON Schema 描述字段，当前 GitHub Actions 任务执行媒体体积检查。分配实际责任人后可在 `.github/CODEOWNERS` 加入账号或组织团队。
+
+站点顶部可以切换简体中文和 English。中文稿放在现有目录，英文版放在 `content/en/` 的对应路径。新增或修改中文文档后，用 `pnpm translate:content` 生成英文版。首次使用时安装本地模型和依赖。[双语内容维护指南](docs/operations/bilingual-content.md)

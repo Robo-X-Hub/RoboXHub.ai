@@ -1,0 +1,525 @@
+---
+title: 'Orbbec Gemini 2: Compact Active Stereo RGB-D for Near- to Mid-Range Robot Perception'
+description: Imaging, interfaces, SDK and ROS 2 integration, and a quick start for the Orbbec Gemini 2 depth camera.
+lang: en
+tags:
+- orbbec
+- rgb-d
+- active-stereo
+- robot-perception
+sources:
+- https://store.orbbec.com/products/gemini-2
+- https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/07/27035236/Orbbec-Gemini-2-Series-DatasheetPublicV1.720240316.pdf
+- https://github.com/orbbec/OrbbecSDK_v2
+translationSourceSha256: 02c5b3f603ca486bc44d6e28dad10cfb169f33950012664709a4202b573c8aed
+---
+
+import instantHmrDemo from '../../../wiki/orbbec-gemini-2/assets/instant-hmr-demo.mp4';
+
+# Orbbec Gemini 2: Compact Active Stereo RGB-D for Near- to Mid-Range Robot Perception
+
+> Machine translation · [Chinese original](../../../wiki/orbbec-gemini-2/index.mdx)
+
+![Gemini 2 Camera Appearance](../../../wiki/orbbec-gemini-2/assets/01-gemini-2-product.png)
+
+*Figure 1: Gemini 2 Source:*[*Orbbec Official Shop*](https://store.orbbec.com/products/gemini-2)
+
+> Model code:`G20155-15`； Interface version: USB Type-C, with a separate 8-Pin sync interface;  VID / PID：`0x2BC5 / 0x0670`
+>
+>
+
+
+
+## 1. Getting to Know Gemini 2
+
+
+
+Gemini 2 is a compact active stereo RGB-D camera for near- to mid-range robot perception. It combines a **50 mm stereo baseline, an 850 nm infrared speckle pattern, an MX6600 depth processor, 1080p color capture, near-range LDP, and a six-axis IMU** in a housing of approximately 90 × 25 × 30 mm and 97 g. It provides visual and inertial input for environmental point clouds, target localization, 3D reconstruction, and interaction research.
+
+
+
+Its main depth range is **0.15–10 m**, and the datasheet lists an ideal range of **0.2–5 m**. Compared with the longer-baseline Gemini 2L, Gemini 2 fits more easily into space- and payload-constrained assemblies while retaining a higher color resolution. Evaluate working distance, RGB motion distortion, preset modes, and the host connection for the intended application.
+
+
+
+![Gemini 2 official product chart](../../../wiki/orbbec-gemini-2/assets/02-gemini-2-official-product.png)
+
+
+
+*Figure 2: Gemini 2 Image of official products, source:*[*Orbbec Official Shop*](https://store.orbbec.com/products/gemini-2)
+
+
+
+## 2. Product Positioning and Hardware
+
+
+
+Gemini 2 uses active infrared double-eye imaging: two global shutter IR cameras observe the same scene, 850 nm scattered with weak texture surfaces complementing matching features, MX6600 calculates depth in the machine according to disparity and the assigned parameters. Host reading depth, colour, IR and inertial data, followed by point cloud, identification, positioning and robotic algorithms.
+
+
+
+![Gemini 2 Positive imaging module distribution](../../../wiki/orbbec-gemini-2/assets/03-gemini-2-camera-module-layout.png)
+
+*Figure 3: Gemini 2 Front double IR, LDP, LDM and RGB module distribution source:*[*Handbook on official product data*](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/07/27035236/Orbbec-Gemini-2-Series-DatasheetPublicV1.720240316.pdf)
+
+
+
+## 3. Imaging, Outputs, and Core Capabilities
+
+
+
+### **Wide field of view Depth and 1080p Colour**
+
+
+
+Gemini 2 in **2 m Measuring distance**Depth field of view corner below **Horizontal 91°, Vertical 66°, Diagonal 101°(±3°)**, covers wider areas such as corridors, ground and operating tables. Effective Depth field of view changes with distance and therefore, in close proximity applications, the depth coverage of the target area should be confirmed in combination with the common vision and scene of the left and right camera occlusion.
+
+
+
+Colour imaging, Gemini 2 highest support **1920 × 1080 @ 30 fps**to provide colour image input for target identification, texture records and RGB-D data capture. Its RGB camera uses rolling shutter and in the camera or target motion scenario, the motion speed, exposure time, lighting conditions and vibration installation shall be considered in a comprehensive manner to assess the impact of motion blurs and image changes on the mission ' s effects.
+
+
+
+### **Hardware D2C and colored point cloud**
+
+
+
+Gemini 2 for camera-side support**HardwareDepth-to-Color(D2C) alignment**。 Under the supported resolution and frame rate combination, the camera maps depth data to the colour coordinate system, using depth with the RGB module intrinsic and extrinsic parameters, so that the detection frame, partitioning area in the colour image can be associated with the three-dimensional position. SDK can also generate point cloud based on depths and marking parameters and construct colored point cloud with colour images to provide input for scenario understanding, 3D reconstruction and measurement of prototypes. Figure 4 presents all map combinations supported by Gemini 2 cameras listed in the official product data manual.
+
+![Gemini 2 supported D2C group](../../../wiki/orbbec-gemini-2/assets/04-gemini-2-d2c-modes.png)
+
+*Figure 4: Gemini 2 camera-supported D2C combination from:*[*Handbook on official product data*](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/07/27035236/Orbbec-Gemini-2-Series-DatasheetPublicV1.720240316.pdf)
+
+D2C The post field of view is affected by colour field of view and map cutting, and alignment does not add original depth details, although more pixels are exported. The change of camera to robot arm, chassis or world coordinates still needs to be marked extrinsic parameters.
+
+
+
+### **LDP: Additional information single-point distance**
+
+
+
+LDP module for Gemini 2 provides close range single-point ranging with actual range of distance output **1–400 mm**； Return value to **0** , indicating that no barrier has been detected within 400 mm. Its reference error is:**20–200 mm ±15 mm, ≥200 mm ±5 %**。 In addition, LDP is involved in infra-red projection power control under near-Earth conditions.
+
+
+
+Orbbec refers to the "Zero Blind Zone" in introducing this camera, which should be understood in conjunction with the complementarity of the main two-eye depth with the LDP single-point ranging: the main two-eye provides the scene depth map and the LDP supplements the information at the near end single-point distance. But that's not to say the camera can. **0–200 mm** A continuous, dense whole depth map range output.
+
+
+
+### **IMU, Trigger and multi-camera synchronization**
+
+
+
+Gemini 2 has six axes of IMU, support **100 / 200 / 500 / 1000 Hz** Output frequency, gyro scale. **±17\.45 rad/s（±1000 dps）**, the acceleration measure is **±39\.2 m/s²（±4 g）**。 The IMU uses common time references with IR, Devth, RGB data to facilitate associated image and inertia measurement and to provide input for visual inertia integration, motor state estimates and data analysis.
+
+
+
+Gemini 2 supports pass through in multiple camera systems**Star-shaped or chain-based pouncers**_Other Organiser It's from the manual. **Frame time difference ≤3 ms** (b) Subject to the closure of automatic exposure; Integration is also accompanied by a trigger, clock-repeated and frame-setting strategy. On this basis, multi-perspective integration and three-dimensional reconstruction can be further developed through the conversion of space extrinsic parameters coordinates and the integration of camera data into the reference-coordinate system of robots or reconstruction systems.
+
+
+
+## 4. Core Specifications and Test Conditions
+
+
+
+### **Depth, IR and RGB**
+
+
+
+|Parameters|Gemini 2 Specification|Conditions and explanations|
+|---|---|---|
+|Depth Technology / Baseline|Active Stereo IR / 50 mm|LDM Naming 850 nm|
+|Main Depth Range|0\.15–10 m|Remote data associated with conditions such as target reflectivity \>10%|
+|Desirable scope of the matrix|0\.2–5 m|For a further breakdown of the models, see later.|
+|Relative RMS Indicators|\<2% @ 2 m|1280 × 800, center 81% ROI, reflectivity \>80% plane|
+|Depth field of view|H 91° / V 66° / D 101°，±3° @ 2 m|Effective depth field of view with distance|
+|Decth Representative Configuration|1280 × 800 @ 30 fps；640 × 400 @ 60 fps|Depth 60 fps limit Binned Sparse Default|
+|IR Representative Configuration|1280 × 800 @ 30 fps；640 × 400 @ 60 fps|Retain the same mode and condition|
+|RGB Representative Configuration|1920 × 1080 @ 30 fps；1280 × 720 @ 60 fps|Format, mode and bandwidth conditions are shown in flowsheets|
+|RGB FOV|16:9：H 86° / V 55° / D 94°，±3°|4:3：H 63° / V 50° / D 75°，±3°|
+|shutter|IR: Global; RGB: Scroll|Colour dynamic performance needs independent assessment|
+|LDP|940 nm； Actual output 1–400 mm|Single point channels; 0 For the special meaning, see above.|
+|IMU|Six axes; 100 / 200 / 500 / 1000 Hz|Gyro ±17.45 rad/s; Accelerator ±39.2 m/s²|
+|Laser Level|Class 1|Applicable to complete optical structure and normal conditions of use at the original plant|
+
+**How does precision understand that?**(a) Spatial Precision, which is calculated as a unified RMS noise in relation to the proposed plane at a valid depth point, describing spatial consistency; It's different from the real distance of Depth Accuracy. Centre 90 % % 90 % ROI is 81 % of the image area, not the width 81 %; Full scale, full material and full image performance need to be independently validated. For further reference[Definition of quality indicators](https://doc.orbbec.com/documentation/Orbbec%20Gemini%20330%20Series%20Documentation/Depth%20Quality%20Metrics)。
+
+
+
+### **Depth mode and direction of application**
+
+
+
+|Mode|Gemini 2 Official ideal range|Representative depth configuration|Select direction|
+|---|---|---|---|
+|Unbinned Dense Default|0\.20–5\.0 m|1280 × 800, highest 30 fps|(a) Depth density and quality priority; Environmentalally appropriate point cloud, 3D scan, static/low speed measurements|
+|Unbinned Sparse Default|0\.20–5\.0 m|1280 × 800, highest 30 fps|Balancing depth quality and power consumption; Low anti-material and semi-room scenes need to be validated.|
+|Binned Sparse Default|0\.15–2\.5 m|640 × 400 / 320 × 200, highest 60 fps|Near end, high frame rate, low power; It's suitable for shielding and high-speed motion, but the space detail is dropping.|
+|Obstacle Avoidance|0\.20–5\.0 m|1280 × 800, highest 30 fps|(b) The perception of robotic handicaps; Focus on validation of small targets, low/suspensed targets and border stability|
+
+The accuracy of the mode and the grade of the cost are classified as a relative manufacturer; The actual effects should be compared with the same objectives, distance and lighting.
+
+Yes. **Binned Sparse Default** The official ideal terms of reference for Gemini 2 are: **0\.15–2\.5 m**, Gemini 2 L is **0\.25–5\.0 m**, each camera shall plan the mission distance according to their respective model ranges. For preset configuration, the official product data manual lists Gemini 2 **Obstacle Avoidance**And will **Demension (sizing)**Mark as **N/A**； Gemini 2 L provides Dimensioning presets. Thus, the developers can still base their depth on the construction dimension estimation and three-dimensional reconstruction process of point cloud data based on Gemini 2, but require matching calibration, point cloud processing and measurement algorithms, distinguished from the special measurement presets of Gemini 2 L.
+
+
+
+### **USB Data Format with frame rate**
+
+
+
+|Stream|Handbook USB 3.0 Link Format|Representative Configuration|Use focus|
+|---|---|---|---|
+|Depth|Y14H14 / RLE|1280 × 800: Highest 30 fps; Highest low resolution 60 fps|SDK side output Y16, reading the actual depth ratio|
+|IR|Y8H8 / MJPEG|1280 × 800: Highest 30 fps; Highest low resolution 60 fps|60 fps bound by the working pattern|
+|RGB|YUYV / MJPEG|1920 × 1080: Highest 30 fps; 1280 × 720 e.g. configuration has 60 fps table entries|Check the selected mode, format and grouping|
+
+The Note to the Official Product Data Manual links 60\\fps to Binned Sparse Default's camera mode, and this document retains this condition. At the same time, the feasible configuration of the data flow channels listed in the table above is not readily self-assembly, and the actual engineering application should consider the bandwidth of data transmissions to specifically configure the data flow channels.
+
+
+
+Under USB 2.0, the maximum 1280 × 800 Decth listed in the manual is 10 fps and the maximum partial low resolution is 30 fps. Multistream capture priority authentication USB 3.x; Distinguishing between the original chain format and the SDK decoded, converted output, e.g. application to obtain RGB8 does not represent the USB original transfer RGB8.
+
+
+
+### **Electrical, mechanical and environmental**
+
+
+
+|Parameters|Manual Specifications|Integrated description|
+|---|---|---|
+|Electricity|DC 5 V, current capacity ≥1.5 A|Ports, Hubs and wires need to cover power supply and peak demand|
+|Typical average power consumption|\<2\.5 W|Specified configuration: Decth + RGB on simultaneously, IR off, running with typical parameters|
+|Maximum average / peak effort|Peak average \<2.5 W; Maximum peak \<7.0 W|Power supply cannot be designed on a typical average basis only; USB 3.0 Link to DC 5 V ≥1.5 A design|
+|Dimension W x H x D|90 × 25 × 30 mm，±0\.5 mm|Plug-in and motion-line beam space other than|
+|Weight|97 g，±3 g|Current official mall simplified label 98 g|
+|Installation hole|Bottom 1 × 1/4-20 UNC; Back 2 x M3|Snails and holes confirmed with target version drawings|
+|Working environment|0–40 ℃； \<95 % RH, no condensation|Indoor / semi-outdoor application, still requiring assessment of environmental infrared and condensation|
+|Protection / Dispersion|IP5X / Passive dissipation|IP5X represents only the level of dust protection and does not provide for liquid protection; Keep the back radiators open.|
+
+Typical, maximum average and instant peaks correspond to different conditions, and the power supply ports and wires need to cover peak demand.
+
+
+
+## 5. Interfaces, Mounting, and Operating Conditions
+
+
+
+Gemini 2 Pass **USB Type-C complete data transfer and 5 V power supply**, external trigger and multi-camera synchronization are used independently **8-Pin interface**。 Priority is given to the use of data lines that support USB 3.x's official or specification matching, and confirmation that the host port, the wire and the Hub's transmission and power capacity meet the target stream combination.
+
+![Gemini 2 housing and interface](../../../wiki/orbbec-gemini-2/assets/05-gemini-2-housing-and-ports.png)
+
+*Figure 5: Gemini 2 housing with interfaces Source:*[*Handbook on official product data*](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/07/27035236/Orbbec-Gemini-2-Series-DatasheetPublicV1.720240316.pdf)*； The direction of the needle and foot is based on the manual interface map.*
+
+As shown in Figure 6 ~ Figure 8, 8-Pin includes VCC, GPIO_OUT, VSYNC_OUT, TIMER_SYNC_OUT, RESET_IN, VSYNC_IN, TIMER_SYNC_IN and GND. VCC is a synchronous logical level reference, default 1.8 V, which can be used as design 3.3 / 5 V, separately from the main source of electricity for Type-C. (a) The accompanying beams or synchronized modules shall be used in conjunction with the interface ' s observation direction, level, drive capacity and time series; No external sync line is required when a single map test is performed for the first time.
+
+![Gemini 2 multi-camera synchronization interface definition pin](../../../wiki/orbbec-gemini-2/assets/06-gemini-2-sync-pinout.png)
+
+*Figure 6: Gemini 2 series camera interface multi-camera synchronization definition table pin source:*[*Handbook on official product data*](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/07/27035236/Orbbec-Gemini-2-Series-DatasheetPublicV1.720240316.pdf)
+
+![Gemini 2 multi-camera synchronization interface electrical parameters](../../../wiki/orbbec-gemini-2/assets/07-gemini-2-sync-electrical-specs.png)
+
+*Figure 7: Table of electrical parameters for the multi-camera synchronization interface of the Gemini 2 series camera pin*[*Handbook on official product data*](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/07/27035236/Orbbec-Gemini-2-Series-DatasheetPublicV1.720240316.pdf)
+
+![Gemini 2 multi-camera synchronization Extension of electrical parameters for interface](../../../wiki/orbbec-gemini-2/assets/08-gemini-2-sync-electrical-specs-continued.png)
+
+*Figure 8: List of electrical parameters for the multi-camera synchronization interface for the Gemini 2 series camera pin (continued) Source:*[*Official Product Dataman*](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/07/27035236/Orbbec-Gemini-2-Series-DatasheetPublicV1.720240316.pdf)
+
+Underlay for mechanical installation **1 × 1/4\-20 UNC** Or the back. **2 × M3** Installation hole. Pre-assembly check holes, screws for effective length and twists; Camera locations should ensure that IR, LDM, RGB and LDP are not occlusion and leave space for plugs, cabling bends and end-end motion.
+
+![Gemini 2 2D structure](../../../wiki/orbbec-gemini-2/assets/09-gemini-2-mechanical-drawing.png)
+
+*Figure 9: Gemini 2 2D structure map from:*[*Handbook on official product data*](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/07/27035236/Orbbec-Gemini-2-Series-DatasheetPublicV1.720240316.pdf)
+
+
+
+The equipment uses passive heat transfer, and the frame needs to be balanced with the outer casings, which are fixed and diffused. If a transparent front window is added, the light needs of RGB, 850 nm active stereo and 940 nm LDP should be assessed and imaging and ranging should be re-certified. According to the official product data manual " **IP5X **”is an indication of the level of protection against dust, but does not provide the level of protection against water, so the overall protection is designed according to the physical environment.
+
+
+
+![Gemini 2 Official housing View](../../../wiki/orbbec-gemini-2/assets/10-gemini-2-housing-view.png)
+
+*Figure 10: Gemini 2 official housing view source:*[*Orbbec Official Shop*](https://store.orbbec.com/products/gemini-2)
+
+
+
+## 6. Application Examples
+
+
+
+### **1. AMR / AGV Environmental Perceptions and Impediments Extracting**
+
+
+
+The width field of view depth, LDP, IMU and different work models can be input for local geometry, barrier distance and environmental understanding. Model selection should be combined with installation height, speed of movement, target size and update cycles; Navigation, planning and chassis control are performed by robotic systems.
+
+![AMR and AGV Environmental Perceptions and Impediments Case](../../../wiki/orbbec-gemini-2/assets/11-amr-obstacle-perception.png)
+
+
+
+### **2. Collaboration robot arm capture and warehousing selection**
+
+
+
+RGB-D alignment and colored point cloud can be used for target separation, 3D positioning, candidate capture and box observation. hand-eye calibration and target material verification should precede full action closed loops; The sports scene also needs to assess the impact of rolling shutter RGB.
+
+![Collaborative robot arm capture and warehousing selection cases](../../../wiki/orbbec-gemini-2/assets/12-robot-arm-grasping.png)
+
+
+
+### **3. Object contour, size estimation and 3D reconstruction**
+
+
+
+The Dense model may serve as a starting point for validation of a more complete surface point cloud, followed by cropping, partitioning, matching and geometry. Gemini 2 could be used to develop a size estimation process, but there is no 2 L Dimensing preset in the official product data manual, and measuring errors requires independent benchmarking.
+
+![Object size estimation and 3D reconstruction cases](../../../wiki/orbbec-gemini-2/assets/13-object-dimensioning-and-reconstruction.png)
+
+
+
+### **4\. **[**Human perception, body and interaction**](https://xcnogtoniyj5.feishu.cn/wiki/L1eKw8g5ciGFsAkzJK5c2eognwb?from=from_copylink)
+
+
+
+Magnitude field of view RGB-D can be used for body cover, human partition, action capture, motor assessment and non-contact interaction.
+
+<video controls preload="none" style={{ width: '100%' }} aria-label="InstantHMR Presentation Video">
+  <source src={instantHmrDemo} type="video/mp4" />
+</video>
+
+<a href={instantHmrDemo}>Open the InstantHMR presentation video MP4</a>
+
+
+
+## 7. Choosing Between Gemini 2 and Gemini 2L
+
+
+
+Gemini 2 With Gemini 2 L Common active stereo 、 MX6600, LDP, IMU, hardware D2C and 8 -Pin Synchronize basic capabilities, etc. Their differences are mainly in the form of: **Work distance, RGB imaging, mode, power supply and mechanical load**, the selection should be based on a choice of tasks.
+
+
+
+|Contrast|Gemini 2|Gemini 2L|
+|---|---|---|
+|Manufacturer Model|G20155\-15|G20055\-15|
+|USB PID|0x0670|0x0673|
+|stereo baseline|50 mm|100 mm|
+|Depth absolute range|0\.15–10 m|0\.20–10 m|
+|Desired / Recommended Scope|0\.20–5 m|0\.25–7 m|
+|Specify plane relative RMS|\<2% @ 2 m，1280×800，81% ROI|\<2% @ 4 m，1280×800，81% ROI|
+|Depth represents configuration|1280×800@30 fps； Binned Sparse 640×400@60 fps|1280×800@30 fps； Binned Sparse 640×400@60 fps|
+|Binned Sparse ideal scope|0\.15–2\.5 m|0\.25–5\.0 m|
+|RGB shutter|rolling shutter|global shutter|
+|RGB maximum primary resolution|1920×1080@30 fps|1280×800@30 fps|
+|RGB 60 fps Configuration|1280×720@60 fps|1280×720@60 fps|
+|RGB Complete field of view|16:9：H 86° / V 55° / D 94°，±3°|H 94° / V 68° / D 104°，±3°|
+|Special Mode of Work|Obstacle Avoidance； Dimension Not applicable|Dimensioning； Obstacle Avoidance Not applicable|
+|Manual power supply|DC 5 V，≥1\.5 A|DC 5 V，≥2 A|
+|Manual working caliber|Typical average \<2.0 W; Maximum average \<2.5 W; Peak \<6.5 W|Current official network: average ≤3.0 W, peak \<10.0 W|
+|Dimension WxHxD|90×25×30 mm|124×29×26 mm，±0\.5 mm|
+|Handbook Weight|97 g ±3 g|144 g ±3 g|
+|Installation hole|Bottom 1×1/4-20 UNC; Back 2 x M3|Bottom 1×1/4-20 UNC; Back 2 x M3|
+|ROS2 Start File|`gemini2.launch.py`|`gemini2L.launch.py`|
+|Priority assessment directions|Space restricted, near to mid range, 1080p Colour|Medium distance geometry, dynamic colour, measurement preset and 3D reconstruction|
+
+RMS lines use the same resolution and test target conditions, but the test distance is different, so it cannot be assumed that the two paragraphs have the same error at the same distance!
+
+Selection proposal: Gemini 2 may be assessed first if the project gives priority to compact installation, lower end load or 1080p colour; If you focus more on geometry, dynamics, RGB or Dimension presets in the range of metres, you can contrast Gemini 2L. In addition, after replacing the camera, the power supply, support, flow mix and intrinsic and extrinsic parameters should be re-checked.
+
+
+
+## 8. Software and Developer Resources
+
+
+
+|Resources|Purpose|Gemini 2 Focus|
+|---|---|---|
+|[Orbbec SDK v2](https://github.com/orbbec/OrbbecSDK_v2)|C/C++ Primary development, equipment count, current configuration, D2C, point cloud, multi-equipment synchronization|v2.x Recommended route for new design; Gemini 2 of v2-main support devices|
+|[SDK / Viewer Releases](https://github.com/orbbec/OrbbecSDK_v2/releases)|SDK installation package, Orbbec Viewer, change log compatible with firmware description|Select packages based on OS / architecture; Linux needs dev, Windows needs registration|
+|[Viewer Academy](https://orbbec.github.io/OrbbecSDK_v2/docs/tutorial/orbbecviewer.html)|Device information view, frame preview, flow parameters, recording playback, D2C / point cloud export|The curriculum is based on the example of Gemini 330; Gemini 2 Do not copy 330 preset with its own depth working mode|
+|[pyorbbecsdk v2\-main](https://github.com/orbbec/pyorbbecsdk/tree/v2-main)|Python binding, fast capture, algorithm prototype, filter chain, labelling, point cloud|Package Name `pyorbbecsdk2`, import `pyorbbecsdk`； Support Win/Linux x64+ARM64/macOS|
+|[ROS 2 Wrapper v2\-main](https://github.com/orbbec/OrbbecSDK_ROS2/tree/v2-main)|ROS 2 Node, Image/point cloud/IMU topic, TF, Multi Camera, Parameter Service|Gemini 2 Starter `gemini2.launch.py`； Recommended firmware **1\.4\.98**|
+|[Gemini 2 firmware Description](https://github.com/orbbec/OrbbecFirmware/releases/tag/Gemini2-Firmware)|Gemini 2 exclusive firmware package with the PDF of Gemini2 Series Firmware Upgrade|With Gemini 2L (recommended) **1\.5\.2**)Show it separately, do not mix it|
+|[Official Python Example Index](https://github.com/orbbec/pyorbbecsdk/blob/v2-main/examples/README.md)|Example of hierarchy: hello camera, alignment, point cloud, IMU, recording, depth working mode switching|`advanced/12_depth_work_mode.py` Explicitly label the face-up **Gemini 2 series**|
+
+
+
+The current testing platform for SDK v2 includes Windows 10 and above, Ubuntu 20.04 / 22.04 / 24.04 x64, NVIDIA Jetson and others ARM64, Android 13 and Apple Silicon MacOS. Python, ROS 2 and Viewer have separate distribution packages and support.
+
+### **firmware Matches SDK versions**
+
+
+
+|Gemini 2 firmware|Minimum Match SDK|Positioning|Change points|
+|---|---|---|---|
+|1\.4\.92|v1\.10\.5 / v2\.1\.1|Minimum support firmware (non-recommended)|Fixing LDP abnormal triggers; Fix Linux/ARM below switching AE and setting brightness anomalies|
+|1\.4\.98|v1\.10\.22 / v2\.3\.5|Current Recommendations firmware|Add Devth AE ROI; Adjusting service priority for RGB data stream-related interruptions|
+
+
+
+New projects can start with SDK v2; Pre-upgrading confirmation of models, target versions and official steps, first stop streaming, and then re-check parameters and data. Gemini 2L 1.4.53 / 1.5.2 is a companion to another type of information.
+
+
+
+## 9. Quick Start: First Frames, D2C, and 60 fps
+
+
+
+> **General Course Reference**: Opi-light camera generalised fast-track course (associated with completed flybook documents at the time of release). SDK / Viewer installation, Windows metadata registration, Linux dev permissions and Python / ROS 2 common reference general course for the environment; This section supplements Gemini 2 ' s power supply, mode and first round of inspections.
+>
+>
+
+> Available official operational references:[Viewer Academy](https://orbbec.github.io/OrbbecSDK_v2/docs/tutorial/orbbecviewer.html), with special attention, the preset name of the 330 series is not directly applied to Gemini 2.
+>
+>
+
+
+
+### **Ready to connect.**
+
+
+
+- Cameras, stabilizers and USB 3.x data lines; Power supply capabilities are checked against DC 5 V, ≥1.5 A and cover instant peaks.
+
+- First-wheel mainframe straight-link, approximately 0.5–2 m with texture transient reflection targets; The distance is used only as the starting point for debugging.
+
+- Ensure that all optical windows are not occlusion and that the first single machine does not connect to external sync.
+
+- SDK / Viewer installed to match the architecture, recording firmware and the configuration of system privileges.
+
+
+
+### **Get first set of data in Orbbec Viewer**
+
+After connecting the camera, record the following equipment information:
+
+
+
+- Product type: Gemini 2.
+
+- USB VID / PID：`0x2BC5 / 0x0670`。
+
+- Serial number with firmware version.
+
+- Current connection speed is USB 3.x or USB 2.0.
+
+- Viewer / SDK version with an enumerable depth mode.
+
+![Orbbec Viewer interface after Gemini 2 connects](../../../wiki/orbbec-gemini-2/assets/14-viewer-device-connected.jpeg)
+
+It is recommended that it be “first-in-first-in-first-in-first-in-first-out”; First raw data, then alignment with point cloud tests:
+
+
+
+1. Select Unbinned Dense Default, 1280 × 800 @ 30 fps to open Decth to observe plane continuity, near-distant stability and distribution of bad points.
+
+![Orbbec Viewer Depth Stream](../../../wiki/orbbec-gemini-2/assets/15-viewer-depth-stream.jpeg)
+
+2. Open IR and RGB separately to confirm IR pattern, exposure changes and RGB colours are normal; RGB can be used first 1920 × 1080 @ 30 fps, MJPG.
+
+![Orbbec Viewer Colour and Infrared Images](../../../wiki/orbbec-gemini-2/assets/16-viewer-rgb-and-infrared.jpeg)
+
+3. On IMU, it is recommended to use 200 Hz first, slow-turning cameras to check the direction and timing of three-axis gyroscopes and accelerometer data.
+
+![Orbbec Viewer IMU Data](../../../wiki/orbbec-gemini-2/assets/17-viewer-imu-data.jpeg)
+
+4. Open D2C to check depth-colour alignment at the edge of the object; colored point cloud is regenerated to observe near occlusion edges and distant plane levels.
+
+![Orbbec Viewer colored point cloud](../../../wiki/orbbec-gemini-2/assets/18-viewer-colored-point-cloud.jpeg)
+
+5. Switch Binned Sparse Default, 640 × 400 @ 60 fps to confirm that the current firmware, SDK and USB links do support this combination.
+
+![Orbbec Viewer Binned Sparse Default mode](../../../wiki/orbbec-gemini-2/assets/19-viewer-binned-sparse-default.jpeg)
+
+6. If the project uses LDP, external trigger or multi-camera synchronization, the return value, exposure settings, wiring and end-to-end time difference are recorded separately.
+
+
+
+**Expected results**: equipment correctly identified, images required and inertial data continuously updated; point cloud Scale corresponds to the real target and multiple stream combinations do not continuously fall frames or USB reconnect. This results in the establishment of a data link baseline to identify, measure and accept robotic mission performance separately.
+
+
+
+### **Python and ROS 2 entrance**
+
+
+
+Once the installation of the generic course, the system privileges and the official example warehouse are ready, it can be run from the Python repository root directory:
+
+
+
+```bash
+python examples/quick_start.py
+```
+
+
+
+A colour and depth preview is expected to be opened; Then press[Index of official examples](https://github.com/orbbec/pyorbbecsdk/blob/v2-main/examples/README.md)Continue to verify alignment, point cloud, IMU, working mode and recording. A generic application example requires matching equipment functionality and additional dependency, which is not equivalent to a complete robotic project.
+
+
+
+ROS 2 has been installed to match Wrapper, complete construction and load the working space environment to run:
+
+
+
+```bash
+ros2 launch orbbec_camera gemini2.launch.py
+ros2 topic list
+```
+
+
+
+Current[Official launch document](https://github.com/orbbec/OrbbecSDK_ROS2/blob/v2-main/orbbec_camera/launch/gemini2.launch.py)Colour wide, high, frame rate 0, format ANY, configuration selected by the device; The results of the actual selection shall be clearly recorded when the experiment is repeated.
+
+
+
+
+
+## 10. Troubleshooting
+
+
+
+|phenomenon or problem|Check order and explanation|
+|---|---|
+|Unable to identify or repeat links|Dataline / Power Query Host straight to USB 3. x → System Permissions and Metadata → Program Occupancy firmware/ SDK|
+|Could not initialise Bonobo 60 fps|USB Speed Zoom Binned Sparse Mode Zoom Resolution & Format Zoom Current Element Zoom and Load|
+|No depth near, but LDP has value|Reconcile the immediate range of the current mode; LDP is a stand-alone single-point message without filling the entire depth|
+|More lenses, transparent or dark-coloured targets.|Check raw IR, light, exposure and material, compare patterns and post-filtration point losses|
+|Color target is tilted or shaped|Check RGB rolling shutter, target speed, exposure and installation of vibrations|
+|D2C or colored point cloud Edge misalignment|Original frame and timetamp supported alignment → Mark parameters occlusion and movement|
+|point cloud Scale or robotic coordinates are abnormal|Depth / unit → intrinsic and extrinsic parameters → Camera to Robot Coordinate Chain|
+|There's still a sync. point cloud Duplicate|Framed and absorbed → USB frame → trigger settings → multi-engine extrinsic parameters and target movement|
+|Is there a Dimension preset|V1.7 for Gemini 2 marked N/A; This preset belongs to Gemini 2L, as detailed in the comparative table|
+
+
+
+## 11. Important Operating Notes
+
+
+
+- Working distance is planned in a mode, with 10 m endpoints understood separately from desirable ranges and mission accuracy.
+
+- Retain \<2 per cent of the definition of resolution, distance, ROI, reflectivity and proposed plane RMS.
+
+- IR global shutter and RGB rolling shutter, respectively; LDP, IMU, RGB-D also have output patterns and uses.
+
+- Physical combination of high frame rate, multi-stream, alignment and point cloud validation; Synchronization cannot replace space extrinsic parameters marked.
+
+- IP5X, semi-household application and overall environmental protection; Replace with 2 I then recheck the power supply and installation.
+
+
+
+## 12. Technical References
+
+
+
+|Information|Access.|Purpose|
+|---|---|---|
+|Official products and pictures|[Gemini 2 Official mall](https://store.orbbec.com/products/gemini-2)|Product identity, current specifications and original maps|
+|Official manual|[Gemini 2 Series V1\.7](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/07/27035236/Orbbec-Gemini-2-Series-DatasheetPublicV1.720240316.pdf)|Gemini 2 / 2L control, mode, interface and test conditions|
+|Interface and Synchronization Foot|[Page 39–40 and appendix I](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/07/27035236/Orbbec-Gemini-2-Series-DatasheetPublicV1.720240316.pdf#page=39)|Observation direction, logical electrical level and time series|
+|Mechanical drawings|[Appendix II, page 50](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/07/27035236/Orbbec-Gemini-2-Series-DatasheetPublicV1.720240316.pdf#page=50)|Gemini 2 Structure size and installation layout|
+|SDK / Viewer|[SDK v2](https://github.com/orbbec/OrbbecSDK_v2)；[Releases](https://github.com/orbbec/OrbbecSDK_v2/releases)；[Viewer Academy](https://orbbec.github.io/OrbbecSDK_v2/docs/tutorial/orbbecviewer.html)|Installation, Model Support and First Frame Validation|
+|firmware|[Gemini2\-Firmware](https://github.com/orbbec/OrbbecFirmware/releases/tag/Gemini2-Firmware)|Type firmware with SDK and upgrade information|
+|Python/ Example|[v2\-main](https://github.com/orbbec/pyorbbecsdk/tree/v2-main)；[Example Index](https://github.com/orbbec/pyorbbecsdk/blob/v2-main/examples/README.md)|RGB-D, point cloud, IMU, mode and prototype|
+|ROS 2|[Wrapper](https://github.com/orbbec/OrbbecSDK_ROS2/tree/v2-main)；[Gemini 2 Starter](https://github.com/orbbec/OrbbecSDK_ROS2/blob/v2-main/orbbec_camera/launch/gemini2.launch.py)|Images, point cloud, TF and robotic data access|
+|Contrast Model|Gemini 2L complete Wiki (to be imported)|Long baseline, global shutter RGB and Dimension|
+|Relevant close-range model|Gemini 305 (to be imported);[Gemini 305g](../orbbec-gemini-305g/index.md)|Other close RGB binary reading|
