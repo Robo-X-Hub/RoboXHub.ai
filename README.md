@@ -48,7 +48,7 @@ roboxhub/
 
 ## 导入首批 Wiki
 
-每篇文章使用 `content/wiki/<slug>/index.md`，文章图片放在同目录的 `assets/`。第一次上传可照着 [Wiki 上传样板](content/templates/wiki-upload-example/README.md) 整理目录和开 PR。用 [Wiki 模板](content/templates/wiki.md) 补齐文档信息，按 [飞书导入与媒体处理](docs/operations/wiki-import-and-media.md) 处理附件。
+每篇文章使用 `content/wiki/<slug>/index.md`，需要内嵌播放器时用 `index.mdx`。文章图片放在同目录的 `assets/`。第一次上传可照着[现有 Gemini 2 的交稿示例](content/templates/wiki-upload-example/README.md)整理目录和开 PR。用 [Wiki 模板](content/templates/wiki.md) 补齐文档信息，按 [飞书导入与媒体处理](docs/operations/wiki-import-and-media.md) 处理附件。
 
 用 Node.js 22.12 或更高版本检查三类正式内容的文件体积。此命令无需安装项目依赖。
 
