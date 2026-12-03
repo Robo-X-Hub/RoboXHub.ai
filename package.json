@@ -1,0 +1,16 @@
+{
+  "name": "roboxhub",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "rspress dev --config apps/web/rspress.config.ts",
+    "build": "rspress build --config apps/web/rspress.config.ts",
+    "content:check": "node scripts/validate/content-media.mjs"
+  },
+  "devDependencies": {
+    "@rspress/core": "2.1.5"
+  }
+}
