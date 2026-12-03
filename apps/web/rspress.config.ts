@@ -1,8 +1,12 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from '@rspress/core';
+import { wikiSubmissionChecks } from './src/wiki-submission-checks.ts';
+
+const contentRoot = fileURLToPath(new URL('../../content/', import.meta.url));
 
 export default defineConfig({
-  root: fileURLToPath(new URL('../../content/', import.meta.url)),
+  root: contentRoot,
+  plugins: [wikiSubmissionChecks(contentRoot)],
   title: 'RoboXHub',
   description: '具身智能技术文档、可复现项目和硬件资料。',
   lang: 'zh',
