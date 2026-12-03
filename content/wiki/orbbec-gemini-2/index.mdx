@@ -1,0 +1,518 @@
+---
+title: "Orbbec Gemini 2：紧凑型主动双目 RGB-D 与机器人近中距离感知"
+description: "Orbbec Gemini 2 的成像、接口、SDK、ROS 2 接入与快速上手，面向机器人近中距离感知。"
+lang: zh-CN
+tags: ["orbbec", "rgb-d", "active-stereo", "robot-perception"]
+sources:
+  - https://store.orbbec.com/products/gemini-2
+  - https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/07/27035236/Orbbec-Gemini-2-Series-DatasheetPublicV1.720240316.pdf
+  - https://github.com/orbbec/OrbbecSDK_v2
+---
+
+import instantHmrDemo from './assets/instant-hmr-demo.mp4';
+
+# Orbbec Gemini 2：紧凑型主动双目 RGB-D 与机器人近中距离感知
+
+![Gemini 2 相机外观](./assets/01-gemini-2-product.png)
+
+*图1： Gemini 2  来源：*[*Orbbec 官方商店*](https://store.orbbec.com/products/gemini-2)
+
+> 型号代码：`G20155-15`；接口版本：USB Type\-C，另设独立 8\-Pin 同步接口； VID / PID：`0x2BC5 / 0x0670`
+>
+>
+
+
+
+## **一、认识 Gemini 2**
+
+
+
+Gemini 2 是一款面向机器人近中距离感知的紧凑型主动双目 RGB\-D 相机。它把 **50 mm 双目基线、850 nm 红外散斑、MX6600 深度处理器、1080p 彩色、近距离 LDP 与六轴 IMU** 集成在约 90 × 25 × 30 mm、97 g 的机身内，为环境点云、目标定位、空间重建与交互研究提供视觉和惯性输入。
+
+
+
+它的主深度范围为 **0\.15–10 m**，手册总表的理想范围为 **0\.2–5 m**。相较长基线的 Gemini 2L，Gemini 2 更便于布置在空间与负载受限的位置，同时保留较高的彩色分辨率；实际选型还需结合工作距离、RGB 运动畸变、预设模式和主机链路共同判断。
+
+
+
+![Gemini 2 官方产品图](./assets/02-gemini-2-official-product.png)
+
+
+
+*图2：Gemini 2 官方产品形象图，来源：*[*Orbbec 官方商店*](https://store.orbbec.com/products/gemini-2)
+
+
+
+## **二、产品定位与硬件组成**
+
+
+
+Gemini 2 采用主动红外双目成像：两颗全局快门 IR 相机观察同一场景，850 nm 散斑为弱纹理表面补充匹配特征，MX6600 根据视差与标定参数在机内计算深度。主机读取深度、彩色、IR 和惯性数据，再接续点云、识别、定位及机器人算法。
+
+
+
+![Gemini 2 正面成像模组分布](./assets/03-gemini-2-camera-module-layout.png)
+
+*图3：Gemini 2 正面双 IR、LDP、LDM 与 RGB 模组分布  来源：*[*官方产品数据手册*](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/07/27035236/Orbbec-Gemini-2-Series-DatasheetPublicV1.720240316.pdf)
+
+
+
+## **三、成像、输出与核心能力**
+
+
+
+### **宽视场深度与 1080p 彩色**
+
+
+
+Gemini 2 在 **2 m 测量距离**下的标称深度视场角为 **水平 91°、垂直 66°、对角 101°（±3°）**，可覆盖通道、地面和操作台等较宽区域。有效深度视场会随距离变化，因此在近距离应用中，应结合左右相机的共同视区与场景遮挡，确认目标区域的深度覆盖情况。
+
+
+
+彩色成像方面，Gemini 2 最高支持 **1920 × 1080 @ 30 fps**，可为目标识别、纹理记录和 RGB\-D 数据采集提供彩色图像输入。其 RGB 相机采用滚动快门，在相机或目标运动的场景中，应综合考虑运动速度、曝光时间、照明条件和安装振动，评估运动模糊及图像形变对任务效果的影响。
+
+
+
+### **硬件 D2C 与彩色点云**
+
+
+
+Gemini 2 支持相机端的**硬件 Depth\-to\-Color（D2C）对齐**。在支持的分辨率与帧率组合下，相机利用深度与 RGB 模组的内外参，将深度数据映射到彩色坐标系，使彩色图像中的检测框、分割区域能够与三维位置关联。SDK 还可根据深度及标定参数生成点云，并结合彩色图像构建彩色点云，为场景理解、三维重建和量测原型提供输入。图4展示的是官方产品数据手册中列出的 Gemini 2 相机支持的所有映射组合。
+
+![Gemini 2 支持的 D2C 组合](./assets/04-gemini-2-d2c-modes.png)
+
+*图4：Gemini 2 相机支持的 D2C 组合  来源：*[*官方产品数据手册*](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/07/27035236/Orbbec-Gemini-2-Series-DatasheetPublicV1.720240316.pdf)
+
+D2C 后视场受到彩色视场和映射裁切影响，对齐输出后虽然像素更多，但是也不会增加原始深度细节。相机到机械臂、底盘或世界坐标的变换仍需外参标定。
+
+
+
+### **近距离 LDP：补充单点距离信息**
+
+
+
+LDP 模块为 Gemini 2 提供近距离单点测距，实际距离输出范围为 **1–400 mm**；返回值为 **0** 时，表示在 400 mm 范围内未检测到障碍物。其参考误差为：**20–200 mm 时 ±15 mm，≥200 mm 时 ±5%**。此外，LDP 还参与近物条件下的红外投射功率控制。
+
+
+
+Orbbec 在介绍这款相机时提到的“零盲区”，应结合主双目深度与 LDP 单点测距的互补关系理解：主双目提供场景深度图，LDP 则补充近端的单点距离信息。但这种补充并不是说相机能够在 **0–200 mm** 范围内输出连续、稠密的整幅深度图。
+
+
+
+### **IMU、触发与多机同步**
+
+
+
+Gemini 2 内置六轴 IMU，支持 **100 / 200 / 500 / 1000 Hz** 输出频率，陀螺仪量程为 **±17\.45 rad/s（±1000 dps）**，加速度计量程为 **±39\.2 m/s²（±4 g）**。IMU 与 IR、Depth、RGB 数据采用共同时间参考，便于关联图像与惯性测量，为视觉惯性融合、运动状态估计和数据分析提供输入。
+
+
+
+在多相机系统中，Gemini 2 支持通过**星形或链式拓扑**实现同步。手册给出的 **帧间时间差 ≤3 ms** 以关闭自动曝光为条件；集成时还需配套设置触发方式、时钟复位与配帧策略。在此基础上，通过空间外参标定与坐标变换，将各相机的数据统一到机器人或重建系统的参考坐标系，才能进一步开展多视角融合与三维重建。
+
+
+
+## **四、核心规格与条件化解读**
+
+
+
+### **深度、IR 与 RGB**
+
+
+
+|参数|Gemini 2 规格|条件与解释|
+|---|---|---|
+|深度技术 / 基线|Active Stereo IR / 50 mm|LDM 标称 850 nm|
+|主深度范围|0\.15–10 m|远端数据与目标反射率 \>10% 等条件相关|
+|总表理想范围|0\.2–5 m|各模式进一步细分，见后文|
+|相对 RMS 指标|\<2% @ 2 m|1280 × 800、中心 81% ROI、反射率 \>80% 平面|
+|深度视场|H 91° / V 66° / D 101°，±3° @ 2 m|有效深度视场随距离变化|
+|Depth 代表配置|1280 × 800 @ 30 fps；640 × 400 @ 60 fps|深度 60 fps 限 Binned Sparse Default|
+|IR 代表配置|1280 × 800 @ 30 fps；640 × 400 @ 60 fps|同样保留模式与并发条件|
+|RGB 代表配置|1920 × 1080 @ 30 fps；1280 × 720 @ 60 fps|格式、模式和带宽条件见流表|
+|RGB FOV|16:9：H 86° / V 55° / D 94°，±3°|4:3：H 63° / V 50° / D 75°，±3°|
+|快门|IR：全局；RGB：滚动|彩色动态表现需独立评估|
+|LDP|940 nm；实际输出 1–400 mm|单点通道；0 的特殊含义见前文|
+|IMU|六轴；100 / 200 / 500 / 1000 Hz|陀螺仪 ±17\.45 rad/s；加速度计 ±39\.2 m/s²|
+|激光等级|Class 1|适用于原厂完整光学结构和正常使用条件|
+
+**精度如何理解**：Spatial Precision 以有效深度点相对拟合平面的 RMS 噪声归一化计算，描述空间一致性；它与对真实距离的 Depth Accuracy 不同。中心 90% × 90% ROI 是图像面积的 81%，不是宽高各 81%；全量程、全材质和全画面表现需独立验证。可进一步参考[质量指标定义](https://doc.orbbec.com/documentation/Orbbec%20Gemini%20330%20Series%20Documentation/Depth%20Quality%20Metrics)。
+
+
+
+### **深度工作模式与适用方向**
+
+
+
+|模式|Gemini 2 官方理想范围|代表性深度配置|选择方向|
+|---|---|---|---|
+|Unbinned Dense Default|0\.20–5\.0 m|1280 × 800，最高 30 fps|深度密度与质量优先；适合环境点云、三维扫描、静态/低速测量|
+|Unbinned Sparse Default|0\.20–5\.0 m|1280 × 800，最高 30 fps|平衡深度质量与功耗；低反材质和半室外场景需实测验证|
+|Binned Sparse Default|0\.15–2\.5 m|640 × 400 / 320 × 200，最高 60 fps|近端、高帧率、低功耗；适合避障与高速运动，但空间细节下降|
+|Obstacle Avoidance|0\.20–5\.0 m|1280 × 800，最高 30 fps|机器人障碍感知；重点验证细小目标、低矮/悬空目标与边缘稳定性|
+
+模式间的精度与功耗等级属于厂商相对分类；实际效果应在相同目标、距离和照明下对比。
+
+在 **Binned Sparse Default** 模式下，Gemini 2 的官方理想工作范围为 **0\.15–2\.5 m**，Gemini 2 L 则为 **0\.25–5\.0 m**，两款相机应分别按各自的模式范围规划任务距离。预设配置方面，官方产品数据手册为 Gemini 2 列出了 **Obstacle Avoidance（避障）**，并将 **Dimensioning（尺寸测量）**标为 **N/A**；Gemini 2 L 则提供 Dimensioning 预设。因此，开发者仍可基于 Gemini 2 的深度与点云数据构建尺寸估算和三维重建流程，但需要配套标定、点云处理及量测算法，并与 Gemini 2 L 的专用测量预设加以区分。
+
+
+
+### **USB 数据格式与帧率组合**
+
+
+
+|流|手册 USB 3\.0 链路格式|代表性配置|使用重点|
+|---|---|---|---|
+|Depth|Y14H14 / RLE|1280 × 800：最高 30 fps；低分辨率最高 60 fps|SDK 侧可输出 Y16，读取实际深度比例|
+|IR|Y8H8 / MJPEG|1280 × 800：最高 30 fps；低分辨率最高 60 fps|60 fps 受对应工作模式约束|
+|RGB|YUYV / MJPEG|1920 × 1080：最高 30 fps；1280 × 720 等配置有 60 fps 表项|核对所选模式、格式和并发组合|
+
+官方产品数据手册注释将 60\* fps 关联至 Binned Sparse Default 的相机模式，本文档保留这一条件。同时，上表中列出的各个数据流通道的可行配置并非是可以随意自行组合的，实际工程应用中应到考虑数据传输带宽来具体配置各个数据流通道。
+
+
+
+在 USB 2\.0 下，手册列出的 1280 × 800 Depth 最高为 10 fps，部分低分辨率最高为 30 fps。多流采集优先验证 USB 3\.x；同时区分链路原生格式与 SDK 解码、转换后的输出，例如应用获得 RGB8 并不代表 USB 原生传输 RGB8。
+
+
+
+### **电气、机械与环境**
+
+
+
+|参数|手册规格|集成说明|
+|---|---|---|
+|供电|DC 5 V，电流能力 ≥1\.5 A|端口、Hub 与线材需覆盖供电及峰值需求|
+|典型平均功耗|\<2\.5 W|指定配置：Depth \+ RGB 同时开启，IR 关闭，按典型参数运行|
+|最大平均 / 峰值功耗|峰值平均 \<2\.5 W；最大峰值 \<7\.0 W|不能只按典型平均值设计供电；USB 3\.0 链路按 DC 5 V ≥1\.5 A 设计|
+|尺寸 W × H × D|90 × 25 × 30 mm，±0\.5 mm|插头与运动线束空间另计|
+|重量|97 g，±3 g|当前官方商城简化标注为 98 g|
+|安装孔|底部 1 × 1/4\-20 UNC；背部 2 × M3|螺钉与孔深以目标版本图纸确认|
+|工作环境|0–40 ℃；\<95% RH，无冷凝|室内 / 半户外适用，仍需评估环境红外与凝露|
+|防护 / 散热|IP5X / 被动散热|IP5X 仅代表防尘等级，未给出液体防护；保持背面散热路径畅通|
+
+典型、最大平均和瞬时峰值对应不同条件，供电端口与线材也需覆盖峰值需求。
+
+
+
+## **五、接口、安装与使用条件**
+
+
+
+Gemini 2 通过 **USB Type\-C 完成数据传输与 5 V 供电**，外部触发与多机同步则使用独立的 **8\-Pin 接口**。连接时优先采用支持 USB 3\.x 的官方或规格匹配的数据线，并确认主机端口、线材与 Hub 的传输和供电能力满足目标流组合。
+
+![Gemini 2 机身与接口](./assets/05-gemini-2-housing-and-ports.png)
+
+*图5：Gemini 2 机身与接口  来源：*[*官方产品数据手册*](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/07/27035236/Orbbec-Gemini-2-Series-DatasheetPublicV1.720240316.pdf)*；针脚方向以手册接口图为准*
+
+如图6\~图8所示，8\-Pin 包含 VCC、GPIO\_OUT、VSYNC\_OUT、TIMER\_SYNC\_OUT、RESET\_IN、VSYNC\_IN、TIMER\_SYNC\_IN 和 GND。VCC 是同步逻辑电平参考，默认 1\.8 V，可按设计使用 3\.3 / 5 V，与 Type\-C 主供电分开核对。配套线束或同步模块应结合接口观察方向、电平、驱动能力和时序使用；首次进行单机出图测试时，无需外部同步线。
+
+![Gemini 2 多机同步接口引脚定义](./assets/06-gemini-2-sync-pinout.png)
+
+*图6：Gemini 2 系列相机的多机同步接口引脚定义表  来源：*[*官方产品数据手册*](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/07/27035236/Orbbec-Gemini-2-Series-DatasheetPublicV1.720240316.pdf)
+
+![Gemini 2 多机同步接口电气参数](./assets/07-gemini-2-sync-electrical-specs.png)
+
+*图7：Gemini 2 系列相机的多机同步接口引脚的电气参数表  来源：*[*官方产品数据手册*](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/07/27035236/Orbbec-Gemini-2-Series-DatasheetPublicV1.720240316.pdf)
+
+![Gemini 2 多机同步接口电气参数续表](./assets/08-gemini-2-sync-electrical-specs-continued.png)
+
+*图8：Gemini 2 系列相机的多机同步接口引脚的电气参数表（续）  来源：*[*官方产品数据手*](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/07/27035236/Orbbec-Gemini-2-Series-DatasheetPublicV1.720240316.pdf)
+
+机械安装可使用底部 **1 × 1/4\-20 UNC** 或背部 **2 × M3** 安装孔。装配前核对孔位、螺钉有效长度和扭矩；相机位置应确保 IR、LDM、RGB 与 LDP 均无遮挡，并为插头、线缆弯曲及末端运动预留空间。
+
+![Gemini 2 二维结构图](./assets/09-gemini-2-mechanical-drawing.png)
+
+*图9：Gemini 2 二维结构图  来源：*[*官方产品数据手册*](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/07/27035236/Orbbec-Gemini-2-Series-DatasheetPublicV1.720240316.pdf)
+
+
+
+设备采用被动传热，支架与外壳需兼顾固定和散热。若增加透明前窗，应同时评估 RGB、850 nm 主动双目与 940 nm LDP 的透光需求，并重新验证成像和测距。官方产品数据手册注明的“ **IP5X **”是表示防尘等级，但并未提供防水等级，所以整机防护需按实际环境设计。
+
+
+
+![Gemini 2 官方机身视图](./assets/10-gemini-2-housing-view.png)
+
+*图10：Gemini 2 官方机身视图  来源：*[*Orbbec 官方商店*](https://store.orbbec.com/products/gemini-2)
+
+
+
+## **六、应用案例**
+
+
+
+### **1\. AMR / AGV 环境感知与障碍物提取**
+
+
+
+宽视场深度、LDP、IMU 和不同工作模式可作为局部几何、障碍物距离与环境理解的输入。模式选择应结合安装高度、运动速度、目标尺寸和更新周期；导航、规划及底盘控制由机器人系统完成。
+
+![AMR 与 AGV 环境感知与障碍物提取案例](./assets/11-amr-obstacle-perception.png)
+
+
+
+### **2\. 协作机械臂抓取与仓储拣选**
+
+
+
+RGB\-D 对齐和彩色点云可用于目标分割、三维定位、抓取候选生成和料箱观察。手眼标定与目标材质验证应先于完整动作闭环；运动场景另需评估滚动快门 RGB 的影响。
+
+![协作机械臂抓取与仓储拣选案例](./assets/12-robot-arm-grasping.png)
+
+
+
+### **3\. 物体轮廓、尺寸估算与三维重建**
+
+
+
+Dense 模式可作为较完整表面点云的验证起点，接续裁剪、分割、配准和几何拟合。Gemini 2 可用于开发尺寸估算流程，但没有官方产品数据手册所列的 2 L Dimensioning 预设，量测误差需独立建立基准。
+
+![物体尺寸估算与三维重建案例](./assets/13-object-dimensioning-and-reconstruction.png)
+
+
+
+### **4\. **[**人体感知、体态与交互**](https://xcnogtoniyj5.feishu.cn/wiki/L1eKw8g5ciGFsAkzJK5c2eognwb?from=from_copylink)
+
+
+
+宽视场 RGB\-D 可用于全身覆盖、人体分割、动作捕捉、运动评估与无接触交互。
+
+<video controls preload="none" style={{ width: '100%' }} aria-label="InstantHMR 演示视频">
+  <source src={instantHmrDemo} type="video/mp4" />
+</video>
+
+<a href={instantHmrDemo}>打开 InstantHMR 演示视频（MP4）</a>
+
+
+
+## **七、与 Gemini 2L 的比较与选择**
+
+
+
+Gemini 2 与 Gemini 2L 共用主动双目、MX6600、LDP、IMU、硬件 D2C 和 8\-Pin 同步等基础能力。它们的差异主要体现在 **工作距离、RGB 成像、模式、供电和机械负载**，选型时应围绕具体任务取舍。
+
+
+
+|对比项|Gemini 2|Gemini 2L|
+|---|---|---|
+|制造商型号|G20155\-15|G20055\-15|
+|USB PID|0x0670|0x0673|
+|双目基线|50 mm|100 mm|
+|深度绝对范围|0\.15–10 m|0\.20–10 m|
+|理想 / 推荐范围|0\.20–5 m|0\.25–7 m|
+|指定平面相对 RMS|\<2% @ 2 m，1280×800，81% ROI|\<2% @ 4 m，1280×800，81% ROI|
+|深度代表配置|1280×800@30 fps；Binned Sparse 下 640×400@60 fps|1280×800@30 fps；Binned Sparse 下 640×400@60 fps|
+|Binned Sparse 理想范围|0\.15–2\.5 m|0\.25–5\.0 m|
+|RGB 快门|滚动快门|全局快门|
+|RGB 最高主分辨率|1920×1080@30 fps|1280×800@30 fps|
+|RGB 60 fps 配置|1280×720@60 fps|1280×720@60 fps|
+|RGB 完整视场|16:9：H 86° / V 55° / D 94°，±3°|H 94° / V 68° / D 104°，±3°|
+|特有工作模式|Obstacle Avoidance；Dimensioning 不适用|Dimensioning；Obstacle Avoidance 不适用|
+|手册供电|DC 5 V，≥1\.5 A|DC 5 V，≥2 A|
+|手册功耗口径|典型平均 \<2\.0 W；最大平均 \<2\.5 W；峰值 \<6\.5 W|现行官网：平均 ≤3\.0 W，峰值 \<10\.0 W|
+|尺寸 W×H×D|90×25×30 mm|124×29×26 mm，±0\.5 mm|
+|手册重量|97 g ±3 g|144 g ±3 g|
+|安装孔|底部 1×1/4\-20 UNC；背部 2×M3|底部 1×1/4\-20 UNC；背部 2×M3|
+|ROS2 启动文件|`gemini2.launch.py`|`gemini2L.launch.py`|
+|优先评估方向|空间受限、近中距离、1080p 彩色|中距离几何精度、动态彩色、测量预设与三维重建|
+
+RMS 行采用相同分辨率与测试目标条件，但测试距离不同，所以不能够认为两款在同一距离下误差相同！
+
+选型建议：如果项目优先考虑紧凑安装、较低末端负载或 1080p 彩色，可先评估 Gemini 2；若更关注数米范围的几何、动态 RGB 或 Dimensioning 预设，则可对照 Gemini 2L。此外，替换相机后，应重新核对电源、支架、流组合和内外参。
+
+
+
+## **八、软件与开发资源**
+
+
+
+|资源|用途|Gemini 2 关注点|
+|---|---|---|
+|[Orbbec SDK v2](https://github.com/orbbec/OrbbecSDK_v2)|C/C\+\+ 原生开发、设备枚举、流配置、D2C、点云、多设备同步|v2\.x 为新设计推荐路线；Gemini 2 属 v2\-main 支持设备|
+|[SDK / Viewer Releases](https://github.com/orbbec/OrbbecSDK_v2/releases)|SDK 安装包、Orbbec Viewer、变更日志与固件兼容说明|按 OS / 架构选包；Linux 需装 udev，Windows 需注册 frame metadata|
+|[Viewer 教程](https://orbbec.github.io/OrbbecSDK_v2/docs/tutorial/orbbecviewer.html)|设备信息查看、首帧预览、流参数、录制回放、D2C / 点云导出|教程以 Gemini 330 为例；Gemini 2 用自身深度工作模式，不照搬 330 预设|
+|[pyorbbecsdk v2\-main](https://github.com/orbbec/pyorbbecsdk/tree/v2-main)|Python 绑定，快速采集、算法原型、滤波链、标定、点云|包名 `pyorbbecsdk2`，导入 `pyorbbecsdk`；支持 Win/Linux x64\+ARM64/macOS|
+|[ROS 2 Wrapper v2\-main](https://github.com/orbbec/OrbbecSDK_ROS2/tree/v2-main)|ROS 2 节点、图像/点云/IMU 话题、TF、多相机、参数服务|Gemini 2 启动文件 `gemini2.launch.py`；推荐固件 **1\.4\.98**|
+|[Gemini 2 固件说明](https://github.com/orbbec/OrbbecFirmware/releases/tag/Gemini2-Firmware)|Gemini 2 专属固件包与《Gemini2 Series Firmware Upgrade》PDF|与 Gemini 2L（推荐 **1\.5\.2**）分开下载，勿混刷|
+|[官方 Python 示例索引](https://github.com/orbbec/pyorbbecsdk/blob/v2-main/examples/README.md)|分级示例：hello camera、对齐、点云、IMU、录制、深度工作模式切换|`advanced/12_depth_work_mode.py` 明确标注面向 **Gemini 2 series**|
+
+
+
+SDK v2 当前测试平台包括 Windows 10 及以上、Ubuntu 20\.04 / 22\.04 / 24\.04 x64、NVIDIA Jetson 等 ARM64、Android 13 和 Apple Silicon macOS。Python、ROS 2、Viewer 各自的发行包与支持范围另行核对\.
+
+### **固件与 SDK 版本配套**
+
+
+
+|Gemini 2 固件|最低配套 SDK|定位|变更要点|
+|---|---|---|---|
+|1\.4\.92|v1\.10\.5 / v2\.1\.1|最低支持固件（非推荐）|修复 LDP 异常触发；修复 Linux/ARM 下切换 AE 与设置亮度异常|
+|1\.4\.98|v1\.10\.22 / v2\.3\.5|当前推荐固件|新增 Depth AE ROI；调整 RGB 数据流相关中断服务优先级|
+
+
+
+新项目可从 SDK v2 开始；升级前确认型号、目标版本及官方步骤，先停流，升级后重新核验参数与数据。Gemini 2L 的 1\.4\.53 / 1\.5\.2 是另一型号的配套信息。
+
+
+
+## **九、快速上手：从首帧到 D2C 与 60 fps 验证**
+
+
+
+> **通用教程引用**：奥比中光相机通用快速上手教程（发布时关联已完成的飞书文档）。SDK / Viewer 安装、Windows 元数据注册、Linux udev 权限以及 Python / ROS 2 环境统一引用通用教程；本节补充 Gemini 2 的供电、模式与首轮检查。
+>
+>
+
+> 可用的官方操作参考：[Viewer 教程](https://orbbec.github.io/OrbbecSDK_v2/docs/tutorial/orbbecviewer.html)，要特别注意，其中的 330 系列预设名称不直接套用到 Gemini 2。
+>
+>
+
+
+
+### **准备与连接**
+
+
+
+\- 相机、稳定支架和 USB 3\.x 数据线；供电能力按 DC 5 V、≥1\.5 A 核对，并覆盖瞬时峰值。
+
+\- 首轮主机直连，约 0\.5–2 m 放置有纹理漫反射目标；该距离仅作为调试起点。
+
+\- 保证全部光学窗口无遮挡，首次单机不接外部同步线。
+
+\- 安装匹配架构的 SDK / Viewer，记录固件与系统权限配置。
+
+
+
+### **在 Orbbec  Viewer 中获得第一组数据**
+
+连接相机后，先记录以下设备信息：
+
+
+
+- 产品型号：Gemini 2。
+
+- USB VID / PID：`0x2BC5 / 0x0670`。
+
+- 序列号与固件版本。
+
+- 当前连接速度是 USB 3\.x 还是 USB 2\.0。
+
+- Viewer / SDK 版本与可枚举的深度模式。
+
+![Gemini 2 连接后的 Orbbec Viewer 界面](./assets/14-viewer-device-connected.jpeg)
+
+建议按“先单流、再多流；先原始数据、再对齐与点云”的顺序测试：
+
+
+
+1. 选择 Unbinned Dense Default、1280 × 800 @ 30 fps，开启 Depth，观察平面连续性、近远端稳定性和坏点分布。
+
+![Orbbec Viewer 深度流](./assets/15-viewer-depth-stream.jpeg)
+
+2. 分别开启 IR 与 RGB，确认 IR 图案、曝光变化和 RGB 色彩正常；RGB 可先用 1920 × 1080 @ 30 fps、MJPG。
+
+![Orbbec Viewer 彩色和红外图像](./assets/16-viewer-rgb-and-infrared.jpeg)
+
+3. 开启 IMU，建议先用 200 Hz，缓慢转动相机，检查三轴陀螺仪与加速度计数据方向和时间戳连续性。
+
+![Orbbec Viewer IMU 数据](./assets/17-viewer-imu-data.jpeg)
+
+4. 开启 D2C，检查物体边缘处的深度—彩色对齐；再生成彩色点云，观察近处遮挡边缘和远处平面。
+
+![Orbbec Viewer 彩色点云](./assets/18-viewer-colored-point-cloud.jpeg)
+
+5. 切换 Binned Sparse Default、640 × 400 @ 60 fps，确认当前固件、SDK 和 USB 链路确实支持该组合。
+
+![Orbbec Viewer Binned Sparse Default 模式](./assets/19-viewer-binned-sparse-default.jpeg)
+
+6. 若项目使用 LDP、外部触发或多机同步，单独记录返回值、曝光设置、接线拓扑和端到端时间差。
+
+
+
+**预期结果**：设备正确识别，所需图像与惯性数据连续更新；点云尺度与真实目标相符，多流组合无持续掉帧或 USB 重连。该结果建立数据链路基线，识别、量测与机器人任务性能另行验收。
+
+
+
+### **Python 与 ROS 2 入口**
+
+
+
+完成通用教程的安装、系统权限及官方示例仓库准备后，可从 Python 仓库根目录运行：
+
+
+
+```bash
+python examples/quick_start.py
+```
+
+
+
+预期打开彩色与深度并排预览；之后按[官方示例索引](https://github.com/orbbec/pyorbbecsdk/blob/v2-main/examples/README.md)继续验证对齐、点云、IMU、工作模式与录制。通用应用示例需要匹配设备功能和额外依赖，不等于完整机器人项目。
+
+
+
+ROS 2 已安装对应 Wrapper、完成构建并加载工作空间环境后，可运行：
+
+
+
+```bash
+ros2 launch orbbec_camera gemini2.launch.py
+ros2 topic list
+```
+
+
+
+当前[官方启动文件](https://github.com/orbbec/OrbbecSDK_ROS2/blob/v2-main/orbbec_camera/launch/gemini2.launch.py)的彩色宽、高、帧率为 0，格式为 ANY，由设备选择配置；复现实验时应显式记录实际选择结果。
+
+
+
+
+
+## **十、常见问题与排查**
+
+
+
+|现象或问题|检查顺序与解释|
+|---|---|
+|无法识别或反复断连|数据线 / 供电 → 主机直连 USB 3\.x → 系统权限与元数据 → 程序占用 → 固件 / SDK|
+|无法开启 60 fps|USB 速度 → Binned Sparse 模式 → 分辨率与格式 → 当前枚举 → 并发负载|
+|近处无深度，但 LDP 有值|核对当前模式近端范围；LDP 是独立单点信息，不填补整幅深度|
+|镜面、透明或暗色目标孔洞多|检查原始 IR、光照、曝光与材质，再比较模式和滤波后的点损失|
+|彩色目标出现倾斜或形变|核对 RGB 滚动快门、目标速度、曝光和安装振动|
+|D2C 或彩色点云边缘错位|原始帧与时间戳 → 支持的对齐组合 → 标定参数 → 遮挡与运动|
+|点云尺度或机器人坐标异常|深度比例 / 单位 → 内外参 → 相机到机器人坐标链|
+|同步后仍有点云重影|配帧与吸收 → USB 掉帧 → 触发设置 → 多机外参及目标运动|
+|是否有 Dimensioning 预设|V1\.7 对 Gemini 2 标为 N/A；该预设属于 Gemini 2L，详见对比表|
+
+
+
+## **十一、重要使用提醒**
+
+
+
+\- 工作距离按模式规划，10 m 端点与理想范围、任务精度分别理解。
+
+\- 保留 \<2% 的分辨率、距离、ROI、反射率及拟合平面 RMS 定义。
+
+\- IR 全局快门与 RGB 滚动快门分别评价；LDP、IMU、RGB\-D 也各有输出形态和用途。
+
+\- 高帧率、多流、对齐和点云按实际组合验证；同步不能替代空间外参标定。
+
+\- IP5X、半户外适用范围与整机环境防护分别判断；替换为 2L 后重新核对供电与安装。
+
+
+
+## **十二、技术参考资料**
+
+
+
+|资料|入口|用途|
+|---|---|---|
+|官方产品与图片|[Gemini 2 官方商城](https://store.orbbec.com/products/gemini-2)|产品身份、当前规格和原图|
+|官方手册|[Gemini 2 Series V1\.7](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/07/27035236/Orbbec-Gemini-2-Series-DatasheetPublicV1.720240316.pdf)|Gemini 2 / 2L 对照、模式、接口与测试条件|
+|接口与同步针脚|[手册第 39–40 页及附录 I](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/07/27035236/Orbbec-Gemini-2-Series-DatasheetPublicV1.720240316.pdf#page=39)|观察方向、逻辑电平和时序|
+|机械图|[附录 II，第 50 页](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/07/27035236/Orbbec-Gemini-2-Series-DatasheetPublicV1.720240316.pdf#page=50)|Gemini 2 结构尺寸和安装布局|
+|SDK / Viewer|[SDK v2](https://github.com/orbbec/OrbbecSDK_v2)；[Releases](https://github.com/orbbec/OrbbecSDK_v2/releases)；[Viewer 教程](https://orbbec.github.io/OrbbecSDK_v2/docs/tutorial/orbbecviewer.html)|安装、型号支持与首帧验证|
+|固件|[Gemini2\-Firmware](https://github.com/orbbec/OrbbecFirmware/releases/tag/Gemini2-Firmware)|型号固件、配套 SDK 与升级资料|
+|Python / 示例|[v2\-main](https://github.com/orbbec/pyorbbecsdk/tree/v2-main)；[示例索引](https://github.com/orbbec/pyorbbecsdk/blob/v2-main/examples/README.md)|RGB\-D、点云、IMU、模式和原型|
+|ROS 2|[Wrapper](https://github.com/orbbec/OrbbecSDK_ROS2/tree/v2-main)；[Gemini 2 启动文件](https://github.com/orbbec/OrbbecSDK_ROS2/blob/v2-main/orbbec_camera/launch/gemini2.launch.py)|图像、点云、TF 与机器人数据接入|
+|对比型号|Gemini 2L 完整 Wiki（待导入）|长基线、全局快门 RGB 与 Dimensioning|
+|相关近距型号|Gemini 305（待导入）；[Gemini 305g](../orbbec-gemini-305g/index.md)|其他近距 RGB 双目方案阅读|
