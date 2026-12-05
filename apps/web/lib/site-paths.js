@@ -1,4 +1,3 @@
-import officialProjects from '../data/official-projects.json' with { type: 'json' };
 import { productSearchLabels, searchRank } from './search.js';
 import wikiCards from '../data/wiki-cards.json' with { type: 'json' };
 
@@ -31,10 +30,7 @@ export const publicArticles = [
   ...wikiCards.map(({ id, href, ...card }) => ({
     ...card, kind: 'wiki', href: href || '/wiki/index.html#' + id,
   })),
-  ...officialProjects.map(project => ({
-    ...project, kind: 'project', href: '/projects/' + project.slug + '.html',
-    category: 'Edge AI',
-  })),
+  ...__ROBOXHUB_PROJECT_ARTICLES__,
 ];
 
 export const articles = publicArticles;
