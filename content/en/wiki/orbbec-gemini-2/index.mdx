@@ -18,13 +18,11 @@ translationSourceSha256: ec208c0778ad23cdef8c13c80c6dead612e4fa7f72729585f2e98aa
 
 # Orbbec Gemini 2: Compact Active Stereo RGB-D for Near- to Mid-Range Robot Perception
 
-![Gemini 2 Camera Appearance](./assets/01-gemini-2-product.png)
+![Front view of the Orbbec Gemini 2 camera](./assets/01-gemini-2-product.webp)
 
-*Figure 1: Gemini 2 Source:*[*Orbbec Official Shop*](https://store.orbbec.com/products/gemini-2)
+*Figure 1. Gemini 2 camera. Source: [Orbbec Official Shop](https://store.orbbec.com/products/gemini-2).*
 
-> Model code:`G20155-15`;  Interface version: USB Type-C, with a separate 8-Pin sync interface;  VID / PID: `0x2BC5 / 0x0670`
->
->
+> **Model code:** `G20155-15` · **Interfaces:** USB Type-C and a separate 8-pin sync port · **USB VID/PID:** `0x2BC5 / 0x0670`
 
 
 
@@ -52,7 +50,7 @@ Its main depth range is **0.15–10 m**, and the datasheet lists an ideal range 
 
 
 
-Gemini 2 uses active infrared double-eye imaging: two global shutter IR cameras observe the same scene, 850 nm scattered with weak texture surfaces complementing matching features, MX6600 calculates depth in the machine according to disparity and the assigned parameters. Host reading depth, colour, IR and inertial data, followed by point cloud, identification, positioning and robotic algorithms.
+Gemini 2 uses two global-shutter infrared cameras to capture the same scene. The projected infrared speckle adds texture to otherwise smooth surfaces, helping the cameras match features at 850 nm. The onboard MX6600 calculates depth from stereo disparity and camera calibration. The host can read depth, color, infrared, and inertial data for point-cloud generation, recognition, localization, and robotics applications.
 
 
 
