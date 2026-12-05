@@ -7,6 +7,8 @@
 
 ## Wiki 上新
 
+**改动范围。** 内容团队和他们的 Agent 上新或更新英文 Wiki 时，只改本次投稿对应的文章目录 `content/en/wiki/<slug>/`，包括正文和同目录的 `assets/`。页面源码、组件和模板由网站负责人维护。需要改动文章目录外的文件时，交给网站负责人处理。合并前在 PR 的 **Files changed** 核对改动范围。
+
 1. **目录。** 每篇英文 Wiki 放在 `content/en/wiki/<slug>/`。目录名用小写英文、数字和连字符。正文用 `index.md`，需要组件或播放器时用 `index.mdx`，两者选一。更新已有文章时沿用原目录名，保持网址稳定。
 2. **字段与分类。** 正文开头的 YAML 必填 `title`、`description`、`lang: en` 和一个 `topic`。`topic` 原样填写 [Wiki 的 Technical topic 筛选项](https://roboxhub.ai/wiki/browse.html)，例如 `Sensor hardware`，完整选项来自 [现有 Wiki 卡片的 `topic`](apps/web/data/wiki-cards.json)。可填 `products` 关联现有产品 SKU，用于品牌和型号筛选。可填 `tags` 作为搜索关键词，使用字符串列表。构建通过后，英文新稿自动进入 Wiki 和搜索。
 3. **素材与封面。** 文章图片放在同目录的 `assets/`，在正文用 Markdown 引用 `./assets/文件名`。网站默认用正文首图做封面。要另传封面，把图片也放在 `assets/`，在开头填 `cover: ./assets/cover.webp`。文件名保持英文和大小写一致，公开图片里的标注用英文。产品专属 Wiki 的目录名与唯一关联的 SKU 一致时，产品页可直接复用正文首图。视频和大文件按[媒体交付规则](docs/operations/wiki-import-and-media.md)处理。
