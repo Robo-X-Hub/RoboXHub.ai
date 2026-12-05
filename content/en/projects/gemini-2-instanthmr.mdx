@@ -1,0 +1,972 @@
+---
+title: Run InstantHMR on Jetson Orin Nano with Gemini 2
+description: Use an Orbbec Gemini 2 and NVIDIA Jetson Orin Nano for pose estimation. Record an RRD session and replay it in Rerun.
+pageType: doc-wide
+sidebar: false
+outline: false
+---
+
+import { ProjectRequirements } from '@site/components/ProjectRequirements.jsx';
+
+<p><a href="https://forum.roboxhub.ai/">Browse Community Projects</a></p>
+
+# Run InstantHMR on Jetson Orin Nano with Gemini 2
+
+<ProjectRequirements slug="gemini-2-instanthmr" />
+
+Use an 8 GB NVIDIA Jetson Orin Nano, JetPack 6, and an Orbbec Gemini 2 to estimate human poses from the camera's RGB stream. This guide takes you from the first camera frame to a 30-second RRD recording that you can replay on a separate computer.
+
+To try interactive replay, record your own <code>.rrd</code> file in <a href="#recording">section 6</a>, then open it in Rerun in <a href="#desktop-playback">section 7</a>. For a separate camera-free example, <a href="/projects/depth-mask.html">try the depth-mask demo with synthetic input</a>.
+
+<nav className="rx-review-project-related" aria-label="Related resources">
+  <ul>
+    <li><a href="/products/orbbec-gemini-2.html">Orbbec Gemini 2 product details</a></li>
+    <li><a href="/wiki/index.html#gemini-2">Browse Gemini 2 developer resources</a></li>
+    <li><a href="https://github.com/bladewin-smith/InstantHMR/blob/main/docs/jetson-orin-nano-gemini2-guide.zh-CN.md" hrefLang="zh-CN">Read the original in Simplified Chinese</a></li>
+  </ul>
+</nav>
+
+This English guide describes the setup and results reported by the project authors.
+
+<figure className="rx-instanthmr-figure">
+  <figcaption>InstantHMR workflow diagram</figcaption>
+  <ol aria-label="InstantHMR data flow">
+    <li>Capture RGB frames with Gemini 2</li>
+    <li>Estimate 3D pose on Jetson</li>
+    <li>Write an RRD recording</li>
+    <li>Replay in Rerun on a desktop</li>
+  </ol>
+</figure>
+
+## Where to start
+
+- Sections 1–2 explain the adaptation and what it can be used to study.
+- Sections 3–5 cover hardware, power, the JetPack 6 environment, and Gemini 2 setup.
+- Sections 6–8 cover headless recording, desktop playback, and the first-run checklist.
+- Section 9 covers issues the authors encountered on the device.
+- Sections 10–22 explain the camera model, person detection, InstantHMR, kinematic fitting, temporal filters, ONNX Runtime, RRD, and depth fusion.
+- The appendices collect commands, paths, and cache locations.
+
+## Part 1. Deploy and record
+
+### 1. Project origin, adaptation, and outputs
+
+#### 1.1 Project origin
+
+The [Jetson adaptation](https://github.com/bladewin-smith/InstantHMR) builds on [Naturalpad-studio/InstantHMR](https://github.com/Naturalpad-studio/InstantHMR). InstantHMR estimates a person's 3D pose and shape from a single RGB image. It can produce 70 2D and 3D keypoints and a full Momentum Human Rig (MHR) mesh.
+
+This guide follows the authors' reference setup: Jetson Orin Nano 8 GB, JetPack 6, Ubuntu 22.04, Python 3.10, Orbbec Gemini 2 with Orbbec SDK v2, CUDA 12.6, cuDNN 9.6, TensorRT 10.7, NVIDIA's Jetson build of PyTorch 2.5.0a0, and ONNX Runtime GPU 1.20.0. The fork retains the upstream image, video, ordinary webcam, and desktop GPU modes.
+
+#### 1.2 What the adaptation adds
+
+| Change | What it does |
+| --- | --- |
+| Native Gemini 2 input | Reads RGB frames through `pyorbbecsdk2` instead of treating the camera as a generic `/dev/video*` device. |
+| Camera calibration | Reads the color stream's `fx`, `fy`, `cx`, and `cy` intrinsics and passes them into the recovery pipeline. |
+| Hardware timestamps | Uses camera timestamps for temporal pose filtering, reducing the effect of host scheduling jitter. |
+| Orin Nano 8 GB preset | Uses InstantHMR small with fit1 and RF-DETR nano, caps the result at two people, detects every two frames, and sets a 2 GiB TensorRT workspace limit. |
+| Headless by default | With `--jetson`, the native Rerun window stays closed on the device, reducing GPU, CPU, and display load. |
+| Bounded RRD recording | Limits the capture duration and frame count, and controls how often frames are written to RRD. |
+| cuDNN 9.6 compatibility | Rewrites the affected ONNX convolution from asymmetric padding to a symmetric convolution followed by Slice, and caches the rewritten graph. |
+| Local model cache first | Reuses cached Hugging Face files before making network requests. |
+| JetPack 6 dependency pins | Resolves compatibility issues among RF-DETR, Transformers, PyAV, Supervision, Rerun, and NumPy. |
+| Diagnostics | `tools/check_jetson.py` checks CUDA, cuDNN, ORT, TensorRT, dependencies, the camera, and an actual HMR prediction. |
+
+#### 1.3 Per-person outputs
+
+- Person bounding box and detection confidence.
+- 70 2D keypoints in image pixels and 70 3D keypoints in meters.
+- An MHR body mesh with 18,439 vertices.
+- 204 MHR pose and skeleton parameters and 45 body-shape parameters.
+- A translation vector in camera coordinates.
+- Separate per-frame timings for RF-DETR and InstantHMR.
+
+#### 1.4 Limits of the prototype
+
+The main pipeline uses the Gemini 2 color stream. It does not feed the depth map into InstantHMR. Pose estimates can degrade with occlusion, loose clothing, backlighting, fast motion, extreme viewpoints, or a person occupying only a small part of the image.
+
+This research prototype is not safety-certified. Do not use a single model result as the only basis for stopping machinery, diagnosing a condition, responding to a fall, or making another safety decision. The 8 GB Orin Nano setup is for inference. Use an appropriately sized workstation or server for training, fine-tuning, and large-scale evaluation.
+
+Before redistribution or commercial use, check the code and asset licenses separately. The project uses Apache 2.0 for its main code. Model weights and some training assets have separate terms in `LICENSE-SAM`. The nano, tiny, small, and medium weights carry noncommercial restrictions according to the project documentation. See <a href="#licenses">section 22</a> for the source links.
+
+### 2. Application ideas
+
+These examples illustrate research directions. Validate the actual viewpoint, lighting, crowd density, and cost of false positives before deployment. Define operational rules, logging, privacy controls, and human review appropriate to the use.
+
+#### 2.1 Industrial posture and ergonomics
+
+At a fixed workstation, record motions such as bending, reaching, squatting, carrying, or unusual falls for ergonomic research and process review. Equipment shutdown requires redundant sensors, explicit decision logic, and a validated safety controller.
+
+#### 2.2 Human–robot interaction
+
+Body landmarks and orientation can provide approximate spatial context for mobile robots, arms, and service robots. Study interaction policies, shared workspaces, or recorded sequences. Use certified safeguards, such as safety LiDAR or a safety PLC, wherever collaborative robot safety is involved.
+
+#### 2.3 Exercise and movement research
+
+Record skeletal trajectories during squats, lunges, or arm raises to compare movements over time. Use the recording for research or coaching review. It does not replace medical imaging, a clinical assessment, or a professional diagnosis.
+
+#### 2.4 Interactive spaces and digital twins
+
+With appropriate permission and anonymization, map body positions and poses into an exhibition, digital-twin prototype, or small-scale movement study. Process data on the edge where practical and define retention periods and access rules for raw images.
+
+#### 2.5 Offline motion collection
+
+An RRD can store images, 2D skeletons, 3D meshes, and timings together for offline review and comparison of models, thresholds, or filters. Treat the recording as personal data whenever raw RGB frames could identify someone.
+
+### 3. Prepare the hardware and power
+
+#### 3.1 Equipment
+
+| Item | What to prepare |
+| --- | --- |
+| Compute | Jetson Orin Nano 8 GB and a compatible carrier board. The preset assumes 8 GB of shared memory. |
+| Power | Supply and cables that meet the carrier manufacturer's specifications. The camera, CPU, GPU, NVMe, and display can draw current at the same time. |
+| Cooling | An active heatsink and fan with clear airflow for model loading, inference, and TensorRT engine builds. |
+| Storage | Prefer a 128 GB or larger NVMe SSD for model files, rewritten ONNX graphs, TensorRT engines, and RRD recordings. |
+| Camera | Orbbec Gemini 2. The reference device used firmware 1.4.98. |
+| Data cable | A short, dependable USB 3 data cable. A charge-only or poor cable can cause dropouts or negotiation at 480 Mbit/s. |
+| Optional USB hub | A quality, independently powered USB 3 hub can move the camera's load off the carrier's USB power rail. |
+| Network | Connectivity for the first model download. Once the files are cached, inference can run offline. |
+| Playback computer | A Windows, Linux, or macOS computer for opening the RRD without adding 3D rendering load to the Jetson. |
+
+The Gemini 2 datasheet lists a peak power draw above its average. If the board has reported overcurrent, normal average power does not demonstrate adequate headroom. Startup, inference spikes, camera state changes, and local 3D rendering can coincide.
+
+#### 3.2 Power checks before the first recording
+
+Query the current power mode:
+
+```bash
+sudo nvpmodel -q
+```
+
+Use a constrained mode supported by the carrier board. Leave `MAXN SUPER` off and do not run `sudo jetson_clocks` during initial validation.
+
+Record the overcurrent counter values before inference:
+
+```bash
+grep "" /sys/class/hwmon/hwmon*/oc*_event_cnt 2>/dev/null
+```
+
+Repeat the command after the 30-second test. If a counter rises or the system freezes, blanks the display, or restarts, address power delivery and peak load before continuing. Keep the INA3221 current limits and BPMP throttling protections in place. See [NVIDIA's Orin power and performance documentation](https://docs.nvidia.com/jetson/archives/r36.4.3/DeveloperGuide/SD/PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html) and the [Gemini 2 datasheet](https://www.orbbec.com/wp-content/uploads/2023/04/ORBBEC_Datasheet_Gemini-2-1.pdf).
+
+### 4. Reference software versions
+
+These are the versions reported for the project authors' device. CUDA, cuDNN, TensorRT, PyTorch, and ONNX Runtime are ABI-sensitive on Jetson. Update them as a compatible stack.
+
+| Component | Reference version or state |
+| --- | --- |
+| OS and architecture | Ubuntu 22.04, Linux 5.15.148-tegra, aarch64 |
+| Python | 3.10.12 |
+| CUDA and cuDNN | CUDA 12.6. cuDNN 9.6, reported as `90600` by `torch.backends.cudnn.version()`. |
+| PyTorch and torchvision | NVIDIA PyTorch 2.5.0a0+872d972e41.nv24.08, Jetson torchvision 0.20.0a0 |
+| ONNX Runtime GPU | 1.20.0, with TensorRT, CUDA, and CPU providers visible |
+| TensorRT | 10.7.0 |
+| Orbbec SDK | `pyorbbecsdk2` 2.1.1 and SDK runtime 2.8.6 |
+| Gemini 2 | Firmware 1.4.98, RGB 1280 × 720 at 30 fps |
+| Detection stack | RF-DETR 1.5.1, Transformers 4.57.3, Supervision 0.29.1, PyAV 12.3.0 |
+| NumPy and Rerun on Jetson | NumPy 1.26.4, Rerun SDK 0.22.1 |
+
+Use the steps below for JetPack 6, Python 3.10, and CUDA 12. A JetPack 7 device with Python 3.12 and CUDA 13 uses the fork's `requirements-jetson-jp7.txt`. Its ORT wheel is for that environment.
+
+### 5. Set up the JetPack 6 environment
+
+Run these commands in Bash on the Jetson. The examples use `~/ws/InstantHMR`. Substitute your checkout path if it differs.
+
+#### 5.1 Confirm JetPack, architecture, and Python
+
+```bash
+uname -m
+cat /etc/nv_tegra_release
+python3 --version
+```
+
+Expect `aarch64`, Python 3.10.x, and a CUDA 12.x JetPack stack. Verify NVIDIA PyTorch, CUDA, and cuDNN:
+
+```bash
+python3 - <<'PY'
+import torch
+
+print("torch:", torch.__version__)
+print("torch CUDA:", torch.version.cuda)
+print("cuDNN:", torch.backends.cudnn.version())
+print("CUDA usable:", torch.cuda.is_available())
+print("GPU:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else None)
+PY
+```
+
+If `CUDA usable` is false, repair JetPack and NVIDIA PyTorch before installing the project dependencies. Keep the Jetson-specific PyTorch build.
+
+#### 5.2 Install missing system tools
+
+Keep the working JetPack CUDA, cuDNN, TensorRT, PyTorch, and ORT installations. Install the missing general-purpose packages:
+
+```bash
+sudo apt update
+sudo apt install -y python3-venv python3-pip libopenblas-dev libgl1 git
+```
+
+#### 5.3 Get the Jetson fork
+
+For a new checkout:
+
+```bash
+mkdir -p ~/ws
+cd ~/ws
+git clone https://github.com/bladewin-smith/InstantHMR.git
+cd InstantHMR
+```
+
+For an existing checkout:
+
+```bash
+cd ~/ws/InstantHMR
+git status
+git pull --ff-only origin main
+```
+
+Check `git status` before pulling. If you have local edits, preserve them or use a fresh checkout.
+
+#### 5.4 Create a dedicated virtual environment
+
+The system Python usually provides Jetson's CUDA-enabled PyTorch, torchvision, and ORT. Use `--system-site-packages` so the virtual environment can see those builds while pinning the project's other dependencies.
+
+If Conda's `(base)` is active, deactivate it:
+
+```bash
+conda deactivate 2>/dev/null || true
+```
+
+Create and activate the environment, then verify the interpreter:
+
+```bash
+cd ~/ws/InstantHMR
+python3 -m venv --system-site-packages .venv-jp6-v2
+source .venv-jp6-v2/bin/activate
+python -m pip install --upgrade pip
+```
+
+```bash
+which python
+python --version
+```
+
+The interpreter should be:
+
+```text
+.../InstantHMR/.venv-jp6-v2/bin/python
+```
+
+If a traceback points into `~/.local/lib/python3.10/site-packages`, check the activation and user-site package contamination. Avoid accumulating more package upgrades in the shared user environment.
+
+#### 5.5 Install the pinned dependencies
+
+```bash
+python -m pip install -r requirements-jetson.txt
+```
+
+Avoid these standalone upgrades in the JetPack 6 environment:
+
+```text
+pip install --upgrade torch torchvision
+pip install --upgrade rfdetr transformers supervision av
+pip install --upgrade numpy rerun-sdk onnxruntime-gpu tensorrt
+```
+
+The reference dependency combination is:
+
+```text
+NumPy 1.26.4
+RF-DETR 1.5.1 + Transformers 4.57.3
+Supervision 0.29.1 + PyAV 12.3.0
+Rerun 0.22.1
+ONNX 1.17.0
+httpcore 1.0.9 + h11 0.16.0
+ORT GPU 1.20.0 (usually inherited from the system Jetson installation)
+```
+
+To suppress Albumentations' optional online version notice:
+
+```bash
+export NO_ALBUMENTATIONS_UPDATE=1
+```
+
+You can add that variable to your shell configuration. Inference does not require it.
+
+#### 5.6 Check the environment
+
+```bash
+python tools/check_jetson.py
+```
+
+The reference device reported output like this:
+
+```text
+python:   3.10.12
+torch:    2.5.0a0+...nv24.08; CUDA=12.6; cuDNN=90600; available=True
+GPU:      Orin
+stack:    JetPack 6 / CUDA 12; use requirements-jetson.txt
+ORT:      1.20.0; providers=['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+TensorRT: 10.7.0
+Orbbec:   wrapper=2.1.1; SDK runtime=2.8.6
+RF-DETR:  1.5.1; detector API OK
+Rerun:    0.22.1
+result:   OK
+```
+
+With `--system-site-packages`, `pip check` can also report unrelated ROS, TensorFlow, or airo dependencies. The relevant gates are this diagnostic's `result: OK` and the camera and inference checks below.
+
+#### 5.7 Configure Linux device access for Gemini 2
+
+After connecting the camera, check how it enumerates:
+
+```bash
+lsusb
+lsusb -t
+```
+
+Find the camera in `lsusb -t`. It should show `5000M` or higher. If it reports `480M`, try a verified USB 3 data cable and host port. Remove any unpowered hub and rule out a charge-only cable.
+
+Install the udev setup included with `pyorbbecsdk2`:
+
+```bash
+python "$(python -c 'import os, pyorbbecsdk; print(os.path.join(os.path.dirname(pyorbbecsdk.__file__), "shared", "setup_env.py"))')"
+```
+
+Unplug and reconnect the camera. Follow any instruction from the setup script to log in again or reboot.
+
+#### 5.8 Test the camera by itself
+
+```bash
+python tools/check_jetson.py --camera
+```
+
+Example from the authors' setup, with the unit serial redacted:
+
+```text
+camera:   Orbbec Gemini 2 serial=<camera-serial> firmware=1.4.98, RGB 1280x720@30
+frame:    (720, 1280, 3), t=0.000000s
+intrinsic fx=691.28 fy=691.35 cx=637.12 cy=363.80
+result:   OK
+```
+
+Calibration values vary from camera to camera. Check for the expected frame shape, plausible intrinsics, and `result: OK`. With multiple devices, supply your own serial:
+
+```bash
+python tools/check_jetson.py --camera --serial YOUR_CAMERA_SERIAL
+```
+
+#### 5.9 Run a CUDA inference smoke test
+
+```bash
+python tools/check_jetson.py --hmr-smoke
+```
+
+The check resolves `small-fit1`, reuses a local model or downloads a missing one, applies the Jetson convolution-padding compatibility rewrite, and runs one prediction on CUDA. Look for:
+
+```text
+HMR smoke: small-fit1 prediction OK on CUDAExecutionProvider
+result:   OK
+```
+
+The first run can create the following cache. It leaves the downloaded source graph intact.
+
+```text
+models/onnx_compat/*-pad-v2.onnx
+```
+
+##### Prepare models for an offline Jetson
+
+If the device cannot reach Hugging Face, download both files from [momolesang/InstantHMR](https://huggingface.co/momolesang/InstantHMR) on a connected computer and copy them side by side into the same directory on the Jetson.
+
+```text
+instanthmr-small-fit1.onnx
+mhr-body.onnx
+```
+
+The example below assumes `~/models/InstantHMR`:
+
+```bash
+python demo.py \
+  --orbbec \
+  --jetson \
+  --device cuda \
+  --model ~/models/InstantHMR/instanthmr-small-fit1.onnx \
+  --fit 1 \
+  --no-viewer \
+  --save-rrd jetson-run.rrd \
+  --duration 30
+```
+
+RF-DETR nano also prepares weights on its first run. For a fully isolated device, populate the detector cache on a working RF-DETR 1.5.1 installation and copy the matching files. Keep the versions aligned. Once the Hugging Face cache is complete, you can force offline access:
+
+```bash
+export HF_HUB_OFFLINE=1
+```
+
+With an incomplete cache, offline mode reports missing files instead of downloading them.
+
+
+<h3 id="recording">6. Record a 30-second RRD without opening a local viewer</h3>
+
+#### 6.1 Start with the reference command
+
+```bash
+cd ~/ws/InstantHMR
+source .venv-jp6-v2/bin/activate
+export NO_ALBUMENTATIONS_UPDATE=1
+
+python demo.py \
+  --orbbec \
+  --jetson \
+  --device cuda \
+  --pose-filter one-euro \
+  --no-viewer \
+  --save-rrd jetson-run.rrd \
+  --duration 30 \
+  --rerun-stride 2
+```
+
+| Option | Effect |
+| --- | --- |
+| `--orbbec` | Reads Gemini 2 RGB, intrinsics, and hardware timestamps through Orbbec SDK v2. |
+| `--jetson` | Enables the Orin Nano 8 GB preset and defaults to headless mode. |
+| `--device cuda` | Uses the CUDA execution provider used in the authors' reference run. |
+| `--pose-filter one-euro` | Applies causal temporal filtering to the MHR pose. |
+| `--no-viewer` | Keeps the native Rerun window closed on the Jetson. |
+| `--save-rrd` | Writes the frames, skeletons, meshes, and timings to an RRD file. |
+| `--duration 30` | Stops after 30 seconds of source time. |
+| `--rerun-stride 2` | Writes every second processed frame to Rerun, reducing serialization and storage work. |
+
+The preset uses:
+
+```text
+InstantHMR small + fit1
+RF-DETR nano
+Maximum of 2 people
+Detection every 2 frames
+TensorRT workspace limit: 2 GiB
+cuDNN convolution search: HEURISTIC
+ONNX asymmetric-padding rewrite enabled
+RF-DETR TorchScript compilation disabled
+No local Rerun window by default
+```
+
+#### 6.2 Read the startup and progress logs
+
+Expect initialization of InstantHMR small with a one-crop kinematic fit and RF-DETR nano. Then look for the Jetson asymmetric-padding compatibility rewrite, `CUDAExecutionProvider`, and the camera serial, firmware, resolution, and intrinsics. The program logs person counts and detector and InstantHMR timings about every 30 source frames. It exits after 30 seconds and reports median timings. The first frame can take longer than steady-state frames because both models have to initialize.
+
+#### 6.3 Verify the recording and recheck power
+
+```bash
+ls -lh jetson-run.rrd
+test -s jetson-run.rrd && echo "RRD recording OK"
+```
+
+The file should be nonempty. Read the overcurrent counters again:
+
+```bash
+grep "" /sys/class/hwmon/hwmon*/oc*_event_cnt 2>/dev/null
+```
+
+If counts rise, the system stalls, or the camera drops, resolve the power issue before raising load. The authors' smaller test uses one person, a skeleton only, and fewer RRD samples:
+
+```bash
+python demo.py \
+  --orbbec --jetson --device cuda \
+  --max-persons 1 --no-mesh \
+  --no-viewer --save-rrd jetson-lite.rrd \
+  --duration 30 --rerun-stride 3
+```
+
+#### 6.4 Record until you stop the process
+
+After a stable 30-second run, omit `--duration` to record longer:
+
+```bash
+python demo.py \
+  --orbbec --jetson --device cuda \
+  --pose-filter one-euro \
+  --no-viewer --save-rrd jetson-run-long.rrd \
+  --rerun-stride 2
+```
+
+End with `Ctrl+C` so the program can finish writing. `Ctrl+Z` suspends the process and can leave the recording unfinished. To cap the number of processed frames, add this argument to the command:
+
+```bash
+--max-frames 300
+```
+
+#### 6.5 When to use headless mode without recording
+
+With `--no-viewer` and no `--save-rrd`, the program skips Rerun initialization and per-frame serialization and prints timings only. This mode can measure performance or stability. For a recording, pass both:
+
+```text
+--no-viewer --save-rrd recording.rrd
+```
+
+<h3 id="desktop-playback">7. Copy and replay the RRD on a computer</h3>
+
+#### 7.1 Find the Jetson's IP address
+
+```bash
+hostname -I
+```
+
+The example assumes the Jetson user is `jetson` and its IP address is `192.168.1.50`. Replace both with your own values.
+
+#### 7.2 Copy the recording from the playback computer
+
+In Linux, macOS, or Windows PowerShell with OpenSSH installed, run:
+
+```bash
+scp jetson@192.168.1.50:~/ws/InstantHMR/jetson-run.rrd .
+```
+
+You can also transfer the file using an authorized network share, SFTP tool, or removable drive. An RRD can include identifiable RGB frames. Keep it in a location with the appropriate access controls.
+
+#### 7.3 Set up Rerun on the playback computer
+
+Create an independent environment. This computer can run a matching or newer Rerun viewer that supports the recording format. The Jetson's NumPy 1.26 pin applies to its inference environment.
+
+```bash
+python -m venv .venv-rerun
+```
+
+For Linux or macOS:
+
+```bash
+source .venv-rerun/bin/activate
+```
+
+For Windows PowerShell:
+
+```powershell
+.\.venv-rerun\Scripts\Activate.ps1
+```
+
+Install Rerun and open the recording:
+
+```bash
+python -m pip install --upgrade pip rerun-sdk
+rerun jetson-run.rrd
+```
+
+#### 7.4 Inspect the playback
+
+- **Camera** shows RGB frames, person boxes, and the 2D skeleton.
+- **3D** shows camera-coordinate keypoints, the skeleton, and the mesh when enabled.
+- **Latency (ms)** shows per-frame RF-DETR and InstantHMR timings.
+- **Timeline** supports playback, pausing, scrubbing, and moving through frames.
+
+If only the skeleton appears, check whether the recording command used `--no-mesh`. A frame with no detected person can result from occlusion, small subjects, or low confidence. Check the surrounding frames before treating it as a file error.
+
+### 8. First-run checklist
+
+- [ ] `uname -m` reports `aarch64`, and Python resolves to `.venv-jp6-v2`.
+- [ ] `python tools/check_jetson.py` reports `result: OK`. ORT lists `CUDAExecutionProvider`.
+- [ ] The camera check captures a frame and reports the intrinsics.
+- [ ] The HMR smoke test completes one CUDA prediction.
+- [ ] The reference command records 30 seconds and writes a nonempty `jetson-run.rrd`.
+- [ ] Desktop Rerun displays RGB, the 2D and 3D skeletons, the mesh if enabled, and timings.
+- [ ] Overcurrent counts stay unchanged. The Jetson does not freeze or reboot.
+- [ ] Cooling, free disk space, and power delivery have been checked before longer runs.
+
+### 9. Troubleshoot the reference setup
+
+Match the symptom first. The notes below describe issues the project authors encountered.
+
+#### 9.1 Local Rerun triggers overcurrent, freezing, or a black screen
+
+The combined peaks from inference, camera USB power, CPU work, NVMe writes, desktop compositing, and 3D rendering can exceed the carrier's transient power capacity. The authors reported losing SSH and needing a power cycle while using a local viewer.
+
+After assessing the supply and the carrier's specifications, return to a headless test:
+
+```bash
+python demo.py \
+  --orbbec \
+  --jetson \
+  --device cuda \
+  --no-viewer \
+  --save-rrd jetson-run.rrd \
+  --duration 30 \
+  --rerun-stride 2
+```
+
+Play the RRD on the desktop. For the affected carrier, leave `--local-viewer`, `MAXN SUPER`, and `jetson_clocks` off. Check the power supply and cables, and consider an independently powered USB 3 hub. Keep hardware overcurrent protection enabled.
+
+#### 9.2 `pyorbbecsdk2` and PyAV conflict
+
+```text
+pyorbbecsdk2 2.1.1 requires av==12.3.0
+but you have av 14.2.0
+```
+
+The Orbbec wrapper pins PyAV 12.3.0. Newer Supervision releases may require a later PyAV, which conflicts with that pin. The compatible set includes:
+
+```text
+pyorbbecsdk2==2.1.1
+av==12.3.0
+supervision==0.29.1
+rfdetr==1.5.1
+httpcore==1.0.9
+h11==0.16.0
+```
+
+Reinstall from the repository's requirements in the activated environment:
+
+```bash
+python -m pip install -r requirements-jetson.txt
+```
+
+The `Successfully installed httpcore-1.0.9` line can be expected. Let the import check and diagnostics determine whether the stack works.
+
+#### 9.3 RF-DETR asks for PyTorch 2.6 or cannot import `BackboneConfigMixin`
+
+```text
+[transformers] Disabling PyTorch because PyTorch >= 2.6 is required
+but found 2.5.0a0+...nv24.8
+ImportError: cannot import name 'BackboneConfigMixin' from 'transformers'
+```
+
+Newer RF-DETR and Transformers 5 are incompatible with this JetPack 6 PyTorch build. Use:
+
+```text
+rfdetr==1.5.1
+transformers==4.57.3
+tokenizers==0.22.1
+huggingface-hub==0.36.0
+```
+
+If imports point into `~/.local/lib/python3.10/site-packages`, create a clean `.venv-jp6-v2` and reinstall the project pins.
+
+#### 9.4 `pip check` mentions airo, TensorFlow, or PyNaCl
+
+The authors saw airo requiring NumPy 2, NVIDIA TensorFlow 2.16 conflicting with older companion packages, and a PyNaCl platform warning. The virtual environment inherits system packages unrelated to the inference path. Keep NumPy 1.26.4 and use the project diagnostic and smoke test to judge readiness. Leave the separate system TensorFlow installation alone.
+
+#### 9.5 Matplotlib cannot import `Axes3D`
+
+```text
+UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib...
+```
+
+Mixed system and pip Matplotlib packages can trigger this warning. In the reported environment it did not affect detection, inference, headless capture, or the RRD file.
+
+#### 9.6 Albumentations reports a newer release
+
+The notice is informational. Keep the RF-DETR 1.5.1 dependency set pinned. To hide the notice:
+
+```bash
+export NO_ALBUMENTATIONS_UPDATE=1
+```
+
+#### 9.7 cuDNN reports `HEURISTIC_QUERY_FAILED` or no valid ConvFwd engine
+
+```text
+CUDNN_FE failure 8: HEURISTIC_QUERY_FAILED
+No valid engine configs for ConvFwd
+/net/stem/stem2b/conv/Conv
+```
+
+On the reported stack, cuDNN 9.6 fails to select an engine for an FP16 convolution with asymmetric padding. With `--jetson`, the fork's v2 rewrite uses symmetric padding followed by Slice and caches the result in `models/onnx_compat/`. ORT 1.20 could fuse an earlier Pad-plus-Conv workaround back into the failing convolution.
+
+Update the fork, keep the pinned ONNX 1.17.0, and leave `--jetson` on. Keep JetPack's cuDNN. This alternate search mode is for diagnosis:
+
+```bash
+python tools/check_jetson.py --hmr-smoke --cuda-conv-algo DEFAULT
+```
+
+#### 9.8 Cached models still cause Hugging Face timeouts
+
+```text
+HTTPSConnectionPool(host='huggingface.co'... connect timeout=10)
+Retrying in 1s...
+```
+
+Older versions could issue a network HEAD request before consulting a complete cache. The updated code checks the local snapshot with `local_files_only=True` first. Update the fork, check that both model files are present, and then apply `HF_HUB_OFFLINE=1` or use the local model path from section 5.9.
+
+#### 9.9 The first TensorRT run appears to hang
+
+Engine construction can take a few minutes on Orin Nano. The authors report some builds taking 10–20 minutes. Let the build run without suspending it. Complete the CUDA path first. Engine caches are specific to the target hardware, JetPack/TensorRT/ORT versions, model, fit setting, and maximum number of people. Build them on the target Jetson.
+
+To inspect any suspended jobs:
+
+```bash
+jobs -l
+```
+
+Only intervene in a job you have positively identified. Keep the TensorRT test headless:
+
+```bash
+python demo.py \
+  --orbbec --jetson --device tensorrt \
+  --no-viewer --save-rrd jetson-trt.rrd \
+  --duration 30 --rerun-stride 2
+```
+
+If it fails, continue on CUDA while investigating the optional TensorRT path.
+
+#### 9.10 Newer Rerun needs NumPy 2
+
+Keep these versions on the Jetson:
+
+```text
+rerun-sdk==0.22.1
+numpy==1.26.4
+```
+
+Rerun 0.23 and later may introduce a NumPy 2 requirement that conflicts with this JetPack 6, ROS, or OpenCV stack. Separately manage the Rerun environment used for desktop playback.
+
+#### 9.11 Camera missing, lacking permissions, or negotiating USB 2
+
+Check `lsusb`, the speed in `lsusb -t`, the udev setup from section 5.7, cable and hub power, reconnection after setup, and the serial selector for multiple cameras. If RGB 1280 × 720 at 30 fps is unavailable, the code uses the SDK's default color profile and logs `(SDK default profile)`. MJPEG fallback can add decoding overhead.
+
+#### 9.12 Memory pressure or a terminated process
+
+Start at the top of this list and change one setting at a time:
+
+```text
+Keep --no-viewer
+Use --rerun-stride 2 or 3
+Use --max-persons 1
+Use --no-mesh
+Use --model nano --fit 0
+Use --detector-stride 3 or 4
+Close browsers, desktop animations, and unrelated processes
+Lower camera resolution or frame rate
+```
+
+Swap may help some CPU allocations. It does not increase GPU bandwidth or address overcurrent.
+
+## Part 2. How the pipeline works
+
+### 10. The data pipeline
+
+The deployment combines capture, detection, pose and shape recovery, geometric modeling, temporal filtering, and recording:
+
+```text
+Gemini 2 RGB frame + color intrinsics + hardware timestamp
+                │
+                ▼
+       RF-DETR nano person detection
+                │  Person boxes and confidence scores
+                ▼
+   288 × 288 person crop + CLIFF camera conditioning
+                │
+                ▼
+       InstantHMR small-fit1 ONNX
+                │  MHR parameters, shape, camera translation, and 2D landmarks
+                ▼
+        One in-graph kinematic fitting update
+                │
+                ▼
+     MHR Body ONNX：70 joints + 18,439 vertices
+                │
+                ▼
+    One Euro/Alpha-Beta temporal filtering (optional)
+                │
+                ▼
+ Rerun serializes RGB, 2D/3D skeleton, mesh, and timings to RRD
+```
+
+### 11. Gemini 2 capture, timing, and intrinsics
+
+#### 11.1 What the native SDK provides
+
+A generic `cv2.VideoCapture(0)` can acquire an image but may not expose the correct stream intrinsics, firmware information, or hardware timestamps. With `--orbbec`, the SDK path requests RGB 1280 × 720 at 30 fps, falls back to the default color profile when necessary, and supports conversion from RGB, BGR, MJPEG, YUYV, UYVY, I420, NV12, and NV21. It reads intrinsics from the active color profile and prefers the camera's microsecond timestamps while keeping output time monotonic.
+
+#### 11.2 Why calibration affects 3D pose
+
+The pinhole camera model projects a point by:
+
+```text
+$\begin{aligned}
+u &= f_x\frac{X}{Z}+c_x, \\
+v &= f_y\frac{Y}{Z}+c_y
+\end{aligned}$
+```
+
+Here `(X, Y, Z)` is the point in camera coordinates, `(u, v)` is its image location, `fx` and `fy` are focal lengths in pixels, and `(cx, cy)` is the principal point. The exported graph accepts one focal length, so the adapter uses `f = (fx + fy) / 2` and keeps the measured principal point. An incorrect focal length biases estimated scale and depth. Errors in the principal point also affect conditioning for subjects near the image edge.
+
+### 12. Find the person with RF-DETR
+
+RF-DETR supplies a tight bounding box and confidence for each detected person. The pipeline ranks detections and retains at most `--max-persons`. Detection is frequently one of the biggest costs in the complete pipeline, so the Jetson preset uses RF-DETR nano.
+
+At `--detector-stride 2`, detection runs on source frames 0, 2, 4, and so on. On intervening frames the pipeline estimates the box from the preceding 2D landmarks. A larger stride saves detector work but makes reacquisition slower when people enter, leave, or overlap. Keep stride 2 for dynamic scenes and compare 3 or 4 for slower scenes with a fixed camera.
+
+### 13. Person crops and CLIFF camera conditioning
+
+The pipeline adjusts the tight detection box toward the training box distribution, builds a centered square crop, expands it by 1.2× for context, and uses an affine transform to resize it to 288 × 288. The CLIFF conditioning vector is:
+
+`[atan((boxCenterX − cx) / f), atan((boxCenterY − cy) / f), boxSize / f]`
+
+This tells the network where the crop was located in the full camera image and how large it was relative to the field of view.
+
+### 14. InstantHMR and the MHR body representation
+
+| Output | Meaning |
+| --- | --- |
+| `mhr_params` | 204 pose and skeleton parameters. |
+| `shape_params` | 45 body-shape coefficients. |
+| `cam_trans` | A 3D translation from the local body frame to the camera frame. |
+| `joints_2d` | 70 estimated image-space keypoints. |
+| `joints_3d_local` | 70 body-local 3D joint positions from `mhr-body.onnx`. |
+| `vertices_local` | 18,439 body-local mesh vertices from `mhr-body.onnx`. |
+
+Add `cam_trans` to each local joint and vertex to obtain camera coordinates. Positive x is right, positive y down, and positive z forward, with distances in meters. With `--no-mesh`, the pipeline skips the mesh vertex output, reducing compute, memory, and RRD serialization.
+
+### 15. Improve pose with an in-graph kinematic fit
+
+The authors found the directly predicted 2D landmarks generally align better with the image than a reprojection of the unrefined 3D pose. The fit graph performs one confidence-weighted Levenberg–Marquardt update so the projected 3D joints better match those 2D predictions.
+
+The objective is the sum over joints of the squared distance between the projected joint and the predicted 2D landmark, weighted by its confidence:
+
+`E(theta) = sum_i w_i × ||project(J_i(theta)) − predicted2D_i||²`
+
+Here `theta` is the pose, `J_i(theta)` is the corresponding 3D joint, and `project` uses the calibrated focal length and principal point. Use `--fit 1` for one crop on this 8 GB setup. `--fit 2` incorporates two crop scales and can improve quality at the cost of computation, memory, and startup time.
+
+### 16. Trade off temporal jitter and latency
+
+The pipeline matches each current detection to prior tracks using box intersection over union (IoU), then filters each track separately.
+
+- **`--pose-filter one-euro`** varies the cutoff with movement speed, smoothing stationary subjects more and responding faster to motion. It handles the angular wraparound between −π and π. It runs before mesh generation, so skeleton, pose, and mesh stay consistent.
+- **`--pose-filter alpha-beta`** uses a lightweight constant-velocity prediction and correction on the pose angles.
+- **`--smooth`** directly smooths 2D and 3D landmarks, vertices, and camera translation. Inspect fast sequences for visible lag even when the result looks steadier.
+
+### 17. ONNX Runtime providers, CUDA, and TensorRT
+
+- **`CUDAExecutionProvider`** is the authors' stable choice for the reference device.
+- **`TensorrtExecutionProvider`** is an optional acceleration path. It needs a local engine build on first use.
+- **`CPUExecutionProvider`** is a fallback. A complete real-time pipeline on this Jetson normally needs a GPU provider.
+
+The CUDA fit graph has fixed input shapes. The code binds fixed GPU I/O buffers to reduce host–device copies and captures a CUDA Graph on the first execution. Subsequent frames replay the captured work, reducing Python and kernel launch overhead.
+
+The TensorRT path uses FP16, a timing cache, and an engine cache. The engine depends on the GPU, TensorRT, CUDA, ORT, model, and shape profile. Build it on the deployment Jetson.
+
+### 18. The cuDNN 9.6 asymmetric-padding rewrite
+
+ONNX permits asymmetric padding, for example zero samples before one side and one sample after the other. With the reported FP16 convolution shape, cuDNN 9.6 and heuristic search could fail to select an execution engine. For before/after padding `a` and `b`, the compatibility code uses symmetric padding `s = max(a, b)` and removes the extra output borders:
+
+```text
+Original: Asymmetric Conv(a, b)
+
+Rewrite: Symmetric Conv(s, s) → Slice(remove excess borders)
+```
+
+ORT 1.20 can fuse an explicit Pad followed by Conv back into the asymmetric convolution. The v2 approach keeps the symmetric convolution and the output Slice separate. The cache fingerprint includes source path, size, modification time, and patch version. A source change generates a new cache while preserving the original model.
+
+### 19. Why record RRD on the Jetson
+
+A local viewer adds work to the inference pipeline:
+
+```text
+Camera capture + RF-DETR + InstantHMR + MHR mesh generation
++ Rerun serialization + GUI event loop + GPU 3D rendering + desktop compositing
+```
+
+A headless recording moves decoding, interactive rendering, and timeline controls to the playback computer:
+
+```text
+Jetson: camera capture + inference + sequential RRD writes
+Desktop: read and decode RRD + render 2D/3D + interactive playback
+```
+
+This reduces simultaneous load peaks as well as average load. `--rerun-stride 2` writes every second processed frame, so it reduces serialization and disk traffic. It does not skip InstantHMR predictions. To run the detector less often, change `--detector-stride`.
+
+### 20. Why the current path leaves depth fusion separate
+
+A depth map measures visible surfaces, such as a shirt, an arm, or an occluder. `cam_trans.z` describes the position of the fitted body's origin. Replacing it with median box depth confuses the two measurements, introducing bias while leaving occlusions and holes unresolved.
+
+A separately evaluated RGB-D extension would synchronize the streams, register depth to color, account for scale and invalid or noisy depth, render the predicted mesh into the depth view, and use visibility masks, a robust loss, and temporal constraints to refine translation, pose, or shape. Evaluate it against labeled data. This adaptation follows the upstream monocular RGB approach.
+
+### 21. Tune resource use without losing track of quality
+
+| Adjustment | Resource effect | Trade-off |
+| --- | --- | --- |
+| `--model nano` | A smaller HMR model with lower latency. | Usually less accurate than small or medium. |
+| `--fit 0` | Skips the kinematic fit. | Can reduce pose and reprojection quality. |
+| `--max-persons 1` | Fewer HMR calls, meshes, and RRD samples. | Keeps only the most confident person. |
+| `--no-mesh` | Skips the 18,439-vertex output. | Leaves the skeleton without a full surface. |
+| `--detector-stride 3` or `4` | Runs RF-DETR less often. | Can degrade tracking during entries, exits, and occlusion. |
+| `--rerun-stride 2` or `3` | Reduces recording work and file size. | Produces sparser playback samples while retaining the inference work. |
+| Lower RGB resolution | Reduces capture, conversion, and detection work. | Small or distant people are harder to detect. |
+| Lower frame rate | Reduces work per second. | Fast motions have fewer time samples. |
+| TensorRT | Can speed up steady-state inference. | Startup builds take time and caches are version-specific. |
+
+Start with the reference CUDA run. Change one setting at a time and compare RRD, median reported timings, temperature, overcurrent counts, and output quality.
+
+<h3 id="licenses">22. References and licenses</h3>
+
+- [Upstream InstantHMR](https://github.com/Naturalpad-studio/InstantHMR)
+- [Jetson adaptation and English setup notes](https://github.com/bladewin-smith/InstantHMR)
+- [InstantHMR model files](https://huggingface.co/momolesang/InstantHMR)
+- [Momentum Human Rig](https://github.com/facebookresearch/MHR)
+- [RF-DETR](https://github.com/roboflow/rf-detr)
+- [Rerun](https://rerun.io)
+- [ONNX Runtime CUDA Execution Provider](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html)
+- [Gemini 2 product page](https://www.orbbec.com/products/stereo-vision-camera/gemini-2/)
+- [Gemini 2 datasheet](https://www.orbbec.com/wp-content/uploads/2023/04/ORBBEC_Datasheet_Gemini-2-1.pdf)
+- [NVIDIA Orin power management](https://docs.nvidia.com/jetson/archives/r36.4.3/DeveloperGuide/SD/PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html)
+
+For redistribution or commercial use, read the fork's `LICENSE`, `LICENSE-SAM`, and README license section. Check the terms for the code, each weight, and any training or media assets separately.
+
+## Appendix A. Command reference
+
+Activate the Jetson environment and run the stack check:
+
+```bash
+source .venv-jp6-v2/bin/activate
+python tools/check_jetson.py
+```
+
+Check camera capture:
+
+```bash
+python tools/check_jetson.py --camera
+```
+
+Run the CUDA smoke test:
+
+```bash
+python tools/check_jetson.py --hmr-smoke
+```
+
+Record the reference 30-second RRD:
+
+```bash
+python demo.py \
+  --orbbec --jetson --device cuda \
+  --pose-filter one-euro \
+  --no-viewer --save-rrd jetson-run.rrd \
+  --duration 30 --rerun-stride 2
+```
+
+Record a lower-load, single-person run:
+
+```bash
+python demo.py \
+  --orbbec --jetson --device cuda \
+  --model nano --fit 0 --max-persons 1 --no-mesh \
+  --no-viewer --save-rrd jetson-lite.rrd \
+  --duration 30 --rerun-stride 3
+```
+
+Open the recording on the playback computer:
+
+```bash
+rerun jetson-run.rrd
+```
+
+## Appendix B. Files and caches
+
+| Path | Purpose | Handling |
+| --- | --- | --- |
+| `requirements-jetson.txt` | Pinned JetPack 6 dependencies. | Keep with the project. |
+| `tools/check_jetson.py` | Stack, camera, and real HMR checks. | Keep with the project. |
+| `instanthmr/camera_orbbec.py` | Gemini 2 stream and calibration code. | Keep with the project. |
+| `instanthmr/onnx_compat.py` | cuDNN-compatible padding rewrite. | Keep with the project. |
+| `models/onnx_compat/` | Compatible ONNX graphs derived from the originals. | Regenerated when needed. |
+| `models/trt_cache/` | Target-device TensorRT engines and timings. | Regenerate on the device when versions or models change. |
+| `~/.cache/huggingface/hub/` | Downloaded InstantHMR model files. | Keep for offline use. |
+| `*.rrd` | Recorded frames, poses, meshes, and timings. | Treat as user data and keep appropriate backups. |
+
+<a href="https://forum.roboxhub.ai/">Browse Community Projects</a>

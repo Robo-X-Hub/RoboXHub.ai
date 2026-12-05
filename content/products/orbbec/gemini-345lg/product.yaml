@@ -1,0 +1,31 @@
+id: orbbec/gemini-345lg
+status: published
+sku: orbbec-gemini-345lg
+name: Orbbec Gemini 345Lg Rugged Stereo Vision Camera for Outdoor Robotics
+brand: Orbbec
+category: camera
+value: 10
+unit: m
+model: G40075-272
+depthRange: "Wide: 0.19–10 m; Standard: 0.22–10 m"
+summary: Wide-angle stereo depth camera with active and passive stereo, GMSL2
+  and USB 3.0. The datasheet lists a 0.3–6 m ideal range.
+resources:
+  - label: Gemini 345Lg product page
+    url: https://www.orbbec.com/gemini-345lg/
+  - label: Gemini 345Lg datasheet v2.3 (English PDF)
+    url: https://www.orbbec.com.cn/xin/wp-content/uploads/2026/11/Gemini-345Lg-Datasheet-V2.3.pdf
+  - label: Gemini 345Lg quickstart (English PDF)
+    url: https://www.orbbec.com.cn/xin/wp-content/uploads/2026/11/Gemini-345Lg-Quick-Start-Guide.pdf
+  - label: Orbbec SDK v2
+    url: https://github.com/orbbec/OrbbecSDK_v2
+  - label: Orbbec SDK downloads
+    url: https://www.orbbec.com/developers/orbbec-sdk/
+  - label: pyorbbecsdk
+    url: https://github.com/orbbec/pyorbbecsdk
+  - label: Orbbec SDK ROS 2 wrapper
+    url: https://github.com/orbbec/OrbbecSDK_ROS2
+  - label: Orbbec GMSL platform driver
+    url: https://github.com/orbbec/MIPI_Camera_Platform_Driver
+  - label: G300 series GMSL driver quickstart
+    url: https://github.com/orbbec/MIPI_Camera_Platform_Driver/blob/main/doc/Orbbec_G300_Series_GMSL_Camera_Driver_Quick_Start_Guide.md

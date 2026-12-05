@@ -1,0 +1,30 @@
+id: orbbec/gemini-2xl
+status: published
+sku: orbbec-gemini-2xl
+name: Orbbec Gemini 2 XL Long range with high quality depth data output
+brand: Orbbec
+category: camera
+value: 20
+unit: m
+model: G30056-66
+depthRange: 0.4–20 m (unbinned)
+summary: Base bundle pairing a Gemini 2 VL camera head with OBox. Orbbec lists
+  an ideal range of 0.4–10 m in unbinned modes and 0.4–5 m in sparse binned
+  mode.
+resources:
+  - label: Gemini 2 XL product page
+    url: https://www.orbbec.com/products/stereo-vision-camera/gemini-2xl/
+  - label: Gemini 2 XL datasheet v1.0 (base and PoE)
+    url: https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/12/23000013/ORBBEC_Datasheet_Gemini-2-XL.pdf
+  - label: Compare Orbbec camera specifications
+    url: https://www.orbbec.com/compare-products-spec/
+  - label: Orbbec SDK downloads and device support
+    url: https://www.orbbec.com/developers/orbbec-sdk/
+  - label: Orbbec SDK v1
+    url: https://github.com/orbbec/OrbbecSDK
+  - label: Orbbec Python SDK v1
+    url: https://github.com/orbbec/pyorbbecsdk/tree/main
+  - label: Orbbec ROS 2 wrapper for SDK v1
+    url: https://github.com/orbbec/OrbbecSDK_ROS2/tree/main
+  - label: Orbbec general external synchronization guide
+    url: https://doc.orbbec.com/documentation/Camera%20Accessories/Set%20up%20Cameras%20for%20External%20Synchronization

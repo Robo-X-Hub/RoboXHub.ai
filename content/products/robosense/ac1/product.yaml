@@ -1,0 +1,55 @@
+id: robosense/ac1
+status: published
+sku: robosense-ac1
+name: RoboSense AC1 Active Camera
+brand: RoboSense
+category: camera
+value: 70
+unit: m
+depthRange: Up to 70 m (LiDAR ranging)
+summary: Active camera combining solid-state LiDAR, RGB imaging and a six-axis
+  IMU. The manufacturer lists a 70 m maximum for LiDAR ranging. Practical range
+  depends on target reflectivity.
+resources:
+  - label: AC1 product page
+    url: https://www.robosense.ai/en/IncrementalComponents/AC1
+  - label: AC1 developer specifications (English)
+    url: https://robosense-wiki-en.readthedocs.io/en/latest/product/sensor.html#specifications
+  - label: AC Studio product page
+    url: https://www.robosense.ai/en/developer/ACStudio
+  - label: Introduction to AC Studio
+    url: https://robosense-wiki-en.readthedocs.io/en/latest/ac_studio/ac_studio.html
+  - label: AC Viewer
+    url: https://robosense-wiki-en.readthedocs.io/en/latest/ac_studio/ac_viewer.html
+  - label: C/C++, ROS, and ROS 2 drivers
+    url: https://robosense-wiki-en.readthedocs.io/en/latest/ac_studio/driver.html
+  - label: Data collection
+    url: https://robosense-wiki-en.readthedocs.io/en/latest/ac_studio/tools/collection.html
+  - label: Data monitoring
+    url: https://robosense-wiki-en.readthedocs.io/en/latest/ac_studio/tools/monitoring.html
+  - label: Sensor calibration
+    url: https://robosense-wiki-en.readthedocs.io/en/latest/ac_studio/tools/calibration.html
+  - label: Firmware download
+    url: https://robosense-wiki-en.readthedocs.io/en/latest/ac_studio/firmware/download.html
+  - label: Firmware upgrade
+    url: https://robosense-wiki-en.readthedocs.io/en/latest/ac_studio/firmware/upgrade.html
+  - label: Humanoid robotics example
+    url: https://robosense-wiki-en.readthedocs.io/en/latest/cases/humanoid_robot.html
+  - label: Home cleaning example
+    url: https://robosense-wiki-en.readthedocs.io/en/latest/cases/house_clean.html
+  - label: AC Studio FAQ
+    url: https://robosense-wiki-en.readthedocs.io/en/latest/FAQ/FAQ.html
+  - label: RoboSense Robotics on GitHub
+    url: https://github.com/RoboSense-Robotics
+  - label: AC1 C/C++ driver
+    url: https://github.com/RoboSense-LiDAR/rs_driver/tree/dev_opt_AC1
+  - label: AC1 ROS driver
+    url: https://github.com/RoboSense-Robotics/robosense_ac_ros_sdk_infra
+  - label: AC1 ROS 2 driver
+    url: https://github.com/RoboSense-Robotics/robosense_ac_ros2_sdk_infra
+  - label: RoboSense Collection
+    url: https://github.com/RoboSense-Robotics/robosense_collect
+  - label: RoboSense Monitoring
+    url: https://github.com/RoboSense-Robotics/robosense_monitor
+  - label: RoboSense AC Calibration
+    url: https://github.com/RoboSense-Robotics/robosense_ac_calibration

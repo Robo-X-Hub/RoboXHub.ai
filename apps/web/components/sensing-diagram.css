@@ -1,0 +1,83 @@
+.rp-doc .rx-sensing-diagram {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(.85rem, 3vw, 1.4rem);
+  border: 1px solid var(--rp-c-divider);
+  border-radius: .65rem;
+  background: var(--rp-c-bg-soft);
+  color: var(--rp-c-text-1);
+}
+
+.rx-sensing-diagram figcaption {
+  display: grid;
+  gap: .15rem;
+}
+
+.rx-sensing-diagram figcaption small {
+  color: var(--rp-c-text-2);
+}
+
+.rp-doc .rx-sensing-diagram ol {
+  display: grid;
+  gap: .45rem;
+  margin: .8rem 0 0;
+  padding-inline-start: 1.6rem;
+}
+
+.rp-doc .rx-sensing-diagram li {
+  margin: 0;
+  padding: .35rem .55rem;
+  border-inline-start: 2px solid var(--rp-c-brand);
+  background: var(--rp-c-bg);
+  overflow-wrap: anywhere;
+}
+
+.rx-selection-diagram {
+  font-size: .95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.rx-selection-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: .6rem;
+  color: var(--rp-c-text-2);
+  font-size: .85rem;
+}
+
+.rx-selection-diagram dl {
+  display: grid;
+  gap: .8rem;
+  margin: .3rem 0 0;
+}
+
+.rx-selection-diagram dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .2rem .65rem;
+  align-items: end;
+}
+
+.rx-selection-diagram dd { margin: 0; font-weight: 650; white-space: nowrap; }
+.rx-selection-rail {
+  position: relative;
+  grid-column: 1 / -1;
+  height: .55rem;
+  border: 1px solid var(--rp-c-divider);
+  border-radius: 1rem;
+  background: var(--rp-c-bg);
+}
+
+.rx-selection-rail span {
+  position: absolute;
+  inset-block: 0;
+  border-radius: inherit;
+  background: var(--rp-c-brand);
+}
+
+.rx-selection-rail .rx-selection-limit {
+  width: .15rem;
+  transform: translateX(-100%);
+}
+
+.rp-doc .rx-selection-diagram p { margin: .65rem 0 0; color: var(--rp-c-text-2); }

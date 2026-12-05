@@ -1,6 +1,6 @@
 # RoboXHub 内容仓库
 
-集中维护 RoboXHub 的 Wiki、Projects 和 Products。内容放在 `content/`，Rspress 工程放在 `apps/web/`。本仓库包含导航骨架、Wiki 模板和附件图中的产品目录示例。
+集中维护 RoboXHub 的 Wiki、精选项目和产品。官网只发布英文。英文网页放在 `content/en/`，产品共用数据放在 `content/products/`，Rspress 工程放在 `apps/web/`。
 
 ## 目录
 
@@ -19,8 +19,10 @@ roboxhub/
 │  │  ├─ zh-CN.md
 │  │  ├─ en.md
 │  │  └─ assets/
-│  ├─ wiki/
-│  ├─ projects/
+│  ├─ en/
+│  │  ├─ wiki/
+│  │  └─ projects/
+│  ├─ wiki/                 # 中文翻译源稿归档
 │  ├─ templates/
 │  ├─ schemas/
 │  ├─ taxonomy/
@@ -48,7 +50,7 @@ roboxhub/
 
 ## 投稿与更新 Wiki
 
-每篇文章一个目录。普通图文用 `content/wiki/<slug>/index.md`，页内视频用 `index.mdx`，素材放同级 `assets/`。新稿和更新通过 GitHub 分支和 PR 提交审核。 [投稿步骤与 Gemini 2 样板](content/templates/wiki-upload-example/README.md) · [空白正文模板](content/templates/wiki.md) · [飞书导入与媒体处理](docs/operations/wiki-import-and-media.md)
+每篇文章一个目录。英文正文用 `content/en/wiki/<slug>/index.md`，页内视频用 `index.mdx`，素材放同级 `assets/`。新稿和更新通过 GitHub 分支和 PR 提交审核。 [投稿步骤与 Gemini 2 样板](content/templates/wiki-upload-example/README.md) · [空白正文模板](content/templates/wiki.md) · [飞书导入与媒体处理](docs/operations/wiki-import-and-media.md)
 
 用 Node.js 22.12 或更高版本检查三类正式内容的文件体积。此命令无需安装项目依赖。
 
@@ -69,4 +71,4 @@ pnpm dev
 
 Wiki、产品与项目的落盘方式见 [目录与路由](docs/architecture/content-layout.md)。`schemas/` 中的 JSON Schema 描述字段，GitHub Actions 会执行媒体体积检查和站点构建。分配实际责任人后可在 `.github/CODEOWNERS` 加入账号或组织团队。
 
-站点顶部可以切换简体中文和 English。中文稿放在现有目录，英文版放在 `content/en/` 的对应路径。新增或修改中文文档后，用 `pnpm translate:content` 生成英文版。首次使用时安装本地模型和依赖。[双语内容维护指南](docs/operations/bilingual-content.md)
+现有中文稿留作翻译参考。官网的 Wiki 正文、列表和搜索来自公司 GitHub 的英文稿。社区项目统一在 Discourse 展示，官网保留已有精选教程和下载。[翻译指南](docs/operations/bilingual-content.md)

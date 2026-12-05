@@ -1,0 +1,20 @@
+id: orbbec/gemini-338lg
+status: published
+sku: orbbec-gemini-338lg
+name: Orbbec Gemini 338Lg High-Performance GMSL2 Stereo 3D Camera for Outdoor &
+  Robotics
+brand: Orbbec
+category: camera
+value: 20
+unit: m
+model: G45055-250
+depthRange: 0.17–20 m+
+summary: Stereo depth camera with an 850 nm narrowband IR filter and
+  GMSL2/FAKRA-Z and USB-C connectivity. Orbbec lists an ideal range of 0.25–6 m.
+resources:
+  - label: Gemini 338Lg product page
+    url: https://www.orbbec.com/gemini-338lg/
+  - label: Gemini 330 GMSL quickstart
+    url: https://doc.orbbec.com/documentation/Orbbec%20Gemini%20330%20Series%20Documentation/Gemini%20330%20Series%20Quickstart%20Guide%20%28GMSL%29
+  - label: Gemini 330 GMSL datasheet v1.3
+    url: https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Orbbec%20Gemini%20330%20Series%20GMSL%20Datasheet-V1.3.pdf

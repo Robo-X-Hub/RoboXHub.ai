@@ -1,0 +1,265 @@
+/* Existing article fragments open the preview without adding the full catalog to the landing layout. */
+.rx-wiki-preview:not(:has(.rx-wiki-card:target)),
+.rx-wiki-preview:has(.rx-wiki-card:target) + .rx-wiki-landing,
+.rp-doc .rx-wiki-preview .rx-wiki-card:not(:target) { display: none; }
+
+.rx-wiki-preview-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-block-end: 1rem;
+}
+.rp-doc .rx-wiki-preview .rx-wiki-card { display: block; max-width: 50rem; }
+
+.rx-wiki-landing {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.rx-wiki-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  min-height: 22rem;
+  padding: clamp(1.5rem, 4.6vw, 3.5rem);
+  border-radius: 1.1rem;
+  background: radial-gradient(ellipse at 96% 18%, #1b427d, transparent 68%), var(--rx-ink);
+  color: #fff;
+}
+.rp-doc .rx-wiki-hero h1 { color: inherit; font-size: clamp(2.1rem, 4.9vw, 3.65rem); text-wrap: initial; }
+.rp-doc .rx-wiki-hero p { color: var(--rx-hero-muted); }
+.rx-wiki-wordmark {
+  display: grid;
+  place-items: center;
+  min-height: clamp(12rem, 22vw, 18rem);
+  overflow: hidden;
+  border: 1px solid #9bc4ff4d;
+  border-radius: .8rem;
+  background:
+    radial-gradient(ellipse at 65% 110%, #80afff47, transparent 66%),
+    repeating-linear-gradient(0deg, transparent 0 23px, #bad5ff24 23px 24px),
+    repeating-linear-gradient(90deg, transparent 0 23px, #bad5ff24 23px 24px),
+    #11274d;
+  color: var(--rx-hero-accent);
+  font-size: clamp(4.25rem, 11vw, 9rem);
+  font-weight: 750;
+  letter-spacing: -.055em;
+  line-height: 1;
+}
+.rx-wiki-wordmark > span { text-shadow: 0 .12em .45em var(--rx-ink); }
+.rx-wiki-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: 1.35rem;
+}
+.rp-doc .rx-wiki-hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 2.75rem;
+  padding: .55rem .9rem;
+  border: 1px solid #b2d1ff73;
+  border-radius: .45rem;
+  color: #fff;
+  font-weight: 650;
+  text-decoration: none;
+}
+.rp-doc .rx-wiki-hero-actions .rx-wiki-primary {
+  border-color: var(--rx-hero-accent);
+  background: var(--rx-hero-accent);
+  color: var(--rx-ink);
+}
+.rp-doc .rx-wiki-hero-actions a:hover { text-decoration: underline; }
+.rp-doc .rx-wiki-hero-actions a:focus-visible { outline: 2px solid var(--rx-hero-accent); outline-offset: 3px; }
+
+.rx-wiki-section .rx-section-heading { align-items: center; }
+.rx-wiki-docs {
+  padding: clamp(.8rem, 3.2vw, 2rem);
+  border: 1px solid var(--rp-c-divider);
+  border-radius: 1.1rem;
+  background: var(--rp-c-bg-soft);
+}
+.rx-wiki-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.rx-wiki-page-count { margin-inline-end: .3rem; color: var(--rp-c-text-2); font-size: .85rem; }
+.rx-wiki-controls button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--rp-c-divider);
+  border-radius: .5rem;
+  background: var(--rp-c-bg);
+  color: var(--rp-c-text-1);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.rx-wiki-controls button[aria-disabled="true"] { color: var(--rp-c-text-2); opacity: .55; cursor: default; }
+.rx-wiki-controls button:not([aria-disabled="true"]):hover { border-color: var(--rp-c-brand); color: var(--rp-c-brand); }
+
+.rp-doc .rx-wiki-latest-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.65rem, 1.6vw, 1.15rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rp-doc .rx-wiki-latest-grid > li { min-width: 0; margin: 0; }
+.rp-doc .rx-wiki-latest-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: .65rem;
+  height: 100%;
+  padding: .65rem;
+  border: 1px solid var(--rp-c-divider);
+  border-radius: .8rem;
+  background: var(--rp-c-bg);
+  color: var(--rp-c-text-1);
+  text-decoration: none;
+}
+.rp-doc .rx-wiki-latest-card:hover { border-color: var(--rp-c-brand); }
+.rp-doc .rx-wiki-latest-card strong {
+  padding: .1rem .2rem .35rem;
+  font-size: .98rem;
+  font-weight: 650;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.rx-wiki-cover {
+  --rx-cover-bg: #142641;
+  --rx-cover-text: #c7dbff;
+  display: grid;
+  place-items: end start;
+  aspect-ratio: 8 / 5;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: .45rem;
+  background:
+    radial-gradient(circle at 86% 12%, color-mix(in srgb, var(--rx-cover-text) 26%, transparent), transparent 60%),
+    repeating-linear-gradient(132deg, transparent 0 31px, #ffffff27 31px 32px) right top / 65% 100% no-repeat,
+    var(--rx-cover-bg);
+  color: var(--rx-cover-text);
+}
+.rx-wiki-cover[data-tone="blue"] { --rx-cover-bg: #183b5a; --rx-cover-text: #d0e7ff; }
+.rx-wiki-cover[data-tone="cobalt"] { --rx-cover-bg: #234b89; --rx-cover-text: #edf4ff; }
+.rx-wiki-cover[data-tone="slate"] { --rx-cover-bg: #253449; --rx-cover-text: #e3edfb; }
+.rx-wiki-cover > span {
+  padding: .65rem .8rem;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: clamp(.82rem, 2.15vw, 1.45rem);
+  font-weight: 650;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.rx-wiki-cover img { display: block; width: 100%; height: 100%; object-fit: contain; background: #101b26; }
+
+.rx-wiki-support { padding-block: .3rem 1.5rem; }
+.rp-doc .rx-wiki-support-intro { margin: 0 0 1.25rem; color: var(--rp-c-text-2); }
+.rx-wiki-support-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: .85rem;
+}
+.rx-wiki-support-card {
+  display: grid;
+  align-content: start;
+  gap: .55rem;
+  padding: clamp(1.05rem, 3vw, 1.65rem);
+  border: 1px solid var(--rp-c-divider);
+  border-radius: .85rem;
+  background: var(--rp-c-bg-soft);
+  color: var(--rp-c-text-1);
+}
+.rx-wiki-support-card[data-featured] {
+  grid-row: span 2;
+  align-content: end;
+  border-color: #9bc4ff88;
+  background:
+    repeating-linear-gradient(145deg, transparent 0 29px, #b2d1ff33 29px 30px) right top / 85% 36% no-repeat,
+    radial-gradient(ellipse at 100% 0%, #1b427d, transparent 70%), var(--rx-ink);
+  color: #fff;
+}
+.rp-doc .rx-wiki-support-card h3 { margin: 0; color: inherit; font-size: 1.25rem; line-height: 1.25; }
+.rp-doc .rx-wiki-support-card[data-featured] h3 { font-size: clamp(1.7rem, 3.5vw, 2.75rem); letter-spacing: -.035em; }
+.rp-doc .rx-wiki-support-card :is(p, small) { margin: 0; color: var(--rp-c-text-2); }
+.rp-doc .rx-wiki-support-card[data-featured] p { max-width: 42ch; color: var(--rx-hero-muted); }
+.rp-doc .rx-wiki-support-action {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: .45rem;
+  min-height: 2.75rem;
+  padding-inline: .75rem;
+  border: 1px solid var(--rp-c-divider);
+  border-radius: .45rem;
+  color: var(--rp-c-brand);
+  text-decoration: none;
+}
+.rp-doc .rx-wiki-support-card[data-featured] .rx-wiki-support-action {
+  margin-top: .35rem;
+  border-color: var(--rx-hero-accent);
+  background: var(--rx-hero-accent);
+  color: var(--rx-ink);
+  font-weight: 650;
+}
+.rp-doc .rx-wiki-support-action:hover { text-decoration: underline; }
+.rp-doc .rx-wiki-support > a { display: inline-block; margin-block-start: 1rem; }
+.rp-doc :is(.rx-wiki-controls button, .rx-wiki-support-action, .rx-wiki-latest-card):focus-visible {
+  outline: 2px solid var(--rp-c-brand);
+  outline-offset: 2px;
+}
+.rp-doc .rx-wiki-support-card[data-featured] a:focus-visible { outline-color: var(--rx-hero-accent); }
+
+@media (max-width: 59rem) {
+  .rp-doc .rx-wiki-latest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 43rem) {
+  .rx-wiki-hero, .rx-wiki-support-grid { grid-template-columns: minmax(0, 1fr); }
+  .rx-wiki-wordmark { min-height: 8rem; font-size: clamp(3.5rem, 14vw, 6rem); }
+  .rx-wiki-support-card[data-featured] { grid-row: auto; min-height: 13rem; }
+}
+@media (max-width: 28rem) {
+  .rp-doc .rx-wiki-latest-card { padding: .45rem; }
+  .rp-doc .rx-wiki-latest-card strong { font-size: .91rem; }
+  .rx-wiki-cover > span { padding: .5rem; }
+}
+
+.rp-doc .rx-wiki-card {
+  position: relative;
+  min-width: 0;
+  scroll-margin-top: 6rem;
+  border: 1px solid var(--rp-c-divider);
+  border-radius: .8rem;
+  background: var(--rp-c-bg);
+  color: var(--rp-c-text-1);
+  overflow: hidden;
+  text-decoration: none;
+}
+.rx-wiki-card img {
+  display: block;
+  width: 100%;
+  height: clamp(10rem, 20vw, 14rem);
+  padding: 1.1rem;
+  object-fit: contain;
+  background: #eef3fa;
+}
+.rx-wiki-card > div { padding: clamp(1rem, 2.3vw, 1.4rem); }
+.rp-doc .rx-wiki-card-text { border-block-start: 2px solid var(--rp-c-divider); }
+.rp-doc .rx-wiki-card .rx-sensing-diagram { margin-block-start: 1rem; }
+.rp-doc .rx-wiki-card h3 { margin: .3rem 0 .5rem; font-size: 1.3rem; line-height: 1.24; }
+.rp-doc .rx-wiki-card p { margin: 0; color: var(--rp-c-text-2); }
+.rx-wiki-topic, .rx-wiki-action { color: var(--rp-c-brand); font-size: .86rem; font-weight: 660; }
+.rx-wiki-action { position: absolute; top: 1rem; right: 1rem; font-size: 1.15rem; }
+.rp-doc a.rx-wiki-card:hover h3 { text-decoration: underline; }
+.rx-wiki-product-links { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-block-start: .5rem; }
+.rp-doc .rx-wiki-product-links a {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  max-inline-size: 100%;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.rp-doc .rx-wiki-product-links a:focus-visible { outline: 2px solid var(--rp-c-brand); outline-offset: 2px; }

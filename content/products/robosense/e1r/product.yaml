@@ -1,0 +1,28 @@
+id: robosense/e1r
+status: published
+sku: robosense-e1r
+name: RoboSense E1R
+brand: RoboSense
+category: lidar
+value: 144
+unit: channels
+summary: 144-beam solid-state LiDAR with a 120° × 90° field of view. RoboSense
+  lists 75 m maximum range and 30 m for a target at 10% NIST reflectivity under
+  100 klux.
+resources:
+  - label: E1R product page
+    url: https://www.robosense.ai/en/IncrementalComponents/E1R
+  - label: E1R user manual (English)
+    url: https://robosense-robotics.github.io/product-manual/en/E1R/
+  - label: E1R downloads (vendor request form)
+    url: https://www.robosense.ai/en/resources-160
+  - label: RoboSense LiDAR FAQ
+    url: https://www.robosense.ai/en/faq-10
+  - label: rs_driver
+    url: https://github.com/RoboSense-LiDAR/rs_driver
+  - label: rs_driver releases
+    url: https://github.com/RoboSense-LiDAR/rs_driver/releases
+  - label: rslidar_sdk
+    url: https://github.com/RoboSense-LiDAR/rslidar_sdk
+  - label: rslidar_msg
+    url: https://github.com/RoboSense-LiDAR/rslidar_msg

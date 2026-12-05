@@ -1,0 +1,35 @@
+id: orbbec/gemini-335lg
+status: published
+sku: orbbec-gemini-335lg
+name: Orbbec Gemini 335Lg Stereo Vision 3D Camera IP65 GMSL2/FAKRA
+brand: Orbbec
+category: camera
+value: 20
+unit: m
+model: G40055-270
+depthRange: 0.17–20 m+
+summary: Stereo depth camera with GMSL2/FAKRA-Z and USB-C connectivity. Orbbec
+  lists an ideal range of 0.25–6 m.
+resources:
+  - label: Gemini 335Lg product page
+    url: https://www.orbbec.com/gemini-335lg/
+  - label: Gemini 330 GMSL datasheet v1.3
+    url: https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Orbbec%20Gemini%20330%20Series%20GMSL%20Datasheet-V1.3.pdf
+  - label: Gemini 335Lg product page (Chinese)
+    url: https://www.orbbec.com.cn/index/Product/info.html?cate=38&id=67
+  - label: Gemini 330 series datasheets
+    url: https://doc.orbbec.com/documentation/Orbbec%20Gemini%20330%20Series%20Documentation/Gemini%20330%20Series%20Datasheet%20%28Overall%29
+  - label: Gemini 330 series GMSL quickstart
+    url: https://doc.orbbec.com/documentation/Orbbec%20Gemini%20330%20Series%20Documentation/Gemini%20330%20Series%20Quickstart%20Guide%20%28GMSL%29
+  - label: GMSL hosts and system requirements
+    url: https://doc.orbbec.com/documentation/Orbbec%20Gemini%20330%20Series%20Documentation/Gemini%20330%20Series%20Supported%20Hosts%20and%20System%20Requirements%20%28GMSL%29
+  - label: Gemini 335Lg hardware synchronization
+    url: https://doc.orbbec.com/documentation/Orbbec%20Gemini%20330%20Series%20Documentation/Gemini%20335Lg%20Hardware%20Synchronization
+  - label: Gemini 335Lg FAKRA connector and cable specifications
+    url: https://doc.orbbec.com/documentation/Orbbec%20Gemini%20330%20Series%20Documentation/Gemini%20335Lg%20Recommended%20FAKRA%20Connector%20%26%20Cable%20Specifications
+  - label: Orbbec GMSL platform driver
+    url: https://github.com/orbbec/MIPI_Camera_Platform_Driver
+  - label: Orbbec SDK v2
+    url: https://github.com/orbbec/OrbbecSDK_v2
+  - label: Orbbec multi-device synchronization example
+    url: https://github.com/orbbec/Multi-Device-Synchronization-Example

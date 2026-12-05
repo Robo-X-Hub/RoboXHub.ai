@@ -1,0 +1,18 @@
+id: orbbec/gemini-335l
+status: published
+sku: orbbec-gemini-335l
+name: Orbbec Gemini 335L
+brand: Orbbec
+category: camera
+value: 20
+unit: m
+model: G40055-170
+summary: Long-baseline USB stereo camera with global-shutter color and an IP65
+  enclosure. The published minimum working distance uses 424 × 240 depth. Orbbec
+  lists an ideal range of 0.25–6 m.
+depthRange: 0.17–20 m+
+resources:
+  - label: Orbbec product specifications
+    url: https://www.orbbec.com/products/stereo-vision-camera/gemini-335l/
+  - label: Gemini 330 USB datasheet v1.8
+    url: https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini%20330%20series%20Datasheet-V1.8.pdf

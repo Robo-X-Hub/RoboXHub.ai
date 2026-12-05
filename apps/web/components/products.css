@@ -1,0 +1,205 @@
+.rx-product-filter {
+  display: grid;
+  gap: 1rem;
+  margin-block: 1.25rem;
+  padding: clamp(.85rem, 3vw, 1.35rem);
+  border: 1px solid var(--rp-c-divider);
+  border-radius: .75rem;
+  background: var(--rp-c-bg-soft);
+}
+
+.rx-product-controls,
+.rx-products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem;
+}
+
+.rx-product-controls label {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.rx-product-controls :is(input, select) {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--rp-c-text-2);
+  border-radius: 0.35rem;
+  background: var(--rp-c-bg, Canvas);
+  color: var(--rp-c-text-1, CanvasText);
+  font: inherit;
+}
+
+.rx-product-controls :is(input, select):focus-visible {
+  outline: 2px solid var(--rp-c-link, currentColor);
+  outline-offset: 2px;
+}
+
+.rx-product-filter fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--rp-c-divider, currentColor);
+  border-radius: 0.5rem;
+}
+
+.rx-product-filter legend {
+  padding-inline: 0.35rem;
+}
+
+ul.rx-products-grid {
+  padding: 0;
+  list-style: none;
+}
+
+.rx-products-grid .rx-product-card {
+  min-width: 0;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--rp-c-divider, currentColor);
+  border-radius: .75rem;
+  background: var(--rp-c-bg-soft, transparent);
+  overflow-wrap: anywhere;
+}
+
+.rx-device-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 8rem;
+  overflow: hidden;
+  border-radius: .45rem;
+  background:
+    repeating-linear-gradient(0deg, #8fbaff24 0 1px, transparent 1px 1.3rem),
+    repeating-linear-gradient(90deg, #8fbaff24 0 1px, transparent 1px 1.3rem),
+    radial-gradient(ellipse at center, #264f81 0%, #0d1c34 75%);
+}
+
+.rx-device-art::before {
+  position: absolute;
+  width: 45%;
+  max-width: 12rem;
+  aspect-ratio: 2.5;
+  border: 1px solid #a7c2e3;
+  border-radius: .8rem;
+  background:
+    radial-gradient(circle at 24% 50%, #94dbff 0 5%, #050c1e 6% 12%, #597eae 13% 15%, transparent 16%),
+    radial-gradient(circle at 76% 50%, #94dbff 0 5%, #050c1e 6% 12%, #597eae 13% 15%, transparent 16%),
+    linear-gradient(155deg, #647f9c, #1b2c46 55%, #0b1426);
+  box-shadow: .45rem .75rem 0 #091123, 1rem 1.15rem 1.35rem #050b17a3;
+  content: "";
+}
+
+.rx-device-art[data-device="lidar"]::before {
+  width: 34%;
+  max-width: 8rem;
+  aspect-ratio: 1.5;
+  border-radius: 50% / 24%;
+  background: radial-gradient(ellipse at 50% 14%, #c7ecff 0 8%, #426d9d 26%, transparent 27%),
+    linear-gradient(#142946 32%, #5eacfc 34% 46%, #183051 47% 59%, #7085a5 60%, #1a2c44);
+}
+
+.rp-doc .rx-product-card .rx-product-brand {
+  margin: .65rem 0 .2rem;
+  color: var(--rp-c-text-2);
+  font-size: .875rem;
+}
+
+.rx-product-meta,
+.rx-product-notice {
+  color: var(--rp-c-text-2, inherit);
+}
+
+.rx-product-card .rx-product-meta {
+  margin: 0 0 0.35rem;
+  font-size: 0.875rem;
+}
+
+.rx-product-name {
+  display: inline-block;
+  padding-block: .2rem;
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.rx-product-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  align-items: start;
+  gap: 1.25rem 2rem;
+  margin-block: 1.25rem;
+}
+
+.rx-product-overview .rx-device-art {
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+}
+
+.rp-doc .rx-product-photo {
+  min-width: 0;
+  margin: 0;
+}
+
+.rx-product-photo img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--rp-c-divider);
+  border-radius: .65rem;
+}
+
+.rx-product-photo figcaption {
+  margin-block-start: .65rem;
+  color: var(--rp-c-text-2);
+  font-size: .9rem;
+}
+
+.rp-doc .rx-product-overview section > :first-child {
+  margin-top: 0;
+}
+
+.rx-product-facts,
+.rx-product-specs {
+  display: grid;
+  gap: 0.5rem;
+  margin-block: 0.75rem 0;
+}
+
+.rx-product-facts div,
+.rx-product-specs div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 0.15rem 0.75rem;
+}
+
+.rx-product-specs div {
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--rp-c-divider, currentColor);
+}
+
+.rx-product-facts dt,
+.rx-product-specs dt {
+  font-weight: 600;
+}
+
+.rx-product-facts dd,
+.rx-product-specs dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.rx-brand-group,
+.rx-product-links {
+  margin-block: 1.5rem;
+}
+
+.rx-product-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}

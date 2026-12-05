@@ -1,0 +1,32 @@
+id: robosense/airy-lite
+status: published
+sku: robosense-airy-lite
+name: RoboSense Airy Lite
+brand: RoboSense
+category: lidar
+value: 24
+unit: channels
+summary: Compact 24-channel LiDAR with a 360° × 45° field of view. RoboSense
+  lists a 60 m maximum. The English manual specifies 30 m at 10% NIST
+  reflectivity in the outer field and 40 m in the central field.
+resources:
+  - label: Airy Lite product page
+    url: https://www.robosense.ai/en/rslidar/AiryLite
+  - label: Airy Lite user manual (English)
+    url: https://robosense-robotics.github.io/product-manual/en/AiryLite/
+  - label: rslidar_sdk
+    url: https://github.com/RoboSense-LiDAR/rslidar_sdk
+  - label: rslidar_sdk v1.5.20 release
+    url: https://github.com/RoboSense-LiDAR/rslidar_sdk/releases/tag/v1.5.20
+  - label: rslidar_sdk configuration parameters
+    url: https://github.com/RoboSense-LiDAR/rslidar_sdk/blob/main/doc/intro/02_parameter_intro.md
+  - label: rslidar_sdk live LiDAR setup
+    url: https://github.com/RoboSense-LiDAR/rslidar_sdk/blob/main/doc/howto/06_how_to_decode_online_lidar.md
+  - label: rslidar_sdk point types
+    url: https://github.com/RoboSense-LiDAR/rslidar_sdk/blob/main/doc/howto/05_how_to_change_point_type.md
+  - label: rs_driver
+    url: https://github.com/RoboSense-LiDAR/rs_driver
+  - label: rs_driver v1.5.20 release
+    url: https://github.com/RoboSense-LiDAR/rs_driver/releases/tag/v1.5.20
+  - label: RoboSense LiDAR FAQ
+    url: https://www.robosense.ai/en/faq-14

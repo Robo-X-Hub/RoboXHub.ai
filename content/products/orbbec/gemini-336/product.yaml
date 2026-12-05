@@ -1,0 +1,30 @@
+id: orbbec/gemini-336
+status: published
+sku: orbbec-gemini-336
+name: Orbbec Gemini 336 Stereo Vision Camera with Infrared Imaging
+brand: Orbbec
+category: camera
+value: 20
+unit: m
+model: G40155-180
+depthRange: 0.10–20 m+
+summary: Compact USB stereo camera with an IR-pass filter and a 50 mm baseline.
+  The published minimum working distance uses 424 × 240 depth. Orbbec lists an
+  ideal range of 0.26–3 m.
+resources:
+  - label: Gemini 336 product page
+    url: https://www.orbbec.com/products/stereo-vision-camera/gemini-336/
+  - label: Gemini 336 product page (Chinese)
+    url: https://www.orbbec.com.cn/index/Product/info.html?cate=38&id=64
+  - label: Gemini 330 USB datasheet v1.8
+    url: https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini%20330%20series%20Datasheet-V1.8.pdf
+  - label: Gemini 330 series documentation (Chinese)
+    url: https://www.orbbec.com.cn/index/Gemini330/info.html?cate=119&id=74
+  - label: Gemini 330 series USB quickstart
+    url: https://doc.orbbec.com/documentation/Orbbec%20Gemini%20330%20Series%20Documentation/Gemini%20330%20Series%20Quickstart%20Guide%20%28USB%29
+  - label: Orbbec SDK v2 API
+    url: https://orbbec.github.io/docs/OrbbecSDKv2_API_User_Guide/
+  - label: Orbbec SDK v2 Python wrapper
+    url: https://orbbec.github.io/pyorbbecsdk/
+  - label: Orbbec SDK v2 ROS 2 wrapper
+    url: https://orbbec.github.io/OrbbecSDK_ROS2/

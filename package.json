@@ -7,11 +7,12 @@
   },
   "scripts": {
     "dev": "rspress dev --config apps/web/rspress.config.ts",
-    "build": "rspress build --config apps/web/rspress.config.ts",
+    "build": "rspress build --config apps/web/rspress.config.ts && node scripts/validate/public-site.mjs",
     "translate:content": "node scripts/translate/run.mjs",
     "content:check": "node scripts/validate/content-media.mjs"
   },
   "devDependencies": {
-    "@rspress/core": "2.1.5"
+    "@rspress/core": "2.1.5",
+    "yaml": "^2.9.1"
   }
 }

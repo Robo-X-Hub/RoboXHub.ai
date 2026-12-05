@@ -1,0 +1,28 @@
+id: orbbec/femto-mega
+status: published
+sku: orbbec-femto-mega
+name: Orbbec Femto Mega 4K RGB + ToF Depth Camera for AI & Robotics
+brand: Orbbec
+category: camera
+value: 5.46
+unit: m
+model: F20364-552
+depthRange: 0.50–5.46 m (NFOV 2×2 binned)
+summary: RGB-D camera with a 1 MP time-of-flight sensor, 4K color and an
+  integrated NVIDIA Jetson Nano. Orbbec lists 0.50–3.86 m in unbinned NFOV,
+  0.25–2.88 m in binned WFOV and 0.25–2.21 m in unbinned WFOV.
+resources:
+  - label: Femto Mega product page
+    url: https://www.orbbec.com/products/tof-camera/femto-mega/
+  - label: Femto Mega hardware specifications
+    url: https://doc.orbbec.com/documentation/Orbbec%20Femto%20Mega%20Documentation/Femto%20Mega%20Hardware%20Specifications
+  - label: Femto Mega datasheet v1.1
+    url: https://d1cd332k3pgc17.cloudfront.net/wp-content/uploads/2023/04/ORBBEC_Datasheet_Femto-Mega1.pdf
+  - label: Orbbec SDK downloads and device support
+    url: https://www.orbbec.com/developers/orbbec-sdk/
+  - label: Orbbec SDK v2
+    url: https://github.com/orbbec/OrbbecSDK_v2
+  - label: pyorbbecsdk
+    url: https://github.com/orbbec/pyorbbecsdk
+  - label: Orbbec SDK ROS 2 wrapper
+    url: https://github.com/orbbec/OrbbecSDK_ROS2

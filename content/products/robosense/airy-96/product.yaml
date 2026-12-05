@@ -1,0 +1,34 @@
+id: robosense/airy-96
+status: published
+sku: robosense-airy-96
+name: RoboSense Airy (96-channel version)
+brand: RoboSense
+category: lidar
+value: 96
+unit: channels
+summary: 96-channel hemispherical LiDAR with a 360° × 90° field of view. The
+  96-channel English manual lists 60 m maximum range and 30 m at 10% NIST
+  reflectivity.
+resources:
+  - label: Airy product family (96 and 192 channels)
+    url: https://www.robosense.ai/en/IncrementalComponents/Airy
+  - label: Airy 96-channel user manual (English)
+    url: https://robosense-robotics.github.io/product-manual/en/Airy/
+  - label: Airy 96-channel device on the RoboSense store
+    url: https://store.robosense.ai/products/airy?variant=44401434165301
+  - label: Airy download center
+    url: https://www.robosense.ai/en/resources-161
+  - label: rslidar_sdk
+    url: https://github.com/RoboSense-LiDAR/rslidar_sdk
+  - label: rs_driver
+    url: https://github.com/RoboSense-LiDAR/rs_driver
+  - label: rslidar_sdk configuration parameters
+    url: https://github.com/RoboSense-LiDAR/rslidar_sdk/blob/main/doc/intro/02_parameter_intro.md
+  - label: rslidar_sdk IMU configuration
+    url: https://github.com/RoboSense-LiDAR/rslidar_sdk/blob/main/doc/intro/03_hiding_parameters_intro.md
+  - label: rslidar_sdk online LiDAR configuration
+    url: https://github.com/RoboSense-LiDAR/rslidar_sdk/blob/main/doc/howto/07_online_lidar_advanced_topics.md
+  - label: RoboSense LiDAR software FAQ
+    url: https://www.robosense.ai/en/faq-20
+  - label: Airy robot integration at WAIC 2025
+    url: https://www.robosense.ai/en/news-show-1907

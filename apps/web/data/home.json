@@ -1,0 +1,22 @@
+{
+  "hero": {
+    "intro": "A platform for robotics developers to find hardware, technical documentation, and projects.",
+    "searchPlaceholder": "e.g. Gemini 2"
+  },
+  "partnersHeading": "Featured Brands",
+  "partners": [
+    { "name": "Nabu Casa", "url": "https://www.nabucasa.com/" },
+    { "name": "Pololu", "url": "https://www.pololu.com/" },
+    { "name": "Prusa Research", "url": "https://www.prusa3d.com/" },
+    { "name": "Raspberry Pi", "url": "https://www.raspberrypi.com/products/" },
+    { "name": "Seeed Studio", "url": "https://www.seeedstudio.com/" }
+  ],
+  "promotion": {
+    "heading": "Featured Brand · Orbbec",
+    "cards": [
+      { "title": "Gemini 2", "description": "Camera specifications", "url": "/products/orbbec-gemini-2.html" },
+      { "title": "Quick Start & SDK", "description": "Gemini 2 developer guide", "url": "/wiki/orbbec-gemini-2-quickstart.html" },
+      { "title": "Browse All Orbbec Models", "description": "Explore the Orbbec catalog", "url": "/products/brands/orbbec.html" }
+    ]
+  }
+}

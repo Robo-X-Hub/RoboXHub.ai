@@ -1,0 +1,32 @@
+.rp-doc .rx-project-requirements dl {
+  margin: .75rem 0;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.rx-project-requirements dl div {
+  display: grid;
+  grid-template-columns: minmax(6.4rem, max-content) minmax(0, 1fr);
+  gap: .4rem;
+  margin-block: .25rem;
+}
+.rx-project-requirements dt {
+  font-weight: 650;
+}
+.rx-project-requirements dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.rx-project-requirements {
+  margin-block: 1.25rem;
+  padding: .9rem 1.15rem;
+  border: 1px solid var(--rp-c-divider);
+  border-radius: .75rem;
+  background: var(--rp-c-bg-soft);
+}
+.rp-doc .rx-project-requirements h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 1.15rem;
+}
+.rp-doc .rx-project-requirements h2::before { display: none; }

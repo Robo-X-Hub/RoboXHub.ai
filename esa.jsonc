@@ -1,0 +1,11 @@
+{
+  "entry": "./apps/web/edge/redirects.js",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "edgeFunctionFirst": [
+    "/projects", "/projects/", "/projects/index.html", "/projects/browse", "/projects/browse.html", "/projects/browse/",
+    "/wiki/orbbec-gemini-2-quickstart.html", "/wiki/orbbec-gemini-2-quickstart",
+    "/en/wiki", "/en/wiki/", "/en/wiki/index.html", "/en/wiki/*", "/en/wiki/*/", "/en/wiki/*/index.html"
+  ],
+  "assets": { "directory": "./doc_build", "notFoundStrategy": "404Page" }
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "gemini-2-instanthmr",
+    "title": "Run InstantHMR on Jetson Orin Nano with Gemini 2",
+    "summary": "Set up Gemini 2 on JetPack 6, record a session without a local viewer, and replay it on a desktop.",
+    "task": ["human-pose-estimation", "edge-inference-deployment"],
+    "hardware": ["depth-cameras", "compute-platforms"],
+    "platform": ["jetson", "ubuntu", "jetpack"],
+    "build": "physical-hardware",
+    "equipment": "Jetson Orin Nano 8 GB, compatible power supply and USB 3 data cable",
+    "software": "JetPack 6 · Ubuntu 22.04 · Orbbec SDK v2",
+    "start": "#3-prepare-the-hardware-and-power",
+    "published": "2026-12-02",
+    "products": [
+      "orbbec-gemini-2"
+    ]
+  },
+  {
+    "slug": "depth-mask",
+    "title": "Extract a Foreground Mask from a Depth Frame",
+    "summary": "Use a synthetic millimetre depth grid to isolate a connected target, reject speckles and check its distance.",
+    "task": "depth-sensing",
+    "hardware": "depth-cameras",
+    "platform": ["python-3", "ubuntu"],
+    "build": "offline-data",
+    "offline": true,
+    "software": "Python 3 standard library",
+    "start": "#get-the-input",
+    "published": "2026-12-02",
+    "products": [
+      "orbbec-gemini-2"
+    ],
+    "image": "/images/projects/depth-mask/depth-mask.svg",
+    "imageAlt": "An input depth grid beside its cleaned foreground mask"
+  },
+  {
+    "slug": "voxel-cloud",
+    "title": "Downsample an XYZ Point Cloud with a Voxel Grid",
+    "summary": "Reduce a synthetic 192-point cloud to 16 voxel centroids and export the result as an ASCII PLY file.",
+    "task": "point-cloud-processing",
+    "hardware": "lidar",
+    "platform": ["python-3", "ubuntu"],
+    "build": "offline-data",
+    "offline": true,
+    "software": "Python 3 standard library",
+    "start": "#get-the-input",
+    "published": "2026-12-02",
+    "products": [
+      "robosense-airy-96"
+    ],
+    "image": "/images/projects/voxel-cloud/voxel-cloud.svg",
+    "imageAlt": "Top-down comparison of 192 input points and 16 voxel centroids"
+  }
+]
