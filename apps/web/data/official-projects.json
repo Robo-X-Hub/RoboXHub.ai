@@ -29,9 +29,7 @@
     "published": "2026-12-02",
     "products": [
       "orbbec-gemini-2"
-    ],
-    "image": "/images/projects/depth-mask/depth-mask.svg",
-    "imageAlt": "An input depth grid beside its cleaned foreground mask"
+    ]
   },
   {
     "slug": "voxel-cloud",
@@ -47,8 +45,6 @@
     "published": "2026-12-02",
     "products": [
       "robosense-airy-96"
-    ],
-    "image": "/images/projects/voxel-cloud/voxel-cloud.svg",
-    "imageAlt": "Top-down comparison of 192 input points and 16 voxel centroids"
+    ]
   }
 ]

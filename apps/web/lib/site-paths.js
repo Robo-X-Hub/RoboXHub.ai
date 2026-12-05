@@ -1,4 +1,3 @@
-import officialProjects from '../data/official-projects.json' with { type: 'json' };
 import { productSearchLabels, searchRank } from './search.js';
 import wikiCards from '../data/wiki-cards.json' with { type: 'json' };
 
@@ -29,12 +28,9 @@ export const wikiTopicLabel = topic => olderWikiTopics.get(topic) ?? topic;
 export const publicArticles = [
   ...__ROBOXHUB_WIKI_ARTICLES__,
   ...wikiCards.map(({ id, href, ...card }) => ({
-    ...card, kind: 'wiki', href: href || '/wiki/index.html#' + id,
+    ...card, kind: 'wiki', summaryOnly: !href, href: href || '/wiki/index.html#' + id,
   })),
-  ...officialProjects.map(project => ({
-    ...project, kind: 'project', href: '/projects/' + project.slug + '.html',
-    category: 'Edge AI',
-  })),
+  ...__ROBOXHUB_PROJECT_ARTICLES__,
 ];
 
 export const articles = publicArticles;
@@ -47,7 +43,8 @@ export function findArticles(kind, { q = '', brand, product, topic, category }, 
       (category && article.category !== category)) return [];
 
     const related = devices.flatMap(sku => productSearchLabels({ ...hardware[sku], sku }));
-    const rank = searchRank(q, [article.title], [article.summary, article.topic, article.category, article.author, ...(article.tags ?? []), ...related]);
+    const rank = searchRank(q, [article.title], [article.summary, article.topic, article.category, article.author, ...(article.tags ?? []), ...related])
+      || (article.body && searchRank(q, [], [article.body]));
     if (!rank) return [];
     const exactRelated = q && related.length && searchRank(q, related) === 5;
     return [{ ...article, rank: exactRelated && article.kind === 'wiki' ? 5 : rank }];
