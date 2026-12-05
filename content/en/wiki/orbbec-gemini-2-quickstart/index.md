@@ -2,6 +2,7 @@
 title: Gemini 2 SDK quickstart
 description: Check that the Orbbec SDK detects a Gemini 2 camera.
 lang: en
+topic: Getting started
 products: [orbbec-gemini-2]
 sidebar: false
 ---

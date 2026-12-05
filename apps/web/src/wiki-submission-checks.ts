@@ -3,7 +3,7 @@ import type { RspressPlugin } from '@rspress/core';
 
 const articleRoute = /^\/wiki\/(?!browse(?:\.html)?$).+/;
 const articleFile = /^(?:en\/)?wiki\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)+index\.mdx?$/;
-const requiredFields = ['title', 'description', 'lang'] as const;
+const requiredFields = ['title', 'description', 'lang', 'topic'] as const;
 
 export function wikiSubmissionChecks(contentRoot: string): RspressPlugin {
   return {
