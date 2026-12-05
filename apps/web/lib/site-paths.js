@@ -28,7 +28,7 @@ export const wikiTopicLabel = topic => olderWikiTopics.get(topic) ?? topic;
 export const publicArticles = [
   ...__ROBOXHUB_WIKI_ARTICLES__,
   ...wikiCards.map(({ id, href, ...card }) => ({
-    ...card, kind: 'wiki', href: href || '/wiki/index.html#' + id,
+    ...card, kind: 'wiki', summaryOnly: !href, href: href || '/wiki/index.html#' + id,
   })),
   ...__ROBOXHUB_PROJECT_ARTICLES__,
 ];
@@ -43,7 +43,8 @@ export function findArticles(kind, { q = '', brand, product, topic, category }, 
       (category && article.category !== category)) return [];
 
     const related = devices.flatMap(sku => productSearchLabels({ ...hardware[sku], sku }));
-    const rank = searchRank(q, [article.title], [article.summary, article.topic, article.category, article.author, ...(article.tags ?? []), ...related]);
+    const rank = searchRank(q, [article.title], [article.summary, article.topic, article.category, article.author, ...(article.tags ?? []), ...related])
+      || (article.body && searchRank(q, [], [article.body]));
     if (!rank) return [];
     const exactRelated = q && related.length && searchRank(q, related) === 5;
     return [{ ...article, rank: exactRelated && article.kind === 'wiki' ? 5 : rank }];

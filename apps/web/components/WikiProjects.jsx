@@ -31,6 +31,7 @@ function WikiCard({ id, href, title, summary, image, topic, products }) {
       {image && <img src={image} alt="" loading="lazy" width="500" height="250" />}
       <div>
         <span className="rx-wiki-topic">{topic}</span>
+        {!href && <p>Wiki summary</p>}
         <h3>{title}</h3>
         {summary && <p>{summary}</p>}
         {diagram && <SensingDiagram kind={diagram} />}
@@ -65,8 +66,8 @@ const plannedGuides = wikiLanding.latest.flatMap(({ id, href, cover, tone, image
   return guide ? [{ ...guide, href: guide.href || '#' + id, cover, tone, image: guide.image || image }] : [];
 });
 const latestGuides = [
-  ...__ROBOXHUB_WIKI_ARTICLES__.filter(article => article.image && !plannedGuides.some(guide => guide.href === article.href)),
-  ...plannedGuides,
+  ...__ROBOXHUB_WIKI_ARTICLES__.filter(article => !plannedGuides.some(guide => guide.href === article.href)),
+  ...plannedGuides.filter(guide => !guide.href.startsWith('#')),
 ];
 const guidesPerPage = 8;
 

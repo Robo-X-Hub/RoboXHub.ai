@@ -4,6 +4,7 @@ import { productSearchRank } from '../lib/product-center.js';
 const hardware = Object.fromEntries(Object.entries(
   __ROBOXHUB_CATALOG__
 ).filter(([, product]) => !product.demo));
+const searchableArticles = articles.map(article => ({ ...article, body: __ROBOXHUB_WIKI_TEXT__[article.href] }));
 
 const searchPaths = {
   all: '/search.html',
@@ -55,15 +56,16 @@ export default function ContentResults({ kind = 'all' }) {
   const filters = queryFilters ?? {};
   const keyword = filters.q ?? '';
   const matchingArticles = kind === 'all'
-    ? findArticles(null, { q: keyword }, hardware, articles)
-    : findArticles(kind, filters, hardware, articles);
+    ? findArticles(null, { q: keyword }, hardware, searchableArticles)
+    : findArticles(kind, filters, hardware, searchableArticles);
   const products = kind === 'all' ? Object.entries(hardware).flatMap(([sku, item]) => {
     const rank = productSearchRank(keyword, { ...item, sku });
     return rank ? [{ href: productHref(sku), title: item.name, summary: item.brand, image: item.image, rank }] : [];
   }).sort((first, second) => second.rank - first.rank) : [];
   const groups = [
     { title: 'Products', items: products },
-    { title: 'Wiki articles', items: matchingArticles.filter(item => item.kind === 'wiki') },
+    { title: 'Wiki articles', items: matchingArticles.filter(item => item.kind === 'wiki' && !item.summaryOnly) },
+    { title: 'Wiki summaries', items: matchingArticles.filter(item => item.kind === 'wiki' && item.summaryOnly) },
     { title: 'Projects', items: matchingArticles.filter(item => item.kind === 'project') },
   ].sort((first, second) => (second.items[0]?.rank ?? 0) - (first.items[0]?.rank ?? 0));
   const options = values => [...new Set(values)].map(value => [value, value]);
