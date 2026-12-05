@@ -35,8 +35,7 @@ ffmpeg -i original.mov -c:v libx264 -crf 23 -pix_fmt yuv420p -c:a aac -movflags 
 
 1. **取出正文和素材。** 在飞书选「下载为 → Markdown → 所有内容」。导出的 Markdown 中会有图片或附件链接。用有权限的账号取回素材，再把引用改成本地相对路径或已发布的媒体 URL。内嵌视频如果没有随导出取到，回飞书单独下载原文件。 [飞书 Markdown 导出说明](https://www.feishu.cn/content/article/7644456827538820052)
 2. **按文章落盘。** 用主题确定 slug，例如 `content/en/wiki/lidar-quick-start/index.md`。同一篇的图片进 `assets/`。统一文件名大小写和连字符，避免只在 Windows 上能打开的路径。原始导出可先放在仓库已忽略的 `.import/`。
-3. **整理成站点格式。** 用 [Wiki 模板](../../content/templates/wiki.md) 补齐标题、简介和语言。每篇使用一个 H1，章节从 H2 开始，命令与输出使用带语言标识的代码块。拆开含合并单元格的复杂表格，飞书卡片或内嵌文档改成普通链接。保留驱动版本、型号和步骤的原意，并与原文对照。
-4. **预览并提交审核。** 在仓库根目录执行 `pnpm content:check` 和 `pnpm build`。用 `pnpm dev` 核对导航、代码高亮、图片和视频。公开链接可在无痕窗口确认附件能直接访问。 [Wiki 投稿与更新](../../content/templates/wiki-upload-example/README.md)
+3. **构建和提交。** 按 [AGENTS.md 的 Wiki 上新规则](../../AGENTS.md#wiki-上新)填写字段、运行检查并开 PR。需要核对媒体时，用 `pnpm dev` 打开页面检查图片和视频。
 
 只有 Word 文件时，可在目标文章目录中用 Pandoc 降为 Markdown，并抽取容器内或可读取的素材。转换后仍需核对复杂表格、链接和视频。 [Pandoc 用户手册](https://pandoc.org/MANUAL.html#option--extract-media)
 

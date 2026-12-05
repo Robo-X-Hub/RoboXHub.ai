@@ -23,7 +23,6 @@ roboxhub/
 │  │  ├─ wiki/
 │  │  └─ projects/
 │  ├─ wiki/                 # 中文翻译源稿归档
-│  ├─ templates/
 │  ├─ schemas/
 │  ├─ taxonomy/
 │  └─ sources/
@@ -50,7 +49,7 @@ roboxhub/
 
 ## 投稿与更新 Wiki
 
-每篇文章一个目录。英文正文用 `content/en/wiki/<slug>/index.md`，页内视频用 `index.mdx`，素材放同级 `assets/`。新稿和更新通过 GitHub 分支和 PR 提交审核。 [投稿步骤与 Gemini 2 样板](content/templates/wiki-upload-example/README.md) · [空白正文模板](content/templates/wiki.md) · [飞书导入与媒体处理](docs/operations/wiki-import-and-media.md)
+按 [AGENTS.md 的 Wiki 上新规则](AGENTS.md#wiki-上新)准备目录、正文和素材。飞书导出及大文件见[媒体交付说明](docs/operations/wiki-import-and-media.md)。
 
 用 Node.js 22.12 或更高版本检查三类正式内容的文件体积。此命令无需安装项目依赖。
 
