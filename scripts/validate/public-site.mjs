@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import redirects from '../../apps/web/edge/redirects.js';
+import { loadWikiArticles } from '../../apps/web/src/public-content.js';
 
 const site = 'https://roboxhub.ai';
 const build = 'doc_build';
@@ -11,6 +12,13 @@ for (const name of ['index.html', 'wiki/index.html', 'products/orbbec-gemini-2.h
 }
 for (const name of ['projects/index.html', 'projects/browse.html', 'design-review.html', 'en/wiki/index.html']) {
   assert.ok(!existsSync(join(build, name)), `${name} should not have a public page`);
+}
+const wikiContents = readFileSync(join(build, 'wiki/index.html'), 'utf8');
+const wikiBrowse = readFileSync(join(build, 'wiki/browse.html'), 'utf8');
+for (const { id, topic } of loadWikiArticles()) {
+  const card = wikiContents.split(`id="${id}"`)[1]?.split('</h3>')[0] ?? '';
+  assert.ok(card.includes(`class="rx-wiki-topic">${topic}</span>`), `${id}: missing the Wiki topic on its card`);
+  assert.ok(wikiBrowse.includes(`<option value="${topic}"`), `${topic}: missing from the Wiki filter`);
 }
 for (const name of pages) {
   const html = readFileSync(join(build, name), 'utf8').replace(/<script\b[\s\S]*?<\/script>/gi, '');

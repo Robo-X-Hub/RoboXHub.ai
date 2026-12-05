@@ -47,7 +47,7 @@ export function findArticles(kind, { q = '', brand, product, topic, category }, 
       (category && article.category !== category)) return [];
 
     const related = devices.flatMap(sku => productSearchLabels({ ...hardware[sku], sku }));
-    const rank = searchRank(q, [article.title], [article.summary, article.topic, article.category, article.author, ...related]);
+    const rank = searchRank(q, [article.title], [article.summary, article.topic, article.category, article.author, ...(article.tags ?? []), ...related]);
     if (!rank) return [];
     const exactRelated = q && related.length && searchRank(q, related) === 5;
     return [{ ...article, rank: exactRelated && article.kind === 'wiki' ? 5 : rank }];

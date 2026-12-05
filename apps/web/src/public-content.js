@@ -2,11 +2,13 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
+import wikiCards from '../data/wiki-cards.json' with { type: 'json' };
 import { validateProductFile } from '../lib/validate-catalog.js';
 
 const content = fileURLToPath(new URL('../../../content/', import.meta.url));
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const hanText = /\p{Script=Han}/u;
+const wikiTopics = new Set(wikiCards.map(card => card.topic));
 
 export function loadCatalog(root = join(content, 'products')) {
   const products = [];
@@ -38,14 +40,17 @@ export function loadWikiArticles(root = join(content, 'en', 'wiki')) {
     const path = join(entry.parentPath, entry.name);
     const source = readFileSync(path, 'utf8');
     const metadata = parse(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(source)?.[1] ?? '');
-    const { title, description, lang, products = [], tags = [] } = metadata ?? {};
+    const { title, description, lang, topic, products = [], tags = [] } = metadata ?? {};
     if (typeof title !== 'string' || typeof description !== 'string' || lang !== 'en' || hanText.test(source) ||
         !Array.isArray(products) || !products.every(product => typeof product === 'string' && slug.test(product)) ||
         !Array.isArray(tags) || !tags.every(tag => typeof tag === 'string' && tag.trim())) {
       throw new Error(`${path}: public Wiki needs English text, title, description, lang: en, and valid product and tag lists`);
     }
+    if (!wikiTopics.has(topic)) {
+      throw new Error(`${path}: topic must match an existing Wiki topic: ${[...wikiTopics].join(', ')}`);
+    }
     const articlePath = segments.join('/');
     return [{ kind: 'wiki', id: 'published-' + articlePath.replaceAll('/', '-'), title, summary: description,
-      topic: 'Getting started', products, href: `/wiki/${articlePath}/index.html` }];
+      topic, products, tags, href: `/wiki/${articlePath}/index.html` }];
   }).sort((a, b) => a.title.localeCompare(b.title, 'en'));
 }

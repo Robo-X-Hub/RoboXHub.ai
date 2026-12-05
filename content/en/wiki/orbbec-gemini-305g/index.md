@@ -2,6 +2,8 @@
 title: 'Orbbec Gemini 305g: GMSL2 Close-Range Wrist RGB-D and Dual Color'
 description: GMSL2 integration, close-range RGB-D, dual-color mode, synchronization, and verification for Orbbec Gemini 305g.
 lang: en
+topic: Sensor hardware
+products: [orbbec-gemini-305g]
 tags:
 - orbbec
 - rgb-d
