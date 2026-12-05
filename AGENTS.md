@@ -1,5 +1,10 @@
 # RoboXHub 仓库协作
 
+## 网站改动与发布
+
+- 从公司仓库 `main` 开任务分支。需要看网页效果的改动先提 PR 到 `staging`，合入后由 ESA 自动更新[公司测试站](https://esa.console.alibabacloud.com/edge/pages/detail/roboxhub-company-staging/version)。在控制台点「访问 → 继续访问」打开预览。
+- 测试通过后，把已验收的改动提 PR 到 `main`。`staging` 中的改动都可发布时，可以直接发 `staging` 到 `main` 的 PR。`main` 合入后，ESA 自动发布 `roboxhub.ai`。发布后实点受影响的正式页面。
+
 ## Wiki 上新
 
 1. **目录。** 每篇英文 Wiki 放在 `content/en/wiki/<slug>/`。目录名用小写英文、数字和连字符。正文用 `index.md`，需要组件或播放器时用 `index.mdx`，两者选一。更新已有文章时沿用原目录名，保持网址稳定。
