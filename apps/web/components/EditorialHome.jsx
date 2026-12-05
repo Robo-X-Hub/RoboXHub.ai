@@ -28,7 +28,7 @@ export default function EditorialHome() {
       <EditorialHomeHero />
       <ReviewPartners headingId="editorial-partners" />
 
-      <section className="rx-editorial-featured" aria-labelledby="editorial-featured">
+      <section id="featured-projects" className="rx-editorial-featured" aria-labelledby="editorial-featured">
         <h2 id="editorial-featured">Featured</h2>
         <div className="rx-editorial-grid">
           <article className="rx-editorial-lead">

@@ -90,11 +90,15 @@ export function loadWikiArticles(root = join(content, 'en', 'wiki'), coverAssets
       throw new Error(`${path}: topic must match an existing Wiki topic: ${[...wikiTopics].join(', ')}`);
     }
     const articlePath = segments.join('/');
+    const body = [...markdownNodes(fromMarkdown(source.replace(frontmatter, '')))]
+      .flatMap(node => ['text', 'code', 'inlineCode'].includes(node.type) ? [node.value]
+        : node.type === 'html' ? [node.value.replace(/<!--[^]*?-->/g, '').replace(/<[^>]*>/g, ' ')] : [])
+      .join(' ').replace(/\s+/g, ' ').trim();
     const isProductArticle = products.length === 1 && products[0] === articlePath;
     const { image, firstImage } = articleCover(source, cover, `wiki/${articlePath}`, path,
       join(root, '..', 'public'), coverAssets, isProductArticle);
     return [{ kind: 'wiki', id: 'published-' + articlePath.replaceAll('/', '-'), title, summary: description,
-      topic, products, tags, image, productImage: isProductArticle ? firstImage : undefined, href: `/wiki/${articlePath}/index.html` }];
+      topic, products, tags, image, body, productImage: isProductArticle ? firstImage : undefined, href: `/wiki/${articlePath}/index.html` }];
   }).sort((a, b) => a.title.localeCompare(b.title, 'en'));
 }
 

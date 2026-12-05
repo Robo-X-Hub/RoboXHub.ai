@@ -6,7 +6,17 @@ import { loadWikiArticles } from '../../apps/web/src/public-content.js';
 
 const site = 'https://roboxhub.ai';
 const build = 'doc_build';
+const preview = process.env.ROBOXHUB_PREVIEW === '1';
 const pages = readdirSync(build, { recursive: true }).filter(name => name.endsWith('.html'));
+const robots = readFileSync(join(build, 'robots.txt'), 'utf8');
+const sitemapPath = join(build, 'sitemap.xml');
+assert.match(robots, preview ? /^User-agent: \*\nDisallow: \/\n$/ : /^User-agent: \*\nAllow: \/\nSitemap: https:\/\/roboxhub\.ai\/sitemap\.xml\n$/);
+if (preview) {
+  assert.ok(!existsSync(sitemapPath), 'Preview must not ship a sitemap');
+} else {
+  const urls = [...readFileSync(sitemapPath, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, value]) => value);
+  assert.ok(urls.length > 0 && urls.every(value => value.startsWith(site + '/')), 'Sitemap must use absolute production URLs');
+}
 for (const name of ['index.html', 'wiki/index.html', 'products/orbbec-gemini-2.html', 'projects/depth-mask.html']) {
   assert.ok(existsSync(join(build, name)), `${name} is missing`);
 }
@@ -23,6 +33,7 @@ for (const { id, topic } of loadWikiArticles()) {
 for (const name of pages) {
   const html = readFileSync(join(build, name), 'utf8').replace(/<script\b[\s\S]*?<\/script>/gi, '');
   assert.match(html, /<html\b[^>]*\blang="en"/, `${name} is missing English document metadata`);
+  assert.equal(/<meta\b[^>]*name="robots"[^>]*content="noindex, nofollow"/.test(html), preview || name === '404.html', `${name}: wrong indexing policy`);
   assert.doesNotMatch(html, /\p{Script=Han}/u, `${name} contains Chinese page text`);
   const pageUrl = new URL(name.replaceAll('\\', '/'), site);
   for (const [, value] of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
