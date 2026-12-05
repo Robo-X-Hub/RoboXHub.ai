@@ -1,0 +1,36 @@
+id: robosense/helios-16p
+status: published
+sku: robosense-helios-16p
+name: RoboSense Helios-16P
+brand: RoboSense
+category: lidar
+value: 16
+unit: channels
+summary: 16-channel spinning 3D LiDAR with 360° horizontal coverage and Ethernet output.
+resources:
+  - label: Helios series product page
+    url: https://www.robosense.ai/en/rslidar/Helios
+  - label: Helios-16P model in the official driver
+    url: https://github.com/RoboSense-LiDAR/rs_driver/blob/main/src/rs_driver/driver/decoder/decoder_RSHELIOS_16P.hpp#L59-L75
+  - label: Helios series downloads (vendor request form)
+    url: https://www.robosense.ai/en/resources-81
+  - label: RoboSense LiDAR FAQ
+    url: https://www.robosense.ai/en/faq-10
+  - label: Helios warehouse robot example
+    url: https://www.robosense.ai/en/tech-show-144
+  - label: Helios series launch
+    url: https://www.robosense.ai/en/news-show-1561
+  - label: rs_driver
+    url: https://github.com/RoboSense-LiDAR/rs_driver
+  - label: rs_driver configuration parameters
+    url: https://github.com/RoboSense-LiDAR/rs_driver/blob/main/doc/intro/04_parameter_intro.md
+  - label: rs_driver point layout
+    url: https://github.com/RoboSense-LiDAR/rs_driver/blob/main/doc/howto/18_about_point_layout.md
+  - label: rslidar_sdk
+    url: https://github.com/RoboSense-LiDAR/rslidar_sdk
+  - label: rslidar_sdk configuration parameters
+    url: https://github.com/RoboSense-LiDAR/rslidar_sdk/blob/main/doc/intro/02_parameter_intro.md
+  - label: rslidar_sdk live LiDAR setup
+    url: https://github.com/RoboSense-LiDAR/rslidar_sdk/blob/main/doc/howto/06_how_to_decode_online_lidar.md
+  - label: rslidar_msg
+    url: https://github.com/RoboSense-LiDAR/rslidar_msg

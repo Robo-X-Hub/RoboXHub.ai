@@ -1,0 +1,29 @@
+id: orbbec/gemini-335le
+status: published
+sku: orbbec-gemini-335le
+name: Orbbec Gemini 335Le Stereo Vision Camera with Infrared Imaging
+brand: Orbbec
+category: camera
+value: 20
+unit: m
+model: G40055-570
+depthRange: 0.25–20 m+
+summary: Industrial stereo depth camera with Gigabit Ethernet, PoE and an IP67
+  enclosure. Orbbec lists an ideal range of 0.25–6 m.
+resources:
+  - label: Gemini 335Le product page
+    url: https://www.orbbec.com/gemini-335le/
+  - label: Gemini 330 Ethernet datasheet v1.0
+    url: https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Orbbec%20Gemini%20330%20Serise%20Datasheet%20for%20Ethernet%20Devices_V1.0.pdf
+  - label: Gemini 335Le datasheet
+    url: https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2025/03/24023151/Orbbec-Gemini-335Le-Datasheet-V1-2.pdf
+  - label: Gemini 330 series documentation
+    url: https://doc.orbbec.com/documentation/Orbbec%20Gemini%20330%20Series%20Documentation/About%20Orbbec%20Gemini%20330%20Series
+  - label: Gemini 330 series Ethernet quickstart
+    url: https://doc.orbbec.com/documentation/Orbbec%20Gemini%20330%20Series%20Documentation/Gemini%20330%20Series%20Quickstart%20Guide%20%28Ethernet%29
+  - label: Orbbec SDK and Viewer downloads
+    url: https://www.orbbec.com/developers/orbbec-sdk/
+  - label: Orbbec SDK v2
+    url: https://github.com/orbbec/OrbbecSDK_v2
+  - label: Orbbec SDK ROS 2 wrapper
+    url: https://github.com/orbbec/OrbbecSDK_ROS2

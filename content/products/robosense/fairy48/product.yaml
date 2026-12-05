@@ -1,0 +1,38 @@
+id: robosense/fairy48
+status: published
+sku: robosense-fairy48
+name: RoboSense Fairy48
+brand: RoboSense
+category: lidar
+value: 48
+unit: channels
+summary: 48-channel mid-range LiDAR. RoboSense’s 48TX and 48T1 manuals list 150
+  m maximum and 80 m at 10% NIST reflectivity. Confirm the variant when using
+  the wiring instructions.
+resources:
+  - label: Fairy product family
+    url: https://www.robosense.ai/en/IncrementalComponents/Fairy
+  - label: Fairy 48TX user manual (English)
+    url: https://robosense-robotics.github.io/product-manual/en/Fairy_48TX/
+  - label: Fairy 48T1 user manual (English)
+    url: https://robosense-robotics.github.io/product-manual/en/Fairy_48T1/
+  - label: Fairy brochure (vendor request form)
+    url: https://www.robosense.ai/en/resources-188
+  - label: RoboSense LiDAR documentation and firmware FAQ
+    url: https://www.robosense.ai/en/faq-17
+  - label: RoboSense driver, network, and RSView FAQ
+    url: https://www.robosense.ai/en/faq-13
+  - label: rs_driver
+    url: https://github.com/RoboSense-LiDAR/rs_driver
+  - label: rs_driver configuration parameters
+    url: https://github.com/RoboSense-LiDAR/rs_driver/blob/main/doc/intro/04_parameter_intro.md
+  - label: rs_driver point layout and timestamps
+    url: https://github.com/RoboSense-LiDAR/rs_driver/blob/main/doc/howto/18_about_point_layout.md
+  - label: rslidar_sdk
+    url: https://github.com/RoboSense-LiDAR/rslidar_sdk
+  - label: rslidar_sdk configuration file and Fairy model identifier
+    url: https://github.com/RoboSense-LiDAR/rslidar_sdk/blob/main/config/config.yaml
+  - label: rslidar_sdk point types
+    url: https://github.com/RoboSense-LiDAR/rslidar_sdk/blob/main/doc/howto/05_how_to_change_point_type.md
+  - label: rslidar_sdk changelog
+    url: https://github.com/RoboSense-LiDAR/rslidar_sdk/blob/main/CHANGELOG.md

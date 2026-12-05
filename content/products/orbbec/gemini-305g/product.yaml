@@ -1,0 +1,20 @@
+id: orbbec/gemini-305g
+status: published
+sku: orbbec-gemini-305g
+name: Orbbec Gemini 305g Ultra-Compact Wrist 3D Camera for Precision Grasping
+brand: Orbbec
+category: camera
+value: 1
+unit: m
+model: G40351-291
+depthRange: 0.04–1.00 m
+summary: Compact stereo RGB-D camera with GMSL2/FAKRA and USB-C for evaluation
+  or configuration. The 0.04 m minimum uses 848 × 530 depth with a 256-pixel
+  disparity search. The datasheet lists an ideal range of 0.07–0.50 m.
+resources:
+  - label: Gemini 305g product page
+    url: https://www.orbbec.com/gemini-305g/
+  - label: Gemini 305g datasheet v1.1 (English PDF)
+    url: https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Orbbec_Gemini%20305g%20Datasheet%20V1.1.pdf
+  - label: Gemini 305 and 305g documentation and datasheets
+    url: https://doc.orbbec.com/documentation/Gemini%20305%20Documentation

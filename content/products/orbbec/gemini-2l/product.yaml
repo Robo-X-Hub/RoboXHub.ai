@@ -1,0 +1,26 @@
+id: orbbec/gemini-2l
+status: published
+sku: orbbec-gemini-2l
+name: Orbbec Gemini 2 L Stereo Vision Camera with Active IR Technology
+brand: Orbbec
+category: camera
+value: 10
+unit: m
+model: G20055-15
+depthRange: 0.20–10 m
+summary: Active stereo RGB-D camera with a 100 mm baseline and global-shutter
+  color and infrared sensors. Orbbec specifies up to 10 m for targets above 10%
+  reflectivity. The ideal range varies by depth mode.
+resources:
+  - label: Gemini 2 L product page
+    url: https://www.orbbec.com/products/stereo-vision-camera/gemini-2l/
+  - label: Gemini 2 series datasheet v1.7 (English PDF)
+    url: https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/07/27035236/Orbbec-Gemini-2-Series-DatasheetPublicV1.720240316.pdf
+  - label: Orbbec SDK downloads and device support
+    url: https://www.orbbec.com/developers/orbbec-sdk/
+  - label: Orbbec SDK v2
+    url: https://github.com/orbbec/OrbbecSDK_v2
+  - label: pyorbbecsdk
+    url: https://github.com/orbbec/pyorbbecsdk
+  - label: Orbbec SDK ROS 2 wrapper
+    url: https://github.com/orbbec/OrbbecSDK_ROS2

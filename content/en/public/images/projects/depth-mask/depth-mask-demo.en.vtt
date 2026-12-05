@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000 line:94%,end
+Synthetic 16 × 12 depth input.
+Run the demo offline.
+
+00:00:04.000 --> 00:00:08.000 line:94%,end
+Keep depths from 900 to 1,100 mm.
+36 cells match.
+
+00:00:08.000 --> 00:00:12.000 line:94%,end
+Keep the largest connected region.
+34 foreground pixels remain.
+
+00:00:12.000 --> 00:00:17.000 line:94%,end
+Median depth: 1,000 mm.
+Re-run the Python example to verify.

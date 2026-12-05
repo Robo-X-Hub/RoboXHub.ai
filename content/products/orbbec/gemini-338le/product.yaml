@@ -1,0 +1,19 @@
+id: orbbec/gemini-338le
+status: published
+sku: orbbec-gemini-338le
+name: Orbbec Gemini 338Le Industrial-Grade Stereo 3D Depth Camera for Logistics
+brand: Orbbec
+category: camera
+value: 20
+unit: m
+model: G40055-350
+depthRange: 0.25–20 m+
+summary: Stereo depth camera with an IR bandpass filter, Gigabit Ethernet and
+  PoE. Orbbec lists an ideal range of 0.25–6 m.
+resources:
+  - label: Gemini 338Le product page
+    url: https://www.orbbec.com/gemini-338le/
+  - label: Gemini 330 Ethernet quickstart
+    url: https://doc.orbbec.com/documentation/Orbbec%20Gemini%20330%20Series%20Documentation/Gemini%20330%20Series%20Quickstart%20Guide%20%28Ethernet%29
+  - label: Gemini 330 Ethernet datasheet v1.0
+    url: https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Orbbec%20Gemini%20330%20Serise%20Datasheet%20for%20Ethernet%20Devices_V1.0.pdf

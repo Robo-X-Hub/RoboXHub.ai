@@ -1,0 +1,21 @@
+{
+  "latest": [
+    { "href": "/wiki/orbbec-gemini-2-quickstart/index.html", "cover": "SDK", "tone": "navy" },
+    { "id": "team-wiki-48", "cover": "ROS 2", "tone": "blue" },
+    { "id": "article-2", "cover": "RGB-D", "tone": "cobalt" },
+    { "id": "team-wiki-51", "cover": "OpenCV", "tone": "slate" },
+    { "id": "article-26", "cover": "Jetson", "tone": "navy" },
+    { "id": "team-wiki-26", "image": "/images/projects/voxel-cloud/voxel-cloud.svg" },
+    { "id": "team-wiki-27", "image": "/images/projects/depth-mask/depth-mask.svg" },
+    { "id": "team-wiki-36", "cover": "MoveIt 2", "tone": "cobalt" },
+    { "id": "gemini-330-series", "cover": "Gemini 330", "tone": "cobalt" },
+    { "id": "team-wiki-18", "cover": "LiDAR + ROS 2", "tone": "blue" },
+    { "id": "team-wiki-50", "cover": "Python", "tone": "slate" },
+    { "id": "team-wiki-30", "cover": "Nav2", "tone": "navy" },
+    { "id": "team-wiki-43", "cover": "Edge AI", "tone": "navy" },
+    { "id": "team-wiki-45", "cover": "Isaac Sim", "tone": "cobalt" },
+    { "id": "team-wiki-25", "cover": "Calibration", "tone": "blue" },
+    { "id": "team-wiki-35", "cover": "Grasping", "tone": "slate" }
+  ],
+  "supportEmail": null
+}

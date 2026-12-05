@@ -1,0 +1,18 @@
+id: orbbec/gemini-335
+status: published
+sku: orbbec-gemini-335
+name: Orbbec Gemini 335
+brand: Orbbec
+category: camera
+value: 20
+unit: m
+model: G40155-170
+summary: Compact USB stereo camera with a 50 mm baseline. The published minimum
+  working distance uses 424 × 240 depth. Orbbec lists an ideal range of 0.26–3
+  m.
+depthRange: 0.10–20 m+
+resources:
+  - label: Orbbec product specifications
+    url: https://www.orbbec.com/products/stereo-vision-camera/gemini-335/
+  - label: Gemini 330 USB datasheet v1.8
+    url: https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini%20330%20series%20Datasheet-V1.8.pdf

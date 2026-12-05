@@ -1,0 +1,34 @@
+id: orbbec/gemini-305
+status: published
+sku: orbbec-gemini-305
+name: Orbbec Gemini 305 Range Stereo Vision Camera for Robotic Wrist Mounting
+brand: Orbbec
+category: camera
+value: 1
+unit: m
+model: G40351-191
+depthRange: 0.04–1.00 m
+summary: Compact USB Type-C stereo depth camera for wrist mounting. The 0.04 m
+  minimum uses 848 × 530 depth with a 256-pixel disparity search. The datasheet
+  lists an ideal range of 0.07–0.50 m.
+resources:
+  - label: Gemini 305 product page
+    url: https://www.orbbec.com/gemini-305/
+  - label: Gemini 305 product page (Chinese)
+    url: https://www.orbbec.com.cn/index/Product/info.html?cate=38&id=75
+  - label: Gemini 305 datasheet v1.0
+    url: https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Orbbec_Gemini%20305%20Datasheet%20V1.0_20260105.pdf
+  - label: Gemini 305 documentation
+    url: https://doc.orbbec.com/documentation/Gemini%20305%20Documentation/
+  - label: Orbbec downloads (Chinese)
+    url: https://www.orbbec.com.cn/index/Download2025/info.html?cate=121&id=1
+  - label: Orbbec SDK v2 API
+    url: https://orbbec.github.io/docs/OrbbecSDKv2_API_User_Guide/
+  - label: Orbbec SDK v2
+    url: https://github.com/orbbec/OrbbecSDK_v2
+  - label: Orbbec SDK ROS 2 wrapper
+    url: https://github.com/orbbec/OrbbecSDK_ROS2
+  - label: Gemini 305 firmware releases
+    url: https://doc.orbbec.com/documentation/Gemini%20305%20Documentation/Firmware%20Release%20of%20Gemini%20305
+  - label: Gemini 305 CAD files
+    url: https://doc.orbbec.com/documentation/Gemini%20305%20Documentation/Download%20CAD%20Files%20of%20Gemini%20305

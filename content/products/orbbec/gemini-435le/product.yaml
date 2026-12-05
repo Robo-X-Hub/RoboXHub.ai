@@ -1,0 +1,30 @@
+id: orbbec/gemini-435le
+status: published
+sku: orbbec-gemini-435le
+name: Orbbec Gemini 435Le Stereo Vision Camera Configurable Depth Performance
+brand: Orbbec
+category: camera
+value: 20
+unit: m
+model: G30056-370
+depthRange: 0.31–20 m+
+summary: Ethernet stereo depth camera with configurable depth presets. Orbbec
+  lists a 0.31–10 m ideal range. The minimum depends on configuration and the 20
+  m figure is specified for targets above 10% reflectivity.
+resources:
+  - label: Gemini 435Le product page
+    url: https://www.orbbec.com/gemini-435le/
+  - label: Gemini 435Le documentation
+    url: https://doc.orbbec.com/documentation/Orbbec%20Gemini%20435Le%20Documentation
+  - label: Gemini 435Le quickstart
+    url: https://doc.orbbec.com/documentation/Orbbec%20Gemini%20435Le%20Documentation/Quick%20Start%20Guide%20for%20Gemini%20435Le
+  - label: Gemini 435Le datasheet v1.0
+    url: https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2025/06/04011158/Orbbec-Gemini-435Le-Datasheet-V1.pdf
+  - label: Orbbec SDK v2
+    url: https://github.com/orbbec/OrbbecSDK_v2
+  - label: Orbbec SDK v2 ROS 2 wrapper
+    url: https://github.com/orbbec/OrbbecSDK_ROS2/tree/v2-main
+  - label: Gemini 435Le CAD files
+    url: https://doc.orbbec.com/documentation/Orbbec%20Gemini%20435Le%20Documentation/Download%20CAD%20Files%20of%20Gemini%20435Le
+  - label: Gemini 435Le compliance and certificates
+    url: https://doc.orbbec.com/documentation/Orbbec%20Gemini%20435Le%20Documentation/Regulatory%20Compliance%20and%20Certificates%20of%20Gemini%20435Le

@@ -1,0 +1,771 @@
+[
+  {
+    "id": "gemini-2",
+    "title": "Orbbec Gemini 2 setup and developer guide",
+    "summary": "Connect the camera, check depth and color in Orbbec Viewer, and choose an SDK path for your application.",
+    "topic": "Setup",
+    "products": [
+      "orbbec-gemini-2"
+    ]
+  },
+  {
+    "id": "gemini-330-series",
+    "title": "Understand the Gemini 330 series",
+    "summary": "Compare compact and long-baseline RGB-D cameras by range, optics and the interfaces your robot needs.",
+    "topic": "Hardware selection",
+    "products": [
+      "orbbec-gemini-335",
+      "orbbec-gemini-335l"
+    ]
+  },
+  {
+    "id": "gemini-335",
+    "title": "Orbbec Gemini 335: compact stereo RGB-D camera",
+    "summary": "An overview of its compact design and active/passive stereo depth sensing.",
+    "topic": "Orbbec",
+    "products": [
+      "orbbec-gemini-335"
+    ]
+  },
+  {
+    "id": "gemini-335l",
+    "title": "Orbbec Gemini 335L: long-baseline USB stereo camera",
+    "summary": "A long-baseline USB RGB-D camera with global-shutter color imaging.",
+    "topic": "Orbbec",
+    "products": [
+      "orbbec-gemini-335l"
+    ]
+  },
+  {
+    "id": "gemini-336",
+    "title": "Orbbec Gemini 336: compact stereo camera with IR-pass filtering",
+    "summary": "A compact RGB-D camera with an infrared-pass depth filter.",
+    "topic": "Orbbec",
+    "products": [
+      "orbbec-gemini-336"
+    ]
+  },
+  {
+    "id": "gemini-336l",
+    "title": "Orbbec Gemini 336L: long-baseline stereo camera with IR-pass filtering",
+    "summary": "Long-baseline USB depth sensing with infrared-pass filtering and global-shutter color imaging.",
+    "topic": "Orbbec",
+    "products": [
+      "orbbec-gemini-336l"
+    ]
+  },
+  {
+    "id": "gemini-305",
+    "title": "Orbbec Gemini 305: close-range wrist camera over USB",
+    "summary": "A lightweight RGB-D stereo camera for close-range imaging from robot wrists.",
+    "topic": "Orbbec",
+    "products": [
+      "orbbec-gemini-305"
+    ]
+  },
+  {
+    "id": "gemini-305g",
+    "title": "Orbbec Gemini 305g: close-range wrist camera over GMSL2",
+    "summary": "A close-range RGB-D wrist camera with a GMSL2 connection.",
+    "topic": "Orbbec",
+    "products": [
+      "orbbec-gemini-305g"
+    ]
+  },
+  {
+    "id": "gemini-335le",
+    "title": "Orbbec Gemini 335Le: Ethernet stereo depth camera",
+    "summary": "Gigabit Ethernet, Power over Ethernet, and an IP67-rated enclosure.",
+    "topic": "Orbbec",
+    "products": [
+      "orbbec-gemini-335le"
+    ]
+  },
+  {
+    "id": "gemini-335lg",
+    "title": "Orbbec Gemini 335Lg: long-baseline GMSL2 stereo camera",
+    "summary": "A long-baseline RGB-D camera with a GMSL2/FAKRA connection.",
+    "topic": "Orbbec",
+    "products": [
+      "orbbec-gemini-335lg"
+    ]
+  },
+  {
+    "id": "gemini-338le",
+    "title": "Orbbec Gemini 338Le: Ethernet stereo camera with IR filtering",
+    "summary": "Infrared bandpass filtering, Gigabit Ethernet with PoE, and an IP67-rated enclosure.",
+    "topic": "Orbbec",
+    "products": [
+      "orbbec-gemini-338le"
+    ]
+  },
+  {
+    "id": "gemini-338lg",
+    "title": "Orbbec Gemini 338Lg: GMSL2 stereo camera with 850 nm filtering",
+    "summary": "Long-baseline RGB-D sensing with narrow-band infrared filtering and a GMSL2 connection.",
+    "topic": "Orbbec",
+    "products": [
+      "orbbec-gemini-338lg"
+    ]
+  },
+  {
+    "id": "gemini-435le",
+    "title": "Orbbec Gemini 435Le: configurable stereo depth for industrial vision",
+    "summary": "An RGB-D camera for industrial robots and logistics measurement.",
+    "topic": "Orbbec",
+    "products": [
+      "orbbec-gemini-435le"
+    ]
+  },
+  {
+    "id": "article-1",
+    "title": "OpenCV 5.0 3D vision modules: a guide for robotics developers",
+    "summary": "A guide for teams using camera calibration, stereo depth, or multicamera systems with OpenCV, including teams migrating from 4.x.",
+    "topic": "Getting started",
+    "products": []
+  },
+  {
+    "id": "article-2",
+    "title": "Orbbec 3D vision for robotics and real-world data capture",
+    "summary": "An overview of Orbbec's approach to integrating 3D vision into robots and data-capture systems.",
+    "topic": "Sensor hardware",
+    "products": []
+  },
+  {
+    "id": "article-3",
+    "title": "Orbbec Gemini 2: features, specifications, and use cases",
+    "summary": "An active stereo depth camera for indoor and sheltered outdoor sensing.",
+    "topic": "Sensor hardware",
+    "products": [
+      "orbbec-gemini-2"
+    ]
+  },
+  {
+    "id": "article-4",
+    "title": "Orbbec Gemini 2 L: features, specifications, and use cases",
+    "summary": "This guide covers the 100 mm stereo baseline, global-shutter imaging, synchronized streams, and robotics use cases.",
+    "topic": "Sensor hardware",
+    "products": [
+      "orbbec-gemini-2l"
+    ]
+  },
+  {
+    "id": "article-5",
+    "title": "Orbbec Gemini 2 XL: features, specifications, and use cases",
+    "summary": "A long-range RGB-D system with a Gemini 2 VL camera head and an OBox compute module.",
+    "topic": "Sensor hardware",
+    "products": [
+      "orbbec-gemini-2xl"
+    ]
+  },
+  {
+    "id": "article-6",
+    "title": "Orbbec Gemini 2 XL PoE: features and applications",
+    "summary": "An overview of the PoE version of the RGB-D system and its camera and compute components.",
+    "topic": "Sensor hardware",
+    "products": [
+      "orbbec-gemini-2xl-poe"
+    ]
+  },
+  {
+    "id": "article-7",
+    "title": "Orbbec Gemini 335 and 335L: features, specifications, and use cases",
+    "summary": "Compare the two USB RGB-D cameras and the depth, infrared, color, and IMU streams they provide.",
+    "topic": "Sensor hardware",
+    "products": [
+      "orbbec-gemini-335",
+      "orbbec-gemini-335l"
+    ]
+  },
+  {
+    "id": "article-8",
+    "title": "Orbbec Gemini 335Le: features, specifications, and use cases",
+    "summary": "A Gigabit Ethernet stereo depth camera designed for industrial robotics.",
+    "topic": "Sensor hardware",
+    "products": [
+      "orbbec-gemini-335le"
+    ]
+  },
+  {
+    "id": "article-9",
+    "title": "Orbbec Gemini 335Lg: features, specifications, and use cases",
+    "summary": "An overview of the GMSL2/FAKRA-Z stereo camera in the Gemini 330 series.",
+    "topic": "Sensor hardware",
+    "products": [
+      "orbbec-gemini-335lg"
+    ]
+  },
+  {
+    "id": "article-10",
+    "title": "Orbbec Gemini 336 and 336L: specifications and use cases",
+    "summary": "Compare two USB stereo cameras with IR-pass filtering, including their different baselines and RGB imaging.",
+    "topic": "Sensor hardware",
+    "products": [
+      "orbbec-gemini-336",
+      "orbbec-gemini-336l"
+    ]
+  },
+  {
+    "id": "article-11",
+    "title": "Orbbec Gemini 345Lg: features, specifications, and use cases",
+    "summary": "An outdoor stereo depth camera with a wide-angle RGB sensor, infrared stereo imaging, and a six-axis IMU.",
+    "topic": "Sensor hardware",
+    "products": [
+      "orbbec-gemini-345lg"
+    ]
+  },
+  {
+    "id": "article-12",
+    "title": "Orbbec Gemini 435Le: specifications and use cases",
+    "summary": "An Ethernet stereo camera for industrial vision, with depth, infrared, RGB, IMU, and confidence outputs.",
+    "topic": "Sensor hardware",
+    "products": [
+      "orbbec-gemini-435le"
+    ]
+  },
+  {
+    "id": "article-13",
+    "title": "Orbbec Gemini 305: features, specifications, and use cases",
+    "summary": "A compact stereo camera for wrist-mounted sensing, hand-eye coordination, and close-range capture.",
+    "topic": "Sensor hardware",
+    "products": [
+      "orbbec-gemini-305"
+    ]
+  },
+  {
+    "id": "article-14",
+    "title": "Orbbec Femto Mega: features, specifications, and use cases",
+    "summary": "Combines a 1 MP indirect time-of-flight sensor, 4K color, an IMU, and NVIDIA Jetson Nano processing.",
+    "topic": "Sensor hardware",
+    "products": [
+      "orbbec-femto-mega"
+    ]
+  },
+  {
+    "id": "article-15",
+    "title": "Orbbec Femto Bolt: features, specifications, and use cases",
+    "summary": "A USB RGB-D camera combining indirect time of flight, 4K color, and a six-axis IMU.",
+    "topic": "Sensor hardware",
+    "products": [
+      "orbbec-femto-bolt"
+    ]
+  },
+  {
+    "id": "article-16",
+    "title": "RoboSense Airy (96-channel): field of view, interfaces, and uses",
+    "summary": "A 3D LiDAR with hemispherical coverage for near-field robot perception.",
+    "topic": "Sensor hardware",
+    "products": [
+      "robosense-airy-96"
+    ]
+  },
+  {
+    "id": "article-17",
+    "title": "RoboSense E1R: solid-state digital LiDAR overview",
+    "summary": "An overview of its solid-state design, 120° × 90° field of view, and range, reflectivity, and timing data.",
+    "topic": "Sensor hardware",
+    "products": [
+      "robosense-e1r"
+    ]
+  },
+  {
+    "id": "article-18",
+    "title": "RoboSense Helios-16P: features, specifications, and use cases",
+    "summary": "A 16-channel spinning LiDAR with 360° horizontal scanning and Ethernet output.",
+    "topic": "Sensor hardware",
+    "products": [
+      "robosense-helios-16p"
+    ]
+  },
+  {
+    "id": "article-19",
+    "title": "RoboSense AC1 Active Camera: specifications and use cases",
+    "summary": "Combines solid-state LiDAR, RGB imaging, and an IMU in a single sensor.",
+    "topic": "Sensor hardware",
+    "products": [
+      "robosense-ac1"
+    ]
+  },
+  {
+    "id": "article-20",
+    "title": "RoboSense M1 Plus: 12 V and 24 V versions",
+    "summary": "A forward-facing MEMS LiDAR with two power configurations. The overview covers range, interfaces, and point-cloud output.",
+    "topic": "Sensor hardware",
+    "products": []
+  },
+  {
+    "id": "article-22",
+    "title": "RoboSense EM4: long-range digital automotive LiDAR",
+    "summary": "An introduction to the EM4 platform and its scan configurations for vehicle perception.",
+    "topic": "Sensor hardware",
+    "products": []
+  },
+  {
+    "id": "article-23",
+    "title": "RoboSense Fairy48: 48-channel digital LiDAR overview",
+    "summary": "A mid-range LiDAR that provides omnidirectional point-cloud data for robotics and mapping.",
+    "topic": "Sensor hardware",
+    "products": [
+      "robosense-fairy48"
+    ]
+  },
+  {
+    "id": "article-24",
+    "title": "RoboSense EMX: 192-channel digital automotive LiDAR",
+    "summary": "An overview of the forward-facing EMX and the specifications of its published standard configuration.",
+    "topic": "Sensor hardware",
+    "products": [
+      "robosense-emx"
+    ]
+  },
+  {
+    "id": "article-25",
+    "title": "RoboSense Airy Lite: 24-channel LiDAR overview",
+    "summary": "A compact 3D LiDAR with 360° horizontal coverage, Ethernet, and an integrated IMU.",
+    "topic": "Sensor hardware",
+    "products": [
+      "robosense-airy-lite"
+    ]
+  },
+  {
+    "id": "article-26",
+    "title": "NVIDIA Jetson product guide: from Orin Nano to Jetson Thor",
+    "summary": "An overview of Jetson embedded platforms for robotics, computer vision, and edge AI.",
+    "topic": "Fundamentals",
+    "products": []
+  },
+  {
+    "id": "article-27",
+    "title": "Install the Orbbec SDK on Windows",
+    "summary": "A first-time setup guide covering drivers, SDK choices, and the first sample application.",
+    "topic": "Fundamentals",
+    "products": []
+  },
+  {
+    "id": "article-28",
+    "title": "Use an Orbbec camera with ROS 2",
+    "summary": "For developers who already receive camera streams and want to bring RGB and depth data into ROS 2.",
+    "topic": "Fundamentals",
+    "products": []
+  },
+  {
+    "id": "article-29",
+    "title": "Get started with an Orbbec camera on Ubuntu",
+    "summary": "Set up RGB, depth, infrared, and IMU streams on Ubuntu.",
+    "topic": "Fundamentals",
+    "products": []
+  },
+  {
+    "id": "article-30",
+    "title": "Robot arm basics: degrees of freedom, payload, accuracy, and repeatability",
+    "summary": "Understand what these four terms mean in a robot arm datasheet.",
+    "topic": "Fundamentals",
+    "products": []
+  },
+  {
+    "id": "article-31",
+    "title": "How to read a depth camera datasheet",
+    "summary": "Understand resolution, frame rate, field of view, working distance, and USB bandwidth.",
+    "topic": "Fundamentals",
+    "products": []
+  },
+  {
+    "id": "team-wiki-1",
+    "title": "How do depth cameras, RGB cameras, and LiDAR differ?",
+    "summary": "Start with what each sensor measures: color pixels, a depth value per pixel, or a cloud of spatial samples. The choice depends on what the robot must observe.",
+    "topic": "Getting started",
+    "products": []
+  },
+  {
+    "id": "team-wiki-2",
+    "title": "What hardware do you need to build a robot?",
+    "summary": "Plan a first robot around power, a controller, sensors, motor drivers, and actuators. Choose the pieces for one task and verify each subsystem before combining them.",
+    "topic": "Getting started",
+    "products": []
+  },
+  {
+    "id": "team-wiki-3",
+    "title": "Getting started with 3D vision and AI for robotics",
+    "summary": "A learning path from a depth map to a first robot action.",
+    "topic": "Getting started",
+    "products": []
+  },
+  {
+    "id": "team-wiki-4",
+    "title": "Choose between Jetson, Raspberry Pi, x86, and RDK",
+    "summary": "Compare Jetson, Raspberry Pi, x86, and RDK by compute needs, sensor interfaces, power budget, and driver support before choosing a board.",
+    "topic": "Getting started",
+    "products": []
+  },
+  {
+    "id": "team-wiki-5",
+    "title": "ROS 1 or ROS 2: which should your robot use?",
+    "summary": "Choose a ROS version by checking your driver stack, target platform, and existing packages. ROS 2 uses DDS-based communication and has its own migration considerations.",
+    "topic": "Getting started",
+    "products": []
+  },
+  {
+    "id": "team-wiki-6",
+    "title": "Core hardware for robot development",
+    "summary": "Follow the signal and power paths from the battery and regulators to the computer, motor drivers, encoders, and moving parts.",
+    "topic": "Getting started",
+    "products": []
+  },
+  {
+    "id": "team-wiki-7",
+    "title": "Depth cameras, RGB cameras, and LiDAR compared",
+    "summary": "Compare the sensors for three tasks: recognizing an object, estimating its distance, and mapping free space. More than one sensor may be useful on the same robot.",
+    "topic": "Getting started",
+    "products": []
+  },
+  {
+    "id": "team-wiki-8",
+    "title": "A beginner's roadmap to robotics with 3D vision and AI",
+    "summary": "Set a first milestone: record RGB and depth, identify a target, estimate its 3D position, and run a simple action with checks at each stage.",
+    "topic": "Getting started",
+    "products": []
+  },
+  {
+    "id": "team-wiki-9",
+    "title": "First steps with an Orbbec camera",
+    "summary": "Unbox the camera, connect power and USB, and verify that the device is detected.",
+    "topic": "Fundamentals",
+    "products": []
+  },
+  {
+    "id": "team-wiki-10",
+    "title": "Choose an Orbbec depth camera for your project",
+    "summary": "Compare working distance, lighting, connectivity, and robot tasks.",
+    "topic": "Fundamentals",
+    "products": []
+  },
+  {
+    "id": "team-wiki-11",
+    "title": "Orbbec depth camera lineup",
+    "summary": "Compare the Gemini stereo and Femto time-of-flight families by interface, field of view, and working distance. Refer to the datasheet for individual models.",
+    "topic": "Fundamentals",
+    "products": []
+  },
+  {
+    "id": "team-wiki-12",
+    "title": "Depth camera technologies compared",
+    "summary": "A comparison of structured light, stereo vision, and time of flight.",
+    "topic": "Fundamentals",
+    "products": []
+  },
+  {
+    "id": "team-wiki-13",
+    "title": "Sensors in a robot perception system",
+    "summary": "The roles of cameras, LiDAR, IMUs, and force sensors.",
+    "topic": "Fundamentals",
+    "products": []
+  },
+  {
+    "id": "team-wiki-14",
+    "title": "Sensors and robot perception",
+    "summary": "See how cameras, LiDAR, and inertial sensors describe different parts of the same scene. Timing and coordinate frames matter when combining their readings.",
+    "topic": "Fundamentals",
+    "products": []
+  },
+  {
+    "id": "team-wiki-15",
+    "title": "Structured light, stereo vision, and indirect time of flight compared",
+    "summary": "Compare pattern projection, viewpoint disparity, and modulated light returns as ways to measure depth. Each makes different trade-offs in lighting and surface conditions.",
+    "topic": "Fundamentals",
+    "products": []
+  },
+  {
+    "id": "team-wiki-16",
+    "title": "Set up the Orbbec SDK on Windows and stream with Python",
+    "summary": "Verify the camera in Orbbec Viewer before starting a Python stream.",
+    "topic": "Fundamentals",
+    "products": []
+  },
+  {
+    "id": "team-wiki-17",
+    "title": "LiDAR principles, types, and selection for robots",
+    "summary": "Compare planar and 3D LiDAR and common scanning architectures. Select a device against the required coverage, range, installation, and software interface.",
+    "topic": "Fundamentals",
+    "products": []
+  },
+  {
+    "id": "team-wiki-18",
+    "title": "Basic LiDAR integration in ROS 2",
+    "summary": "Identify the vendor driver, verify a published scan or point cloud, check the sensor frame in TF, and use RViz to confirm the data is positioned correctly.",
+    "topic": "Fundamentals",
+    "products": []
+  },
+  {
+    "id": "team-wiki-19",
+    "title": "Robotics learning topics and reading order",
+    "summary": "Plan a reading path from hardware and perception to navigation, manipulation, simulation, and edge deployment. Use the topic labels to find the next prerequisite.",
+    "topic": "Fundamentals",
+    "products": []
+  },
+  {
+    "id": "team-wiki-20",
+    "title": "3D vision basics for robotics",
+    "summary": "RGB-D data, depth maps, and spatial perception.",
+    "topic": "3D vision and perception",
+    "products": []
+  },
+  {
+    "id": "team-wiki-21",
+    "title": "LiDAR, camera, and IMU sensor fusion",
+    "summary": "Time synchronization, extrinsic calibration, and extended Kalman filtering.",
+    "topic": "3D vision and perception",
+    "products": []
+  },
+  {
+    "id": "team-wiki-22",
+    "title": "Multi-object tracking and 6D pose estimation",
+    "summary": "Methods and tools including ByteTrack, ArUco, and AprilTag.",
+    "topic": "3D vision and perception",
+    "products": []
+  },
+  {
+    "id": "team-wiki-23",
+    "title": "YOLO object detection and 3D localization",
+    "summary": "Combine object detections with depth data to locate objects in 3D.",
+    "topic": "3D vision and perception",
+    "products": []
+  },
+  {
+    "id": "team-wiki-24",
+    "title": "Hand-eye calibration for robot arms",
+    "summary": "Eye-in-hand, eye-to-hand, and the AX = XB formulation.",
+    "topic": "3D vision and perception",
+    "products": []
+  },
+  {
+    "id": "team-wiki-25",
+    "title": "Camera calibration essentials",
+    "summary": "Intrinsics, extrinsics, lens distortion, and reprojection error.",
+    "topic": "3D vision and perception",
+    "products": []
+  },
+  {
+    "id": "team-wiki-26",
+    "title": "Point-cloud processing with Open3D and PCL",
+    "summary": "Voxel downsampling and plane segmentation.",
+    "topic": "3D vision and perception",
+    "products": []
+  },
+  {
+    "id": "team-wiki-27",
+    "title": "Depth image processing",
+    "summary": "Depth-map filtering, hole filling, and distance measurement.",
+    "topic": "3D vision and perception",
+    "products": []
+  },
+  {
+    "id": "team-wiki-28",
+    "title": "Visual and semantic navigation",
+    "summary": "Goal-directed navigation, semantic maps, and vision-language models.",
+    "topic": "Mobile robotics and navigation",
+    "products": []
+  },
+  {
+    "id": "team-wiki-29",
+    "title": "Global and local path planning",
+    "summary": "A*, Smac Planner, DWB, and MPPI.",
+    "topic": "Mobile robotics and navigation",
+    "products": []
+  },
+  {
+    "id": "team-wiki-30",
+    "title": "Autonomous navigation with Nav2",
+    "summary": "AMCL, costmaps, behavior trees, and autonomous navigation.",
+    "topic": "Mobile robotics and navigation",
+    "products": []
+  },
+  {
+    "id": "team-wiki-31",
+    "title": "SLAM for robots",
+    "summary": "Compare 2D LiDAR SLAM, visual SLAM, and 3D SLAM.",
+    "topic": "Mobile robotics and navigation",
+    "products": []
+  },
+  {
+    "id": "team-wiki-32",
+    "title": "ROS 2 tf2 and robot localization",
+    "summary": "Understand the map, odom, and base_link transform chain.",
+    "topic": "Mobile robotics and navigation",
+    "products": []
+  },
+  {
+    "id": "team-wiki-33",
+    "title": "Force and tactile control",
+    "summary": "Force sensors, impedance control, and admittance control.",
+    "topic": "Robot arms and manipulation",
+    "products": []
+  },
+  {
+    "id": "team-wiki-34",
+    "title": "Robot end effectors",
+    "summary": "Parallel grippers, vacuum grippers, and dexterous hands.",
+    "topic": "Robot arms and manipulation",
+    "products": []
+  },
+  {
+    "id": "team-wiki-35",
+    "title": "Vision-based robotic grasping",
+    "summary": "3D object localization, grasp poses, and pick-and-place.",
+    "topic": "Robot arms and manipulation",
+    "products": []
+  },
+  {
+    "id": "team-wiki-36",
+    "title": "Robot kinematics and MoveIt 2",
+    "summary": "Forward and inverse kinematics, collision checking, and motion planning.",
+    "topic": "Robot arms and manipulation",
+    "products": []
+  },
+  {
+    "id": "team-wiki-37",
+    "title": "Vision-language-action models for robots",
+    "summary": "Action chunking, robot policies, and SmolVLA.",
+    "topic": "AI and embodied intelligence",
+    "products": []
+  },
+  {
+    "id": "team-wiki-38",
+    "title": "Vision-language models for robotics",
+    "summary": "Scene understanding, visual grounding, and task planning.",
+    "topic": "AI and embodied intelligence",
+    "products": []
+  },
+  {
+    "id": "team-wiki-39",
+    "title": "Reinforcement learning for robotics",
+    "summary": "PPO, SAC, Isaac Lab, and sim-to-real transfer.",
+    "topic": "AI and embodied intelligence",
+    "products": []
+  },
+  {
+    "id": "team-wiki-40",
+    "title": "Imitation learning for robotics",
+    "summary": "Behavior cloning, ACT, and diffusion policies.",
+    "topic": "AI and embodied intelligence",
+    "products": []
+  },
+  {
+    "id": "team-wiki-41",
+    "title": "Hugging Face Hub and LeRobot",
+    "summary": "Datasets, policies, robot hardware, and models.",
+    "topic": "AI and embodied intelligence",
+    "products": []
+  },
+  {
+    "id": "team-wiki-42",
+    "title": "Data pipelines for robotics",
+    "summary": "rosbag2, MCAP, LeRobotDataset, and multimodal synchronization.",
+    "topic": "AI and embodied intelligence",
+    "products": []
+  },
+  {
+    "id": "team-wiki-43",
+    "title": "Deploy AI models on edge devices",
+    "summary": "ONNX, TensorRT, RKNN, FP16, and INT8 quantization.",
+    "topic": "AI and embodied intelligence",
+    "products": []
+  },
+  {
+    "id": "team-wiki-44",
+    "title": "Digital twins and sim-to-real transfer",
+    "summary": "Domain randomization, system identification, and deployment.",
+    "topic": "Simulation and developer tools",
+    "products": []
+  },
+  {
+    "id": "team-wiki-45",
+    "title": "NVIDIA Isaac Sim and Isaac Lab",
+    "summary": "Synthetic data, reinforcement learning, and the ROS 2 bridge.",
+    "topic": "Simulation and developer tools",
+    "products": []
+  },
+  {
+    "id": "team-wiki-46",
+    "title": "Robot simulation with Gazebo and ROS 2",
+    "summary": "URDF, SDF, sensor plugins, and ros_gz_bridge.",
+    "topic": "Simulation and developer tools",
+    "products": []
+  },
+  {
+    "id": "team-wiki-47",
+    "title": "Use an Orbbec camera on Linux",
+    "summary": "Configure the SDK and test camera streams.",
+    "topic": "Getting started",
+    "products": []
+  },
+  {
+    "id": "team-wiki-48",
+    "title": "Set up an Orbbec depth camera in ROS 2",
+    "summary": "Install the driver, inspect ROS topics, and verify output in RViz2.",
+    "topic": "Getting started",
+    "products": []
+  },
+  {
+    "id": "team-wiki-49",
+    "title": "Orbbec camera quickstart on Windows",
+    "summary": "Get started with the Orbbec SDK.",
+    "topic": "Getting started",
+    "products": []
+  },
+  {
+    "id": "team-wiki-50",
+    "title": "Use an Orbbec camera with pyorbbecsdk",
+    "summary": "Use the Orbbec Python wrapper to discover a compatible camera, choose a stream profile, and check a captured frame before adding application code.",
+    "topic": "Getting started",
+    "products": []
+  },
+  {
+    "id": "team-wiki-51",
+    "title": "Use an Orbbec depth camera with OpenCV",
+    "summary": "Use the camera SDK for capture and convert its frames for OpenCV. Check color order, dimensions, and depth units before applying image-processing operations.",
+    "topic": "Getting started",
+    "products": []
+  },
+  {
+    "id": "team-wiki-52",
+    "title": "Livox Viewer 2 quickstart for the MID-360",
+    "summary": "Connect the sensor, configure its IP address, and display the first point cloud.",
+    "topic": "Getting started",
+    "products": []
+  },
+  {
+    "id": "team-wiki-53",
+    "title": "Livox SDK2 C++ quickstart for the MID-360",
+    "summary": "Build and run the MID-360 point-cloud receiver example.",
+    "topic": "Getting started",
+    "products": []
+  },
+  {
+    "id": "team-wiki-54",
+    "title": "Livox ROS Driver 2 quickstart for the MID-360",
+    "summary": "Display MID-360 point clouds in ROS 2 and RViz.",
+    "topic": "Getting started",
+    "products": []
+  },
+  {
+    "id": "team-wiki-55",
+    "title": "LiDAR types: 2D, 3D, mechanical, MEMS, and solid-state",
+    "summary": "How common LiDAR designs are classified.",
+    "topic": "LiDAR",
+    "products": []
+  },
+  {
+    "id": "team-wiki-56",
+    "title": "Connect RoboSense rslidar_sdk to ROS 2",
+    "summary": "Configure the network and display the point cloud in RViz.",
+    "topic": "Getting started",
+    "products": []
+  },
+  {
+    "id": "team-wiki-57",
+    "title": "RoboSense rs_driver C++ quickstart",
+    "summary": "Receive a live LiDAR point cloud without ROS.",
+    "topic": "Getting started",
+    "products": []
+  }
+]

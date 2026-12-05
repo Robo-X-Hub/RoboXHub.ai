@@ -16,13 +16,11 @@ translationSourceSha256: 4be53236525a33dd05fa5c32f294af40934cc05619681e61f418ca0
 
 # Orbbec Gemini 305g: GMSL2 Close-Range Wrist RGB-D and Dual Color
 
-> Machine translation · [Chinese original](../../../wiki/orbbec-gemini-305g/index.md)
-
-![Gemini 305g Camera Appearance](../../../wiki/orbbec-gemini-305g/assets/01-gemini-305g-product.png)
+![Gemini 305g Camera Appearance](./assets/01-gemini-305g-product.png)
 
 *Figure 1: Gemini 305g Source:*[*Orbbec Gemini 305g Product Data Manual*](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Orbbec_Gemini%20305g%20Datasheet%20V1.1.pdf)
 
-> Model code:`G40351-291`； Interface version: GMSL2 / FAKRA, with the exception of USB Type-C for assessment configuration;  VID / PID：`0x2BC5 / 0x0842`
+> Model code:`G40351-291`;  Interface version: GMSL2 / FAKRA, with the exception of USB Type-C for assessment configuration;  VID / PID: `0x2BC5 / 0x0842`
 >
 >
 
@@ -40,7 +38,7 @@ Gemini 305g brings close-range RGB-D and dual-color capture to a GMSL2/FAKRA con
 
 Compared with the USB Gemini 305, the main selection differences are the interface, host drivers, protection rating, and end-effector payload. The camera is 40 mm thick and weighs about 116 g. Check the mounting bracket, cable routing, and cable bend radius before deployment.
 
-![Gemini 305g official product chart](../../../wiki/orbbec-gemini-305g/assets/02-gemini-305g-official-product.png)
+![Gemini 305g official product chart](./assets/02-gemini-305g-official-product.png)
 
 *Figure 2: Gemini 305g Official chart, source:*[*Orbbec Product Page*](https://store.orbbec.com/products/gemini-305g)
 
@@ -56,7 +54,7 @@ Gemini 305g**Passive RGB binary**: Left and right colour cameras observe the sam
 
 The official product data manual lists the dual RGB, ISP, MX6800 and USB links that exist inside the camera, but does not include IMU, laser dispersion or LRM single-point ranging modules in the hardware chart of the Gemini 305 camera, so that when moving the state of movement is required, it needs to be combined with a robotic joint or external inertial sensor.
 
-![Gemini 305g Double RGB, ISP, MX6800 and USB data path](../../../wiki/orbbec-gemini-305g/assets/03-gemini-305g-data-path.png)
+![Gemini 305g Double RGB, ISP, MX6800 and USB data path](./assets/03-gemini-305g-data-path.png)
 
 *Figure 3: Gemini 305g camera double RGB, ISP, MX6800 and USB data path, source:*[*Official Gemini 305g Product Data Manual*](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Orbbec_Gemini%20305g%20Datasheet%20V1.1.pdf)
 
@@ -83,7 +81,7 @@ Gemini 305g product page of the Orbbec official network labels Optical Transmiss
 
 
 
-18 mm The baseline is suitable for a compact proximity structure. Named Depth field of view With H 88 ° × V 65 ° ±3 °（ 1280 × 800 、 20 cm Full Colour field of view With H 94 ° × V 68 ° ±3 °。 These field of view have clear distance and mode conditions, and the target close to the lens is also required to check the effective depth of the left and right field of view overlaps, occlusion and edges.
+18 mm The baseline is suitable for a compact proximity structure. Named Depth field of view With H 88 ° × V 65 ° ±3 °（ 1280 × 800 ,  20 cm Full Colour field of view With H 94 ° × V 68 ° ±3 °. These field of view have clear distance and mode conditions, and the target close to the lens is also required to check the effective depth of the left and right field of view overlaps, occlusion and edges.
 
 
 
@@ -101,25 +99,25 @@ Gemini 305g also supports **Depth \+ Color** and **Dual Color** Two modes of out
 
 However, it should be noted that the colour transmission format and available frame rate of Gemini 305g varies with the interface, as shown by Figure 4~Figure 8, **GMSL links transfer colour data in YuYV format**, other image formats required for application can be obtained by SDK conversion;**USB link for left colour MJPEG output**, 60 fps capabilities under high resolution need to be identified in conjunction with specific corridor and format conditions.
 
-Here. **Dual Color Mode**For example, when the right colour stream is used **1280 × 800 or 1280 × 720** The maximum USB frame rate listed in the manual for resolution is **30 fps**, GMSL matching configuration is most supported **60 fps**。 Therefore, dual color capture should be configured separately to check the resolution, format and combination of frame rate supported by the left and right channels under the selected interface.
+Here. **Dual Color Mode**For example, when the right colour stream is used **1280 × 800 or 1280 × 720** The maximum USB frame rate listed in the manual for resolution is **30 fps**, GMSL matching configuration is most supported **60 fps**. Therefore, dual color capture should be configured separately to check the resolution, format and combination of frame rate supported by the left and right channels under the selected interface.
 
-![USB interface Depth + Color mode data stream with frame rate](../../../wiki/orbbec-gemini-305g/assets/04-usb-depth-color-stream-modes.png)
+![USB interface Depth + Color mode data stream with frame rate](./assets/04-usb-depth-color-stream-modes.png)
 
 *Figure 4: Gemini 305g camera USB 3.0 interface with data flow resolution in the Depth + Color mode and table frame rate, source:*[*Official Gemini 305g Product Data Manual*](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Orbbec_Gemini%20305g%20Datasheet%20V1.1.pdf)
 
-![GMSL interface Decth + Color mode data stream with frame rate](../../../wiki/orbbec-gemini-305g/assets/05-gmsl-depth-color-stream-modes.png)
+![GMSL interface Decth + Color mode data stream with frame rate](./assets/05-gmsl-depth-color-stream-modes.png)
 
 *Figure 5: Gemini 305g camera gMSL interface at data flow resolution in the Depth + Color mode and frame rate table, source:*[*Official Gemini 305g Product Data Manual*](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Orbbec_Gemini%20305g%20Datasheet%20V1.1.pdf)
 
-![GMSL interface Depth + Color mode data flow and frame rate continuation](../../../wiki/orbbec-gemini-305g/assets/06-gmsl-depth-color-stream-modes-continued.png)
+![GMSL interface Depth + Color mode data flow and frame rate continuation](./assets/06-gmsl-depth-color-stream-modes-continued.png)
 
 *Figure 6: Gemini 305g camera gMSL interface at data flow resolution and frame rate table (continued), source:*[*Official Gemini 305g Product Data Manual*](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Orbbec_Gemini%20305g%20Datasheet%20V1.1.pdf)
 
-![USB interface Dual Color mode data stream with frame rate](../../../wiki/orbbec-gemini-305g/assets/07-usb-dual-color-stream-modes.png)
+![USB interface Dual Color mode data stream with frame rate](./assets/07-usb-dual-color-stream-modes.png)
 
 *Figure 7: Gemini 305g camera USB 3.0 interface with data flow resolution in the Dual Color mode and table frame rate, source:*[*Official Gemini 305g Product Data Manual*](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Orbbec_Gemini%20305g%20Datasheet%20V1.1.pdf)
 
-![GMSL interface Dual Color mode data flow with frame rate](../../../wiki/orbbec-gemini-305g/assets/08-gmsl-dual-color-stream-modes.png)
+![GMSL interface Dual Color mode data flow with frame rate](./assets/08-gmsl-dual-color-stream-modes.png)
 
 *Figure 8: Gemini 305g camera gMSL interface in the Dual Color mode data flow resolution and frame rate table, source:*[*Official Gemini 305g Product Data Manual*](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Orbbec_Gemini%20305g%20Datasheet%20V1.1.pdf)
 
@@ -131,11 +129,11 @@ Here. **Dual Color Mode**For example, when the right colour stream is used **128
 
 As indicated in Figure 9 and Figure 10, the official product data manual states that Gemini 305 camera software D2C accepts a wider depth input; And the hardware D2C accepts 848 × 530 / 848 × 480 / 640 × 480 depth, which is then mapped to the target colour size. For example, Decth 848 × 530 → Color 1280 × 800 is listed in the table where the original 1280 × 800 Decth can first be verified with software.
 
-![Software D2C Data Stream Resolution](../../../wiki/orbbec-gemini-305g/assets/09-software-d2c-stream-resolutions.png)
+![Software D2C Data Stream Resolution](./assets/09-software-d2c-stream-resolutions.png)
 
 *Figure 9: Gemini 305g Software listed in the product data manual of the camera D2C Data flow resolution, source:*[*Official Gemini 305g Product Data Manual*](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Orbbec_Gemini%20305g%20Datasheet%20V1.1.pdf)
 
-![Hardware D2C Data flow resolution](../../../wiki/orbbec-gemini-305g/assets/10-hardware-d2c-stream-resolutions.png)
+![Hardware D2C Data flow resolution](./assets/10-hardware-d2c-stream-resolutions.png)
 
 *Figure 10: Gemini 305g Hardware listed in the product data manual for the camera D2C data flow resolution, source:*[*Official Gemini 305g Product Data Manual*](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Orbbec_Gemini%20305g%20Datasheet%20V1.1.pdf)
 
@@ -151,27 +149,27 @@ For the intended hardware drop sampling, the output resolution can be reduced at
 
 Gemini 305 camera support software trigger, hardware sync and multiples capture, as indicated in Figure 11~Figure 14, formal GMSL deployments should be combined with a synchronized signal map, driver and device tree; Type-C sync I/O is confirmed by the assessment link SBU pin settings. It should also be noted that the logical signal used for synchronization is a different route from the USB 5 V power, which should be carefully connected to the direction of the needle's foot and the wire beam.
 
-![USB Type-C interface pin distribution](../../../wiki/orbbec-gemini-305g/assets/11-usb-type-c-pin-layout.png)
+![USB Type-C interface pin distribution](./assets/11-usb-type-c-pin-layout.png)
 
 *Figure 11: Gemini 305g Camera Type-C interface pin distributed by:*[*Official Gemini 305g Product Data Manual*](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Orbbec_Gemini%20305g%20Datasheet%20V1.1.pdf)
 
-![USB Type-C interface pin functional definition](../../../wiki/orbbec-gemini-305g/assets/12-usb-type-c-pin-functions.png)
+![USB Type-C interface pin functional definition](./assets/12-usb-type-c-pin-functions.png)
 
 *Figure 12: Gemini 305g Camera Type-C interface pin functional definition*[*Official Gemini 305g Product Data Manual*](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Orbbec_Gemini%20305g%20Datasheet%20V1.1.pdf)
 
-![GMSL interface pin functional definition](../../../wiki/orbbec-gemini-305g/assets/13-gmsl-pin-functions.png)
+![GMSL interface pin functional definition](./assets/13-gmsl-pin-functions.png)
 
 *Figure 13: Gemini 305g camera gMSL interface pin functional definition source:*[*Official Gemini 305g Product Data Manual*](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Orbbec_Gemini%20305g%20Datasheet%20V1.1.pdf)
 
-![GMSL interface pin function definition continuation](../../../wiki/orbbec-gemini-305g/assets/14-gmsl-pin-functions-continued.png)
+![GMSL interface pin function definition continuation](./assets/14-gmsl-pin-functions-continued.png)
 
-*Figure 14 ：Gemini 305g GMSL interface for cameras pin Functional definition (continued) Source:*[*Official Gemini 305g Product Data Manual*](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Orbbec_Gemini%20305g%20Datasheet%20V1.1.pdf)
+*Figure 14 : Gemini 305g GMSL interface for cameras pin Functional definition (continued) Source:*[*Official Gemini 305g Product Data Manual*](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Orbbec_Gemini%20305g%20Datasheet%20V1.1.pdf)
 
 For the definition of depth and colour coordinates in the left RGB light heart, as shown in Figure 15, it should be the axis X to the right, Y to the lower, Z to the right; There is also a need for a change between the mechanical installation reference and the optical source. hand-eye calibration Pass the camera coordinates to the end/base coordinates and time synchronisation cannot replace this step.
 
-![Geometric map of the camera coordinates](../../../wiki/orbbec-gemini-305g/assets/15-camera-coordinate-calibration.png)
+![Geometric map of the camera coordinates](./assets/15-camera-coordinate-calibration.png)
 
-*Figure 15 ：Gemini 305g Geometric map of the camera coordinates*[*Official Gemini 305g Product Data Manual*](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Orbbec_Gemini%20305g%20Datasheet%20V1.1.pdf)
+*Figure 15 : Gemini 305g Geometric map of the camera coordinates*[*Official Gemini 305g Product Data Manual*](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Orbbec_Gemini%20305g%20Datasheet%20V1.1.pdf)
 
 
 
@@ -182,20 +180,20 @@ For the definition of depth and colour coordinates in the left RGB light heart, 
 |Depth Technology / Baseline|Passive RGB binary / 18 mm|Dependence on texture, lighting and matching quality|
 |Desirable terms of reference|7–50 cm|Priority for agency and work distance planning|
 |Publication of terms of reference|4–100 cm\+|The manual form is 4–100 cm; cm+; Recent End Mode Condition|
-|Decth Representative Configuration|1280 × 800 @ 30 fps；848 × 480 @ 60 fps|Other models are shown in the detailed table and not all ceilings can be taken at the same time|
-|Depth FOV|88° × 65°，±3° @ 20 cm|1280 × 800|
+|Decth Representative Configuration|1280 × 800 @ 30 fps; 848 × 480 @ 60 fps|Other models are shown in the detailed table and not all ceilings can be taken at the same time|
+|Depth FOV|88° × 65°, ±3° @ 20 cm|1280 × 800|
 |RGB|global shutter; Maximum 1280 × 800 @ 60 fps|Check interfaces, left and right channels, and format, respectively|
-|RGB FOV|94° × 68°，±3°|16: 10, full colour field of view|
+|RGB FOV|94° × 68°, ±3°|16: 10, full colour field of view|
 |Depth Accuracy|≤±1\.8%|1280 × 800, 50 cm, centre 90 %x 90 % ROI|
 |Spatial Precision|≤1%|Idem, space RMS noise|
 |Temporal Precision|≤0\.5%|Idem, interspecies depth fluctuations.|
 |Fill Rate|≥99\.5%|Textile/Performance plane for reflectivity \>80%, specify ROI|
 |Dimension W x H x D|42 × 42 × 40 mm|Plug-in and curve-line space other than|
 |Weight|116 g (official network ±10 g)|End load needs to be added to the frame and beam|
-|Power|GMSL 12 V ≥500 mA； Assessment USB 5 V ≥700 mA|deserializer board Separated from host power|
+|Power|GMSL 12 V ≥500 mA;  Assessment USB 5 V ≥700 mA|deserializer board Separated from host power|
 |Work|GMSL average ≤2.6 W, peak ≤3.2 W; USB Average ≤2.1 W, Peak ≤2.8 W|Typical GMSL 2.11 W, perigee high load reference 2.47 W|
 |Protection|IP65|Accompanying GMSL interface correctly connected, secured, USB panel complete|
-|Temperature of the environment|\-10–45 ℃ @ 128；\-10–40 ℃ @ 256|Number refers to disparity search length configuration, units px|
+|Temperature of the environment|\-10–45 ℃ @ 128; \-10–40 ℃ @ 256|Number refers to disparity search length configuration, units px|
 |Installation hole|Bottom 1 x UNC, 4 x M3|Insert Depth and Twirl by Type CAD Confirm|
 
 (a) Spatial precision and distance accuracy are measured separately; 90 % x 90 % ROI is the area of the image 81 %. The description of the service network for the "highest temperature 60 °C" class shall distinguish between the back temperature of housing and the temperature of the environment and shall not operate at 60 °C environment.
@@ -222,9 +220,9 @@ For the definition of depth and colour coordinates in the left RGB light heart, 
 
 |Mode|Recommended validation starting point|Focus on improving performance|
 |---|---|---|
-|General Decth + Color|Default；1280 × 800 @ 30 fps|Light, right and left exposure, target texture, parallel hair.|
+|General Decth + Color|Default; 1280 × 800 @ 30 fps|Light, right and left exposure, target texture, parallel hair.|
 |60 fps Depth|848 × 530 or 848 × 480|firmware / SDK matching support with a different ratio of vertical field of view|
-|Close Range Default|848 × 530、256 px； First 30 fps|Clear proximity condition, temperature ceiling reduced to 40 °C|
+|Close Range Default|848 × 530, 256 px;  First 30 fps|Clear proximity condition, temperature ceiling reduced to 40 °C|
 |Dual Color|Left and right colours first. 30 fps|Interface, left and right channel format, white balance and time sync|
 |Hardware downsampling|Decrease pixels from certified raw stream to class|Saves the downsampling factor and the corresponding match after marking intrinsic parameters|
 
@@ -236,7 +234,7 @@ Decth + Color in the above table is a combination of outputs, Close Range Defaul
 
 
 
-Gemini 305g for official deployment **GMSL2 Link**, the typical connection path is:**Camera Queue FAKRA Co-axis → Trigger / Camera Board → MIPI CSI-2 → Supported Host**。 The selection and configuration should check the compatibility of the host, deserializer board, platform drive, serial/string configuration and device tree to ensure that hardware connections match the software. The USB Type-C interface is used primarily for initial assessment and configuration, and formal integration should be based on the validation results of the GMSL link.
+Gemini 305g for official deployment **GMSL2 Link**, the typical connection path is:**Camera Queue FAKRA Co-axis → Trigger / Camera Board → MIPI CSI-2 → Supported Host**. The selection and configuration should check the compatibility of the host, deserializer board, platform drive, serial/string configuration and device tree to ensure that hardware connections match the software. The USB Type-C interface is used primarily for initial assessment and configuration, and formal integration should be based on the validation results of the GMSL link.
 
 
 
@@ -262,7 +260,7 @@ Where multi-camera synchronization is involved, a distinction shall be made betw
 
 GMSL lines and lock-in links to the wrist system, which allows for continuous movement, close range RGB-D to observe the link between the device and the clamp. The dynamic life of the cable itself, the convection radius and the stability of the camera connection still need to be verified by the whole manoeuvre.
 
-![Dynamic wrist visual and continuous capture cases](../../../wiki/orbbec-gemini-305g/assets/16-wrist-vision-grasping.png)
+![Dynamic wrist visual and continuous capture cases](./assets/16-wrist-vision-grasping.png)
 
 
 
@@ -272,7 +270,7 @@ GMSL lines and lock-in links to the wrist system, which allows for continuous mo
 
 Close-range colour and depth can provide local observations for hand-to-hand operations, and dual color can also serve multi-perspective perceptions. The use of tools and smart operations is the direction of the system, requiring the continuation of the joint status, the chain of coordinates, the action strategy and feedback control; Camera provides visual input.
 
-![A case of human robotic hand-eye synergy.](../../../wiki/orbbec-gemini-305g/assets/17-humanoid-hand-eye-coordination.png)
+![A case of human robotic hand-eye synergy.](./assets/17-humanoid-hand-eye-coordination.png)
 
 
 
@@ -282,7 +280,7 @@ Close-range colour and depth can provide local observations for hand-to-hand ope
 
 Depth + Color and Dual Color can support RGB-D samples and left and right colour samples capture, respectively. capture The project should record patterns, exposure strategies, left-and-right colour consistency, time stamp, intrinsic parameters and robotic state, avoiding using data from different modes as a direct combination of the same sync.
 
-![dual color and close three-dimensional data capture case](../../../wiki/orbbec-gemini-305g/assets/18-dual-color-3d-data-collection.png)
+![dual color and close three-dimensional data capture case](./assets/18-dual-color-3d-data-collection.png)
 
 
 
@@ -294,11 +292,11 @@ Depth + Color and Dual Color can support RGB-D samples and left and right colour
 |---|---|---|
 |Sensory Foundation|18 mm RGB Double-eye, MX6800, global shutter|Same close RGB binary platform|
 |Ideal / Publication of terms of reference|7–50 cm / 4–100 cm\+|7–50 cm / 4–100 cm\+|
-|Main connection|USB 3.0 Type-C, compatible USB 2.0|GMSL2 / FAKRA； Type-C for initial assessment and configuration|
+|Main connection|USB 3.0 Type-C, compatible USB 2.0|GMSL2 / FAKRA;  Type-C for initial assessment and configuration|
 |Dimension W x H x D|42 × 42 × 23 mm|42 × 42 × 40 mm|
 |Network weight|68 g ±10 g|116 g ±10 g|
 |Protection|IP54, match cable plugged in.|IP65, with GMSL interfaces connected and secured|
-|Electricity|USB 5 V ≥700 mA|GMSL 12 V ≥500 mA； Assessment USB 5 V ≥700 mA|
+|Electricity|USB 5 V ≥700 mA|GMSL 12 V ≥500 mA;  Assessment USB 5 V ≥700 mA|
 |Work|Maximum average manual ≤2.0 W|GMSL average ≤2.6 W, peak ≤3.2 W; USB Average ≤2.1 W, Peak ≤2.8 W|
 |Installation hole|UNC + 2 x M3 at the bottom; Back 2 x M3|Bottom UNC + 4 x M3|
 |Host deployment|SDK v2 with USB host|SDK v2+ Corresponding GMSL Trigger, Platform Drive and device tree|
@@ -330,7 +328,7 @@ The current driver matrix is listed in Gemini 305g for the AGX Orin, Orin NX and
 
 
 
-Current SDK Matrix recommends two paragraphs for use firmware **1\.1\.20**； Full New Functional Reference Compass **SDK 2\.10\.6**。 305 Minimum firmware is 1.0.30, 305g is 1.0.70. The minimum identifiable version should be understood separately from the available version of all new functions.
+Current SDK Matrix recommends two paragraphs for use firmware **1\.1\.20**;  Full New Functional Reference Compass **SDK 2\.10\.6**. 305 Minimum firmware is 1.0.30, 305g is 1.0.70. The minimum identifiable version should be understood separately from the available version of all new functions.
 
 
 
@@ -342,7 +340,7 @@ Current SDK Matrix recommends two paragraphs for use firmware **1\.1\.20**； Fu
 |start streaming Configure disparity ranges, offset and AE ROI|2\.9\.3|Corresponding firmware; The old combination operates on a realistic configured timing|
 |Ghost image filtering|2\.10\.6|Depth noise filter for weak texture and repeat texture, to assess effective point loss|
 
-1.1.20 Also improve dual color consistency, white balance, trigger and switch flow stability; Synchronization mode needs to be configured before start streaming, which is no longer supported after start streaming. Projects should record and lock in proven firmware, SDK, preset and exposure strategies. More detailed information is available[firmware Release and companion version](https://doc.orbbec.com/documentation/Datasheet/Firmware%20Release%20of%20Gemini%20305)and[Official change records](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini%20305%20Series%20Firmware_changelog.pdf)。
+1.1.20 Also improve dual color consistency, white balance, trigger and switch flow stability; Synchronization mode needs to be configured before start streaming, which is no longer supported after start streaming. Projects should record and lock in proven firmware, SDK, preset and exposure strategies. More detailed information is available[firmware Release and companion version](https://doc.orbbec.com/documentation/Datasheet/Firmware%20Release%20of%20Gemini%20305)and[Official change records](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini%20305%20Series%20Firmware_changelog.pdf).
 
 
 
@@ -354,7 +352,7 @@ Current SDK Matrix recommends two paragraphs for use firmware **1\.1\.20**； Fu
 
 
 
-Software installation and general interface operation references[Official Viewer curriculum](https://orbbec.github.io/OrbbecSDK_v2/docs/tutorial/orbbecviewer.html)and[GMSL platform driver tutorial](https://github.com/orbbec/MIPI_Camera_Platform_Driver/blob/main/doc/Orbbec_G300_Series_GMSL_Camera_Driver_Quick_Start_Guide.md)； The following conditions for this model's first round of inspections and parameters are retained.
+Software installation and general interface operation references[Official Viewer curriculum](https://orbbec.github.io/OrbbecSDK_v2/docs/tutorial/orbbecviewer.html)and[GMSL platform driver tutorial](https://github.com/orbbec/MIPI_Camera_Platform_Driver/blob/main/doc/Orbbec_G300_Series_GMSL_Camera_Driver_Quick_Start_Guide.md);  The following conditions for this model's first round of inspections and parameters are retained.
 
 
 
@@ -460,8 +458,8 @@ global shutter Improve line-by-line malformations, the dynamic effects of which 
 |---|---|
 |Products and Specifications|[Gemini 305g](https://www.orbbec.com/gemini-305g/)|
 |This model manual|[Official V1.1](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Orbbec_Gemini%20305g%20Datasheet%20V1.1.pdf)|
-|SDK / Viewer|[SDK v2](https://github.com/orbbec/OrbbecSDK_v2)；[Viewer Academy](https://orbbec.github.io/OrbbecSDK_v2/docs/tutorial/orbbecviewer.html)|
-|firmware and functional version|[Press Page](https://doc.orbbec.com/documentation/Datasheet/Firmware%20Release%20of%20Gemini%20305)；[Change of record](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini%20305%20Series%20Firmware_changelog.pdf)|
+|SDK / Viewer|[SDK v2](https://github.com/orbbec/OrbbecSDK_v2); [Viewer Academy](https://orbbec.github.io/OrbbecSDK_v2/docs/tutorial/orbbecviewer.html)|
+|firmware and functional version|[Press Page](https://doc.orbbec.com/documentation/Datasheet/Firmware%20Release%20of%20Gemini%20305); [Change of record](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini%20305%20Series%20Firmware_changelog.pdf)|
 |CAD|[305g CAD entrance](https://doc.orbbec.com/documentation/Gemini%20305%20Documentation/)|
-|GMSL Platform|[Host Compatibility Table](https://doc.orbbec.com/documentation/GMSL%20Camera%20Platform%20Compatibility%20%26%20Multi-Camera%20Sync/Orbbec%20GMSL%20Cameras%20Supported%20Hosts%20and%20System%20Requirements)；[Driver Warehouse](https://github.com/orbbec/MIPI_Camera_Platform_Driver)|
+|GMSL Platform|[Host Compatibility Table](https://doc.orbbec.com/documentation/GMSL%20Camera%20Platform%20Compatibility%20%26%20Multi-Camera%20Sync/Orbbec%20GMSL%20Cameras%20Supported%20Hosts%20and%20System%20Requirements); [Driver Warehouse](https://github.com/orbbec/MIPI_Camera_Platform_Driver)|
 |Related Independent Wiki|Gemini 305 (to be imported); Gemini 435 Le (to be imported)|

@@ -1,0 +1,58 @@
+---
+title: Downsample an XYZ Point Cloud with a Voxel Grid
+description: Use Python and a downloadable XYZ point cloud to replace points in each occupied voxel with a single centroid.
+pageType: doc-wide
+sidebar: false
+outline: false
+---
+
+import { ProjectRequirements } from '@site/components/ProjectRequirements.jsx';
+
+<p><a href="https://forum.roboxhub.ai/">Browse Community Projects</a></p>
+
+# Downsample an XYZ Point Cloud with a Voxel Grid
+
+<ProjectRequirements slug="voxel-cloud" />
+
+A dense point cloud can contain many nearby samples. Replace the points in each occupied cube with their centroid, then inspect the smaller cloud before using it in later processing.
+
+## Get the input
+
+Download <a href="/downloads/voxel-cloud/voxel_cloud.py" download>voxel_cloud.py</a> and <a href="/downloads/voxel-cloud/points_m.csv" download>points_m.csv</a> into an empty directory.
+
+The RoboXHub fixture is a synthetic 16 × 12 Cartesian grid with 20 mm spacing in X and Y. The western half has Z = 1.11 m and the eastern half has Z = 1.17 m. It crosses zero in X and Y to exercise voxel indexing for negative coordinates. The CSV header is `x_m,y_m,z_m`. All dimensions are in metres.
+
+## Run it
+
+Use Python 3 with its standard library. The script bins each coordinate with the floor of coordinate divided by voxel size. It averages each occupied cube and writes its centroid.
+
+```sh
+python voxel_cloud.py points_m.csv --voxel-m 0.08 --out-dir out
+```
+
+Use `python3` if that is the Python command on your system. The output directory contains `downsampled.ply` (ASCII XYZ vertices), `report.json`, and `voxel-cloud.svg`.
+
+## Compare the result
+
+| Check | Expected and observed |
+| --- | --- |
+| Input points | 192 |
+| Voxel edge length | 0.08 m |
+| Occupied voxels and PLY vertices | 16 |
+| Reduction in point count | 91.7% |
+
+These results were reproduced from an empty directory with CPython 3.12.16 on Windows 11 using the two files above. Both panels below use the same top-down scale. Z remains in the PLY output.
+
+<a href="/downloads/voxel-cloud/downsampled.ply" download>Download the measured downsampled.ply</a>
+
+![The top-down input view contains 192 blue grid points. On the same axes, the output view contains 16 green centroids.](/images/projects/voxel-cloud/voxel-cloud.svg)
+
+## Adapt it to a capture
+
+The CSV holds XYZ only. The script does not read a live sensor stream, timed LiDAR packets, or native point-cloud files. The centroid can move away from an original surface, and coarse voxels can erase small features. The plot is intended for small teaching fixtures.
+
+The [RoboSense Airy 96-channel product page](/products/robosense-airy-96.html), [RoboSense driver quickstart](https://github.com/RoboSense-LiDAR/rs_driver#17-quick-start), and <a href="/wiki/index.html#article-16">RoboXHub Airy Wiki card</a> provide hardware context. Start with data already exported in a known coordinate frame and converted to XYZ metres. This exercise uses synthetic data and was run without LiDAR or a driver.
+
+<a href="/downloads/offline-robotics-license.txt" download>0BSD license</a> for the original script, synthetic input, and result illustration.
+
+<p><a href="https://forum.roboxhub.ai/">Browse Community Projects</a></p>

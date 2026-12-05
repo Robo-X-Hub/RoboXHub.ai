@@ -1,0 +1,68 @@
+.rp-doc .rx-depth-mask-open,
+.rp-doc .rx-depth-mask-dialog form button {
+  min-height: 2.75rem;
+  padding: .45rem .8rem;
+  border: 1px solid currentColor;
+  border-radius: .4rem;
+  font: inherit;
+  font-weight: 650;
+  color: inherit;
+  cursor: pointer;
+}
+
+.rp-doc .rx-depth-mask-open:hover { text-decoration: underline; }
+.rp-doc .rx-depth-mask-open { background: transparent; }
+.rp-doc .rx-home-hero .rx-depth-mask-open {
+  border-color: var(--rx-hero-muted);
+  background: var(--rx-ink);
+  color: #fff;
+}
+.rp-doc .rx-depth-mask-open:focus-visible,
+.rp-doc .rx-depth-mask-dialog :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+.rp-doc .rx-depth-mask-dialog {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: min(58rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: .8rem;
+  overflow: auto;
+  border: 1px solid #74899d;
+  border-radius: .75rem;
+  background: #101b27;
+  color: #f4f9ff;
+}
+
+.rx-depth-mask-dialog::backdrop { background: #101b27df; }
+.rx-depth-mask-dialog header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .7rem;
+}
+
+.rp-doc .rx-depth-mask-dialog h2 { margin: 0; padding: 0; border: 0; color: inherit; font-size: 1rem; }
+.rp-doc .rx-depth-mask-dialog h2::before { display: none; }
+.rp-doc .rx-depth-mask-dialog form button { background: #233a51; }
+.rp-doc .rx-depth-mask-dialog form button:hover { background: #325371; }
+.rp-doc .rx-depth-mask-dialog a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--rx-hero-accent); text-decoration: underline; }
+.rx-depth-mask-dialog video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 9rem);
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: .45rem;
+  background: #101b27;
+}
+
+.rx-depth-mask-dialog video::cue {
+  color: #fff;
+  background-color: #101b27;
+  font-size: clamp(.85rem, 2.3vw, 1.15rem);
+}

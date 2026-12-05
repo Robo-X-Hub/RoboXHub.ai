@@ -1,47 +1,54 @@
-import { fileURLToPath } from 'node:url';
 import { defineConfig } from '@rspress/core';
+import { fileURLToPath } from 'node:url';
+import { loadCatalog, loadWikiArticles } from './src/public-content.js';
 import { wikiSubmissionChecks } from './src/wiki-submission-checks.ts';
+import { depthMaskPlayerScript } from './lib/depth-mask-player.js';
 
-const contentRoot = fileURLToPath(new URL('../../content/', import.meta.url));
+const app = fileURLToPath(new URL('./', import.meta.url));
+const root = fileURLToPath(new URL('../../content/en/', import.meta.url));
+const catalog = loadCatalog();
+const wiki = loadWikiArticles();
+const filteredSearchScript = '<script id="roboxhub-filtered-search">if (/[?&](q|brand|product|topic)=/.test(location.search)) document.documentElement.setAttribute("data-rx-filtered-search", "");</script>';
 
 export default defineConfig({
-  root: contentRoot,
-  plugins: [wikiSubmissionChecks(contentRoot)],
+  root,
+  themeDir: app + 'theme',
+  globalStyles: app + 'components/home.css',
   title: 'RoboXHub',
-  description: '具身智能技术文档、可复现项目和硬件资料。',
-  lang: 'zh',
-  locales: [
-    { lang: 'zh', label: '简体中文' },
-    { lang: 'en', label: 'English', description: 'Technical documentation, reproducible robotics projects, and hardware profiles.' },
+  logo: '/images/brand/roboxhub-logo.png',
+  icon: '/favicon.svg',
+  lang: 'en',
+  search: false,
+  sitemap: true,
+  llms: false,
+  route: { cleanUrls: false, exclude: ['**/assets/**/*', '**/_drafts/**/*'] },
+  head: [
+    ({ routePath }: { routePath: string }) => /^\/(search|wiki\/browse)(\.html)?$/.test(routePath) ? filteredSearchScript : undefined,
+    `<script id="roboxhub-depth-mask-player">${depthMaskPlayerScript}</script>`,
   ],
-  route: {
-    extensions: ['.md', '.mdx'],
-    exclude: [
-      'templates/**/*',
-      'schemas/**/*',
-      'taxonomy/**/*',
-      'sources/**/*',
-      '**/assets/**/*',
-      '**/_drafts/**/*',
-      // Directory example from the repository design. Remove when the product is ready.
-      '{products,en/products}/seeed-studio/recomputer-j4012/**/*',
+  themeConfig: {
+    fallbackHeadingTitle: false,
+    nav: [
+      { text: 'Home', link: '/index.html' },
+      { text: 'Hardware', link: '/products/index.html', activeMatch: '^/products/(?!brands/)' },
+      { text: 'Brands', link: '/products/brands/index.html', activeMatch: '^/products/brands/' },
+      { text: 'Wiki', link: '/wiki/index.html', activeMatch: '^/wiki/' },
+      { text: 'Projects', link: 'https://forum.roboxhub.ai/', activeMatch: '^/projects/' },
+      { text: 'Search', link: '/search.html' },
     ],
   },
-  themeConfig: {
-    nav: [
-      { text: 'Wiki', link: '/wiki/' },
-      { text: 'Projects', link: '/projects/' },
-      { text: 'Products', link: '/products/' },
-    ],
-    locales: [
-      {
-        lang: 'en',
-        nav: [
-          { text: 'Wiki', link: '/en/wiki/' },
-          { text: 'Projects', link: '/en/projects/' },
-          { text: 'Products', link: '/en/products/' },
-        ],
-      },
-    ],
+  plugins: [wikiSubmissionChecks(root), {
+    name: 'published-product-pages',
+    addPages: () => Object.entries(catalog).map(([sku, product]) => ({
+      routePath: '/products/' + sku,
+      content: `---\ntitle: ${JSON.stringify(product.name)}\ndescription: ${JSON.stringify(product.summary || product.name)}\npageType: doc-wide\nsidebar: false\noutline: false\n---\n\nimport CatalogProduct from '@site/components/CatalogProduct.jsx';\n\n<CatalogProduct sku={${JSON.stringify(sku)}} />`,
+    })),
+  }],
+  builderConfig: {
+    resolve: { alias: { '@site': app } },
+    source: { define: {
+      __ROBOXHUB_CATALOG__: JSON.stringify(catalog),
+      __ROBOXHUB_WIKI_ARTICLES__: JSON.stringify(wiki),
+    } },
   },
 });

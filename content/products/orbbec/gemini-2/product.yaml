@@ -1,0 +1,20 @@
+id: orbbec/gemini-2
+status: published
+sku: orbbec-gemini-2
+name: Orbbec Gemini 2
+brand: Orbbec
+category: camera
+value: 10
+unit: m
+model: G20155-15
+depthRange: 0.15–10 m
+summary: Active stereo camera with USB 3.0. Orbbec lists a 0.15–10 m range and a
+  0.20–5 m ideal range in unbinned modes. The 10 m figure is specified for
+  targets above 10% reflectivity.
+resources:
+  - label: Gemini 2 SDK quickstart
+    url: /wiki/orbbec-gemini-2-quickstart/index.html
+  - label: Orbbec product specifications
+    url: https://www.orbbec.com/products/stereo-vision-camera/gemini-2/
+  - label: Orbbec Gemini 2 datasheet (PDF)
+    url: https://www.orbbec.com/wp-content/uploads/2023/04/ORBBEC_Datasheet_Gemini-2-1.pdf

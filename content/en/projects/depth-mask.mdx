@@ -1,0 +1,72 @@
+---
+title: Extract a Foreground Mask from a Depth Frame
+description: Use Python and a downloadable synthetic depth frame to isolate a target, reject speckles, and check the resulting mask.
+pageType: doc-wide
+sidebar: false
+outline: false
+---
+
+import { ProjectRequirements } from '@site/components/ProjectRequirements.jsx';
+import DepthMaskDemo from '@site/components/DepthMaskDemo.jsx';
+
+<p><a href="https://forum.roboxhub.ai/">Browse Community Projects</a></p>
+
+# Extract a Foreground Mask from a Depth Frame
+
+<ProjectRequirements slug="depth-mask" />
+
+A distance threshold can select a target and isolated readings at the same time. Keep the largest connected region and check whether the target's position and distance match the expected result.
+
+<DepthMaskDemo />
+
+<section aria-labelledby="demo-transcript">
+  <h2 id="demo-transcript">Demo transcript</h2>
+  <ol>
+    <li>Start with a synthetic 16 × 12 grid in millimetres. Orange cells have no valid depth.</li>
+    <li>Apply the inclusive 900–1,100 mm band. It selects 36 cells, including two isolated readings.</li>
+    <li>Keep the largest group connected through shared edges. The two isolated readings are dropped, leaving 34 foreground pixels.</li>
+    <li>The median depth in the remaining mask is 1,000 mm. Download the Python script and the same grid below to reproduce the output offline.</li>
+  </ol>
+</section>
+
+## Get the input
+
+Download <a href="/downloads/depth-mask/depth_mask.py" download>depth_mask.py</a> and <a href="/downloads/depth-mask/depth_mm.csv" download>depth_mm.csv</a> into an empty directory.
+
+The RoboXHub fixture is a synthetic 16 × 12 grid of integer millimetres. It contains a 6 × 6 target at 980–1,020 mm, a 1,800 mm background, two zero-depth holes inside the target, and two isolated 1,000 mm readings. The CSV has no header. Zero marks missing depth.
+
+## Run it
+
+Use Python 3 with its standard library. The script reads the CSV, keeps the inclusive 900–1,100 mm band, and finds the largest group connected through shared edges.
+
+```sh
+python depth_mask.py depth_mm.csv --out-dir out
+```
+
+Use `python3` if that is the Python command on your system. The script writes `mask.csv` (1 for retained pixels and 0 elsewhere), `report.json`, and `depth-mask.svg` in `out/`.
+
+## Compare the result
+
+| Check | Expected and observed |
+| --- | --- |
+| Invalid pixels | 2 |
+| Pixels inside the depth band | 36 |
+| Foreground after discarding isolated readings | 34 |
+| Median foreground depth | 1,000 mm |
+| Inclusive bounds, zero-based (left, top, right, bottom) | 5, 3, 10, 8 |
+
+These results were reproduced from an empty directory with CPython 3.12.16 on Windows 11 using the two files above.
+
+<a href="/downloads/depth-mask/mask.csv" download>Download the measured mask.csv</a>
+
+![The original synthetic grid shows two isolated green readings and two orange holes. The cleaned mask keeps the main region and leaves the holes empty.](/images/projects/depth-mask/depth-mask.svg)
+
+## Adapt it to a capture
+
+The filter assumes one main target in a known distance band. Adjacent surfaces can merge, disconnected parts can be dropped, and missing values are left empty. The median summarizes one frame. The SVG is intended for small teaching fixtures.
+
+The [Orbbec Gemini 2 product page](/products/orbbec-gemini-2.html) and [Gemini 2 SDK quickstart](/wiki/orbbec-gemini-2-quickstart/index.html) cover the hardware and capture step. To use a capture here, first export a rectangular depth grid, apply the capture's depth scale to convert to integer millimetres, and confirm its invalid-value convention. The project was run offline with synthetic data, without a camera or SDK.
+
+<a href="/downloads/offline-robotics-license.txt" download>0BSD license</a> for the original script, synthetic input, and result illustration.
+
+<p><a href="https://forum.roboxhub.ai/">Browse Community Projects</a></p>

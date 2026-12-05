@@ -173,8 +173,7 @@ def render(source, output, text, candidates, translate):
         return relative_reference(path, source, output, candidates)
 
     lines = [metadata(fields, digest(text), translate).rstrip()]
-    source_link = os.path.relpath(source, output.parent).replace(os.sep, "/").replace(" ", "%20")
-    attribution = f"> Machine translation · [Chinese original]({source_link})"
+    attribution = "> Machine translation"
     attribution_added = False
     fenced = None
     for line in text_body.splitlines():

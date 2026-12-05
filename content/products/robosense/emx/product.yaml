@@ -1,0 +1,42 @@
+id: robosense/emx
+status: published
+sku: robosense-emx
+name: RoboSense EMX
+brand: RoboSense
+category: lidar
+value: 192
+unit: channels
+summary: Forward-facing digital LiDAR. The 192-channel figure refers to the B0
+  sample in RoboSense’s English manual. Check the revision before applying its
+  field of view, frame rate or range.
+resources:
+  - label: EMX product family
+    url: https://www.robosense.ai/en/IncrementalComponents/EMX
+  - label: EMX B0 sample manual (English)
+    url: https://robosense-robotics.github.io/product-manual/en/EMX/
+  - label: EMX brochure (vendor request form)
+    url: https://www.robosense.ai/en/resources-181
+  - label: RoboSense launches EMX
+    url: https://www.robosense.ai/en/news-show-1897
+  - label: RoboSense EM digital platform enters production
+    url: https://www.robosense.ai/en/news-show-1911
+  - label: RoboSense LiDAR support on NVIDIA DRIVE
+    url: https://www.robosense.ai/en/news-show-1912
+  - label: RoboSense LiDAR FAQ
+    url: https://www.robosense.ai/en/faq-10
+  - label: rslidar_sdk
+    url: https://github.com/RoboSense-LiDAR/rslidar_sdk
+  - label: rslidar_sdk configuration parameters
+    url: https://github.com/RoboSense-LiDAR/rslidar_sdk/blob/main/doc/intro/02_parameter_intro.md
+  - label: rslidar_sdk live LiDAR setup
+    url: https://github.com/RoboSense-LiDAR/rslidar_sdk/blob/main/doc/howto/06_how_to_decode_online_lidar.md
+  - label: rslidar_sdk PCAP decoding
+    url: https://github.com/RoboSense-LiDAR/rslidar_sdk/blob/main/doc/howto/08_how_to_decode_pcap_file.md
+  - label: rslidar_sdk point types
+    url: https://github.com/RoboSense-LiDAR/rslidar_sdk/blob/main/doc/howto/05_how_to_change_point_type.md
+  - label: rs_driver
+    url: https://github.com/RoboSense-LiDAR/rs_driver
+  - label: EMX decoder source (C++)
+    url: https://github.com/RoboSense-LiDAR/rs_driver/blob/main/src/rs_driver/driver/decoder/decoder_RSEMX.hpp
+  - label: rslidar_msg
+    url: https://github.com/RoboSense-LiDAR/rslidar_msg
