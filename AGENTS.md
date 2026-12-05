@@ -9,8 +9,10 @@
 
 1. **目录。** 每篇英文 Wiki 放在 `content/en/wiki/<slug>/`。目录名用小写英文、数字和连字符。正文用 `index.md`，需要组件或播放器时用 `index.mdx`，两者选一。更新已有文章时沿用原目录名，保持网址稳定。
 2. **字段与分类。** 正文开头的 YAML 必填 `title`、`description`、`lang: en` 和一个 `topic`。`topic` 原样填写 [Wiki 的 Technical topic 筛选项](https://roboxhub.ai/wiki/browse.html)，例如 `Sensor hardware`，完整选项来自 [现有 Wiki 卡片的 `topic`](apps/web/data/wiki-cards.json)。可填 `products` 关联现有产品 SKU，用于品牌和型号筛选。可填 `tags` 作为搜索关键词，使用字符串列表。构建通过后，英文新稿自动进入 Wiki 和搜索。
-3. **素材。** 文章图片放在同目录的 `assets/`，在正文里用 `./assets/文件名` 引用，大小写与文件名一致。只提交获准公开的素材。视频和大文件按[媒体交付规则](docs/operations/wiki-import-and-media.md)处理。
-4. **检查与提交。** 首次检出先运行 `pnpm install --frozen-lockfile`。在仓库根目录运行 `pnpm content:check` 和 `pnpm build`，两项通过后开 PR 到 `main`。合并后 ESA 自动更新官网。
+3. **素材与封面。** 文章图片放在同目录的 `assets/`，在正文用 Markdown 引用 `./assets/文件名`。网站默认用正文首图做封面。要另传封面，把图片也放在 `assets/`，在开头填 `cover: ./assets/cover.webp`。文件名保持英文和大小写一致，公开图片里的标注用英文。产品专属 Wiki 的目录名与唯一关联的 SKU 一致时，产品页可直接复用正文首图。视频和大文件按[媒体交付规则](docs/operations/wiki-import-and-media.md)处理。
+4. **检查与提交。** 首次检出先运行 `pnpm install --frozen-lockfile`。在仓库根目录运行 `pnpm content:check` 和 `pnpm build`，通过后按上方发布流程先开 PR 到 `staging`。测试站确认正文、封面和图片后，再合入 `main`。
+
+社区 Project 在 Discourse 提交英文标题和正文。把文章首图放在首帖开头，预览时检查它在项目列表里是否显示为封面。官网精选教程也取正文第一张 Markdown 图片，有定制图时可在开头填 `cover`。
 
 ## 目录边界
 

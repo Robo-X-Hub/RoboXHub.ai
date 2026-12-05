@@ -32,9 +32,12 @@ function Results({ title, items }) {
     <section className="rx-section">
       <h2>{title}</h2>
       <ul>
-        {items.map(({ href, title, summary }) => (
+        {items.map(({ href, title, summary, image }) => (
           <li key={href}>
-            <a className="rx-search-result-link" href={href}>{title}</a>
+            <a className="rx-search-result-link" href={href}>
+              {image && <img className="rx-search-thumbnail" src={image} alt="" loading="lazy" width="128" height="72" />}
+              {title}
+            </a>
             {summary && <span>{summary}</span>}
           </li>
         ))}
@@ -56,7 +59,7 @@ export default function ContentResults({ kind = 'all' }) {
     : findArticles(kind, filters, hardware, articles);
   const products = kind === 'all' ? Object.entries(hardware).flatMap(([sku, item]) => {
     const rank = productSearchRank(keyword, { ...item, sku });
-    return rank ? [{ href: productHref(sku), title: item.name, summary: item.brand, rank }] : [];
+    return rank ? [{ href: productHref(sku), title: item.name, summary: item.brand, image: item.image, rank }] : [];
   }).sort((first, second) => second.rank - first.rank) : [];
   const groups = [
     { title: 'Products', items: products },

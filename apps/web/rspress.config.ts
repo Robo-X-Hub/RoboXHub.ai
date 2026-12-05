@@ -1,13 +1,19 @@
 import { defineConfig } from '@rspress/core';
 import { fileURLToPath } from 'node:url';
-import { loadCatalog, loadWikiArticles } from './src/public-content.js';
+import { loadCatalog, loadProjectArticles, loadWikiArticles } from './src/public-content.js';
 import { wikiSubmissionChecks } from './src/wiki-submission-checks.ts';
 import { depthMaskPlayerScript } from './lib/depth-mask-player.js';
 
 const app = fileURLToPath(new URL('./', import.meta.url));
 const root = fileURLToPath(new URL('../../content/en/', import.meta.url));
 const catalog = loadCatalog();
-const wiki = loadWikiArticles();
+const coverAssets = new Map<string, string>();
+const wiki = loadWikiArticles(undefined, coverAssets).map(({ productImage, ...article }) => {
+  const product = catalog[article.products[0]];
+  if (product && productImage) product.image ??= productImage;
+  return article;
+});
+const projects = loadProjectArticles(root, coverAssets);
 const filteredSearchScript = '<script id="roboxhub-filtered-search">if (/[?&](q|brand|product|topic)=/.test(location.search)) document.documentElement.setAttribute("data-rx-filtered-search", "");</script>';
 
 export default defineConfig({
@@ -46,9 +52,11 @@ export default defineConfig({
   }],
   builderConfig: {
     resolve: { alias: { '@site': app } },
+    output: { copy: [...coverAssets].map(([url, from]) => ({ from, to: decodeURIComponent(url.slice(1)) })) },
     source: { define: {
       __ROBOXHUB_CATALOG__: JSON.stringify(catalog),
       __ROBOXHUB_WIKI_ARTICLES__: JSON.stringify(wiki),
+      __ROBOXHUB_PROJECT_ARTICLES__: JSON.stringify(projects),
     } },
   },
 });

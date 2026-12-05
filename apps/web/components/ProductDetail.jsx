@@ -11,7 +11,7 @@ export default function ProductDetail({ sku, name, notice, artCategory, image, m
       {name && <h1>{name}</h1>}
       {notice && <p className="rx-product-notice">{notice}</p>}
       <div className="rx-product-overview">
-        {image ? <img className="rx-hardware-photo" src={image} alt={name} width="500" height="250" />
+        {image ? <div><img className="rx-hardware-photo" src={image} alt={name} width="500" height="250" />{media}</div>
           : media || (artCategory && <div className="rx-device-art" data-device={artCategory} aria-hidden="true" />)}
         <section>
           {children}

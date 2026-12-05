@@ -1,14 +1,12 @@
 import EditorialHomeHero from './EditorialHomeHero.jsx';
 import { ReviewPartners } from './ReviewHome.jsx';
-import officialProjects from '../data/official-projects.json';
 import { articles, productResultsHref } from '../lib/site-paths.js';
 import './editorial-home.css';
 
 const forum = 'https://forum.roboxhub.ai';
 const quickstart = articles.find(({ href }) => href === '/wiki/orbbec-gemini-2-quickstart/index.html');
 const [depthMask, instantHmr, voxelCloud] = ['depth-mask', 'gemini-2-instanthmr', 'voxel-cloud']
-  .map(slug => officialProjects.find(project => project.slug === slug))
-  .map(project => ({ ...project, href: '/projects/' + project.slug + '.html' }));
+  .map(slug => articles.find(project => project.kind === 'project' && project.slug === slug));
 const stories = [
   { ...quickstart, tile: 'SDK', topic: 'Getting started', kind: 'Wiki' },
   { ...instantHmr, tile: 'POSE', topic: 'Pose estimation', kind: 'Project' },
@@ -35,14 +33,16 @@ export default function EditorialHome() {
         <div className="rx-editorial-grid">
           <article className="rx-editorial-lead">
             <a className="rx-editorial-cover" href={depthMask.href} aria-label={'Open ' + depthMask.title}>
-              <span aria-hidden="true">DEPTH → MASK</span>
+              {depthMask.image ? <img src={depthMask.image} alt="" /> : <span aria-hidden="true">DEPTH → MASK</span>}
             </a>
             <ArticleDetails story={{ ...depthMask, topic: 'Depth sensing', kind: 'Project' }} />
           </article>
           <div className="rx-editorial-list">
             {stories.map(story => (
               <article className="rx-editorial-story" key={story.href}>
-                <div className="rx-editorial-tile" aria-hidden="true">{story.tile}</div>
+                <div className="rx-editorial-tile" aria-hidden="true">
+                  {story.image ? <img src={story.image} alt="" loading="lazy" /> : story.tile}
+                </div>
                 <div>
                   <ArticleDetails story={story} />
                   {story.published && <time dateTime={story.published}>{dateFormat.format(new Date(story.published))}</time>}

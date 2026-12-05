@@ -273,6 +273,23 @@ button.rp-switch-appearance { appearance: none; background: transparent; }
   overflow-wrap: anywhere;
 }
 
+.rx-search-result-link:has(.rx-search-thumbnail) {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+
+.rp-doc img.rx-search-thumbnail {
+  flex: none;
+  width: min(30%, 8rem);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  margin: .2rem 0;
+  border-radius: .35rem;
+  background: var(--rp-c-bg-soft);
+}
+
 .rx-not-found-links {
   display: flex;
   flex-wrap: wrap;
